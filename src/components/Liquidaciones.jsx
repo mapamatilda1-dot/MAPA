@@ -906,6 +906,10 @@ export default function Liquidaciones({ presupuestos, userRole, userEmail, inici
                     {liq.responsable&&<span>👤 {liq.responsable}</span>}
                     <span>🧾 {(liq.gastos||[]).length} gastos</span>
                   </div>
+                  {liq.estado==='abierta'&&(()=>{
+                    const nums=(liq.gastos||[]).map((g,i)=>erroresGasto(g).length?i+1:0).filter(Boolean);
+                    return nums.length?<div style={{fontSize:12,fontWeight:700,color:'#c8264a',marginTop:4}}>⚠ {nums.length} gasto{nums.length>1?'s':''} con errores: {nums.map(n=>'#'+n).join(', ')} — corrígelos para poder enviar a Financiero</div>:null;
+                  })()}
                 </div>
                 <div style={{textAlign:'right',marginRight:12}}>
                   <div style={{fontSize:11,color:'#aaa'}}>Justificado / Recibido</div>
