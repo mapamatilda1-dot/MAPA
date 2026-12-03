@@ -62,6 +62,30 @@ function parsearXMLFactura(xmlText) {
   }
 }
 
+
+// ── Validación de comprobantes: datos obligatorios y # de autorización de 10 o 49 dígitos ──
+function errorAutorizacion(v){
+  const a=String(v||'').trim();
+  if(!a) return 'Falta el número de autorización.';
+  if(a.length!==10&&a.length!==49) return `El número de autorización debe ser igual a 10 o 49 dígitos, Usted Ingresó ${a.length} dígitos, por favor corregir.`;
+  if(/\D/.test(a)) return 'El número de autorización solo debe tener números (sin espacios, guiones ni letras).';
+  return '';
+}
+function erroresGasto(g){
+  const e=[];
+  if(!g.fecha_factura) e.push('Falta la fecha de la factura.');
+  if(!String(g.ruc_proveedor||'').trim()) e.push('Falta el RUC del proveedor.');
+  if(!String(g.nombre_proveedor||'').trim()) e.push('Falta el nombre del proveedor.');
+  if(!String(g.num_factura||'').trim()) e.push('Falta el número de factura.');
+  const ea=errorAutorizacion(g.num_autorizacion); if(ea) e.push(ea);
+  if(!(Number(g.total)>0)) e.push('El total debe ser mayor a $0 (revisa Subtotal 0% y Subtotal con IVA).');
+  return e;
+}
+function AvisoAut({v}){
+  const m=String(v||'').trim()?errorAutorizacion(v):'';
+  return m?<div style={{color:'#c8264a',fontSize:11,marginTop:3,lineHeight:1.3}}>{m}</div>:null;
+}
+
 function emptyGasto() {
   return {
     id: crypto.randomUUID(),
@@ -97,13 +121,14 @@ function ResumenTotales({ t, fmt }) {
   );
 }
 
-export default function Liquidaciones({ presupuestos, userRole, userEmail }) {
+export default function Liquidaciones({ presupuestos, userRole, userEmail, inicial, onClearInicial }) {
   const [liqs, setLiqs]       = useState([]);
   const [editing, setEditing] = useState(null);
   const [toast, setToast]     = useState('');
   const [saving, setSaving]   = useState(false);
   const [openLiq, setOpenLiq] = useState(null);
   const [subTab, setSubTab]   = useState('activas'); // 'activas' | 'liquidadas'
+  const [liqsListas, setLiqsListas] = useState(false);
 
   const emptyLiq = () => ({
     presupuesto_id:'', presupuesto_nombre:'', evento:'',
@@ -130,7 +155,32 @@ export default function Liquidaciones({ presupuestos, userRole, userEmail }) {
     }
     const{data}=await q;
     setLiqs(data||[]);
+    setLiqsListas(true);
   }
+
+  // Llegada desde el botón "Liquidar" de una solicitud: abre la liquidación del evento (o crea una nueva ya ligada a la solicitud)
+  useEffect(()=>{
+    if (!inicial || !liqsListas || !presupuestos.length) return;
+    const pid = inicial.presupuesto_id, sid = inicial.solicitud_id;
+    onClearInicial && onClearInicial();
+    (async()=>{
+      const delEvento = liqs.filter(l=>String(l.presupuesto_id)===String(pid));
+      const ligada = delEvento.find(l=>String(l.solicitud_id||'')===String(sid)) || delEvento.find(l=>(l.gastos||[]).some(g=>String(g._solicitud_id||'')===String(sid)));
+      const existente = ligada || delEvento.find(l=>l.estado==='abierta') || delEvento[0];
+      if (existente) {
+        if (existente.estado==='abierta' || userRole==='admin') {
+          const {data} = await supabase.from('solicitudes').select('*').eq('presupuesto_id',pid).eq('estado','pagado').order('created_at');
+          setEditing({...existente, solicitud_id: existente.solicitud_id||sid, _solicitudes_pagadas: data||[]});
+        } else {
+          showToast('Este evento ya tiene una liquidación '+(existente.estado==='enviada'?'enviada a Financiero':'liquidada')+'. Cualquier cambio lo hace Financiero o Admin.');
+        }
+        return;
+      }
+      setEditing({...emptyLiq(), solicitud_id: sid});
+      await setPpto(pid);
+    })();
+  // eslint-disable-next-line
+  },[inicial, liqsListas, presupuestos]);
   function showToast(m){setToast(m);setTimeout(()=>setToast(''),2500);}
 
   async function setPpto(id) {
@@ -261,6 +311,18 @@ export default function Liquidaciones({ presupuestos, userRole, userEmail }) {
     if(editing.estado==='liquidado'&&!canChangeLiqToLiquidado(userRole)){
       showToast('⚠️ Solo Financiero o Admin pueden marcar como Liquidado');return;
     }
+    // Datos obligatorios y # de autorización: sin esto no se puede guardar
+    {
+      const malos=[];
+      (editing.gastos||[]).forEach((g,i)=>{
+        const er=erroresGasto(g);
+        if(er.length) malos.push(`Gasto ${i+1}${g.concepto?' ("'+g.concepto+'")':''}:\n  - `+er.join('\n  - '));
+      });
+      if(malos.length){
+        window.alert('No se puede guardar. Corrige estos gastos:\n\n'+malos.join('\n\n'));
+        return;
+      }
+    }
     setSaving(true);
     let error, savedId = editing.id;
     // Excluir campos internos de React que no son columnas de DB
@@ -268,6 +330,11 @@ export default function Liquidaciones({ presupuestos, userRole, userEmail }) {
       _solicitudes_pagadas,
       ...editingClean
     } = editing;
+    // Si no tiene solicitud ligada pero sus gastos vienen de una solicitud, ligarla automáticamente
+    if (!editingClean.solicitud_id) {
+      const gSol = (editing.gastos||[]).find(x=>x._solicitud_id);
+      if (gSol) editingClean.solicitud_id = gSol._solicitud_id;
+    }
     // Convertir strings vacíos en campos UUID a null
     if (!editingClean.solicitud_id) editingClean.solicitud_id = null;
     if (!editingClean.presupuesto_id) editingClean.presupuesto_id = null;
@@ -704,7 +771,7 @@ export default function Liquidaciones({ presupuestos, userRole, userEmail }) {
                   <div><Label>RUC proveedor</Label><input style={S.input} value={g.ruc_proveedor||''} onChange={e=>updGasto(g.id,'ruc_proveedor',e.target.value)}/></div>
                   <div><Label>Nombre proveedor</Label><input style={S.input} value={g.nombre_proveedor||''} onChange={e=>updGasto(g.id,'nombre_proveedor',e.target.value)}/></div>
                   <div><Label># Factura</Label><input style={S.input} value={g.num_factura||''} onChange={e=>updGasto(g.id,'num_factura',e.target.value)}/></div>
-                  <div><Label># Autorización</Label><input style={S.input} value={g.num_autorizacion||''} onChange={e=>updGasto(g.id,'num_autorizacion',e.target.value)}/></div>
+                  <div><Label># Autorización</Label><input style={{...S.input,...(errorAutorizacion(g.num_autorizacion)&&String(g.num_autorizacion||'').trim()?{borderColor:'#c8264a'}:{})}} value={g.num_autorizacion||''} onChange={e=>updGasto(g.id,'num_autorizacion',e.target.value)}/><AvisoAut v={g.num_autorizacion}/></div>
                         </div>
                         </div>
                         ))}
@@ -779,7 +846,7 @@ export default function Liquidaciones({ presupuestos, userRole, userEmail }) {
                           <div><Label>RUC proveedor</Label><input style={S.input} value={g.ruc_proveedor||''} onChange={e=>updGasto(g.id,'ruc_proveedor',e.target.value)}/></div>
                           <div><Label>Nombre proveedor</Label><input style={S.input} value={g.nombre_proveedor||''} onChange={e=>updGasto(g.id,'nombre_proveedor',e.target.value)}/></div>
                           <div><Label># Factura</Label><input style={S.input} value={g.num_factura||''} onChange={e=>updGasto(g.id,'num_factura',e.target.value)}/></div>
-                          <div><Label># Autorización</Label><input style={S.input} value={g.num_autorizacion||''} onChange={e=>updGasto(g.id,'num_autorizacion',e.target.value)}/></div>
+                          <div><Label># Autorización</Label><input style={{...S.input,...(errorAutorizacion(g.num_autorizacion)&&String(g.num_autorizacion||'').trim()?{borderColor:'#c8264a'}:{})}} value={g.num_autorizacion||''} onChange={e=>updGasto(g.id,'num_autorizacion',e.target.value)}/><AvisoAut v={g.num_autorizacion}/></div>
                         </div>
                       </div>
                     ))}
