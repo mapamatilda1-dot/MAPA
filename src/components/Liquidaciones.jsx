@@ -300,6 +300,14 @@ export default function Liquidaciones({ presupuestos, userRole, userEmail, inici
     }));
   }
 
+  const numDe=g=>(editing?.gastos||[]).findIndex(x=>x.id===g.id)+1;
+  const etiquetaGasto=g=>{const n=erroresGasto(g).length;return (
+    <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:8}}>
+      <span style={{background:n?'#c8264a':'#0d3b5e',color:'#fff',borderRadius:12,padding:'2px 10px',fontSize:11,fontWeight:700}}>Gasto #{numDe(g)}</span>
+      {n>0&&<span style={{color:'#c8264a',fontSize:11,fontWeight:600}}>Incompleto: {n} dato(s) por corregir</span>}
+    </div>);};
+  const bordeGasto=g=>erroresGasto(g).length?'1px solid #c8264a':'1px solid #dde6ef';
+
   function delGasto(gid){setEditing(prev=>({...prev,gastos:prev.gastos.filter(g=>g.id!==gid)}));}
 
   async function save(){
@@ -311,17 +319,16 @@ export default function Liquidaciones({ presupuestos, userRole, userEmail, inici
     if(editing.estado==='liquidado'&&!canChangeLiqToLiquidado(userRole)){
       showToast('⚠️ Solo Financiero o Admin pueden marcar como Liquidado');return;
     }
-    // Datos obligatorios y # de autorización: sin esto no se puede guardar
-    {
-      const malos=[];
-      (editing.gastos||[]).forEach((g,i)=>{
-        const er=erroresGasto(g);
-        if(er.length) malos.push(`Gasto ${i+1}${g.concepto?' ("'+g.concepto+'")':''}:\n  - `+er.join('\n  - '));
-      });
-      if(malos.length){
-        window.alert('No se puede guardar. Corrige estos gastos:\n\n'+malos.join('\n\n'));
-        return;
-      }
+    // Gastos incompletos: mientras la liquidación esté ABIERTA se guarda todo igual (borrador) y se avisa cuáles faltan.
+    // Para enviarla a Financiero (o si ya no está abierta) todo debe estar correcto.
+    const malos=[];
+    (editing.gastos||[]).forEach((g,i)=>{
+      const er=erroresGasto(g);
+      if(er.length) malos.push(`Gasto #${i+1}${g.concepto?' ("'+g.concepto+'")':''}:\n  - `+er.join('\n  - '));
+    });
+    if(malos.length && editing.estado && editing.estado!=='abierta'){
+      window.alert('No se puede guardar en este estado. Corrige estos gastos:\n\n'+malos.join('\n\n'));
+      return;
     }
     setSaving(true);
     let error, savedId = editing.id;
@@ -344,6 +351,7 @@ export default function Liquidaciones({ presupuestos, userRole, userEmail, inici
     else{let data2;({data:data2,error}=await supabase.from('liquidaciones').insert({...editingClean,created_by:userEmail}).select().single());if(data2){savedId=data2.id;setEditing(prev=>({...prev,id:data2.id}));}}
     setSaving(false);
     if(error){showToast('Error: '+error.message);return;}
+    if(malos.length) window.alert('Guardado ✓ (borrador)\n\nTodo lo demás quedó guardado, pero estos gastos siguen incompletos y NO podrás enviar la liquidación a Financiero hasta corregirlos:\n\n'+malos.join('\n\n'));
 
     // Actualizar costos reales en el presupuesto por nombre de concepto
     if (editing.presupuesto_id && (editing.gastos||[]).length > 0) {
@@ -687,7 +695,8 @@ export default function Liquidaciones({ presupuestos, userRole, userEmail, inici
                           <div style={{textAlign:'center',padding:'12px',color:'#aaa',fontSize:12}}>Sin gastos — agregá uno con el botón de arriba</div>
                         )}
                         {gastosEsta.map((g,gi)=>(
-                        <div key={g.id} style={{border:'1px solid #dde6ef',borderRadius:8,padding:12,marginBottom:8}}>
+                        <div key={g.id} style={{border:bordeGasto(g),borderRadius:8,padding:12,marginBottom:8}}>
+                          {etiquetaGasto(g)}
                           {/* Selector tipo comprobante */}
                           {g.tiene_xml === null && (
                             <div style={{display:'flex',gap:8,marginBottom:10}}>
@@ -795,7 +804,8 @@ export default function Liquidaciones({ presupuestos, userRole, userEmail, inici
               <div style={{marginTop:8}}>
                 <div style={{background:'#555',color:'#fff',padding:'6px 12px',borderRadius:'6px 6px 0 0',fontSize:12,fontWeight:700}}>Gastos adicionales</div>
                     {(editing.gastos||[]).filter(g=>!g._solicitud_id).map(g=>(
-                      <div key={g.id} style={{border:'1px solid #dde6ef',borderRadius:8,padding:12,marginBottom:8}}>
+                      <div key={g.id} style={{border:bordeGasto(g),borderRadius:8,padding:12,marginBottom:8}}>
+                        {etiquetaGasto(g)}
                         {g.tiene_xml===null&&<div style={{display:'flex',gap:8,marginBottom:10}}>
                           <button onClick={()=>updGasto(g.id,'tiene_xml',true)} style={{flex:1,padding:'7px',borderRadius:8,border:'2px solid #0d3b5e',background:'#eef4fb',cursor:'pointer',fontFamily:'inherit',fontWeight:600,fontSize:12}}>📄 XML</button>
                           <button onClick={()=>updGasto(g.id,'tiene_xml',false)} style={{flex:1,padding:'7px',borderRadius:8,border:'2px solid #7c3aed',background:'#f5f3ff',cursor:'pointer',fontFamily:'inherit',fontWeight:600,fontSize:12}}>🧾 Sin XML</button>
@@ -921,7 +931,7 @@ export default function Liquidaciones({ presupuestos, userRole, userEmail, inici
                       const gs=liq.gastos||[];
                       if(!gs.length){window.alert('No se puede enviar: la liquidación no tiene gastos.');return;}
                       const malos=[];
-                      gs.forEach((g,i)=>{const er=erroresGasto(g);if(er.length)malos.push(`Gasto ${i+1}${g.concepto?' ("'+g.concepto+'")':''}:\n  - `+er.join('\n  - '));});
+                      gs.forEach((g,i)=>{const er=erroresGasto(g);if(er.length)malos.push(`Gasto #${i+1}${g.concepto?' ("'+g.concepto+'")':''}:\n  - `+er.join('\n  - '));});
                       if(malos.length){window.alert('No se puede enviar a Financiero. Corrige estos gastos primero (botón Editar):\n\n'+malos.join('\n\n'));return;}
                       if(!window.confirm('¿Enviar esta liquidación a Financiero?'))return;
                       const {error:eEnv}=await supabase.from('liquidaciones').update({estado:'enviada'}).eq('id',liq.id);
