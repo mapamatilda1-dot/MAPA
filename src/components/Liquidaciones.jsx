@@ -917,8 +917,15 @@ export default function Liquidaciones({ presupuestos, userRole, userEmail, inici
                   {/* Enviar a Financiero: solo cuando está abierta */}
                   {liq.estado==='abierta' && (
                     <button style={{...S.btnSm,background:'#0d3b5e',color:'#fff',border:'none'}} onClick={async()=>{
+                      // No se envía si hay gastos incompletos o con # de autorización incorrecto
+                      const gs=liq.gastos||[];
+                      if(!gs.length){window.alert('No se puede enviar: la liquidación no tiene gastos.');return;}
+                      const malos=[];
+                      gs.forEach((g,i)=>{const er=erroresGasto(g);if(er.length)malos.push(`Gasto ${i+1}${g.concepto?' ("'+g.concepto+'")':''}:\n  - `+er.join('\n  - '));});
+                      if(malos.length){window.alert('No se puede enviar a Financiero. Corrige estos gastos primero (botón Editar):\n\n'+malos.join('\n\n'));return;}
                       if(!window.confirm('¿Enviar esta liquidación a Financiero?'))return;
-                      await supabase.from('liquidaciones').update({estado:'enviada'}).eq('id',liq.id);
+                      const {error:eEnv}=await supabase.from('liquidaciones').update({estado:'enviada'}).eq('id',liq.id);
+                      if(eEnv){window.alert('Error al enviar: '+eEnv.message);return;}
                       notifyLiquidacion({...liq, estado:'enviada'});
                       fetchAll();
                     }}>📤 Enviar a Financiero</button>
