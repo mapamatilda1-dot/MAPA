@@ -113,8 +113,20 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
     fetchAll();
   }
 
+  // Presupuesto oculto (confidencial): solo el admin lo activa. La base de datos lo hace cumplir.
+  async function toggleOculto(ppto) {
+    if (userRole !== 'admin') { showToast('Solo el admin puede ocultar presupuestos'); return; }
+    const oculto = !ppto.oculto;
+    const { error } = await supabase.from('presupuestos').update({ oculto }).eq('id', ppto.id);
+    if (error) { showToast('Error: ' + error.message); return; }
+    setPopupPpto(prev => prev ? { ...prev, oculto } : prev);
+    showToast(oculto ? '🔒 Presupuesto oculto: solo admin, financiero y su creador/productor lo ven' : '🔓 Presupuesto visible para todos');
+    fetchAll();
+  }
+
   async function duplicatePpto(ppto) {
     if (!window.confirm(`¿Duplicar "${ppto.nombre || ppto.cliente}"?`)) return;
+    if (ppto.oculto && userRole !== 'admin') window.alert('Aviso: el duplicado de un presupuesto oculto queda VISIBLE para todos. Pide al admin que lo oculte.');
 
     // Mantener todos los ítems con sus costos intactos
     // Solo resetear campos de trazabilidad de ejecución
@@ -329,6 +341,7 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
               <Badge estado={p.estado}/>
               {t.hasWarning && <span style={{ fontSize:11, color:'#fff', fontWeight:700, background:'#c8264a', padding:'2px 8px', borderRadius:4 }}>⚠️ COSTO &gt; PRECIO</span>}
               {p.ejecutado && <span style={{ fontSize:10, background:'#edf7ed', color:'#2e8b4e', padding:'2px 6px', borderRadius:4, fontWeight:700 }}>✅ Ejecutado</span>}
+              {p.oculto && <span title="Solo lo ven admin, financiero y su creador/productor" style={{ fontSize:10, background:'#1f2937', color:'#fff', padding:'2px 8px', borderRadius:4, fontWeight:700 }}>🔒 Oculto</span>}
             </div>
             <div style={{ fontSize:12, color:'#8aa0b8', display:'flex', gap:10, flexWrap:'wrap' }}>
               {p.cliente && <span>🏢 {p.cliente}</span>}
@@ -501,6 +514,7 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
                   <Badge estado={popupPpto.estado}/>
                   {calcPpto(popupPpto).hasWarning && <span style={{ fontSize:12, color:'#fff', fontWeight:700, background:'#c8264a', padding:'2px 8px', borderRadius:4 }}>⚠️ COSTO &gt; PRECIO</span>}
                   {popupPpto.ejecutado && <span style={{ fontSize:11, background:'#edf7ed', color:'#2e8b4e', padding:'2px 8px', borderRadius:4, fontWeight:700 }}>✅ Ejecutado</span>}
+                  {popupPpto.oculto && <span style={{ fontSize:11, background:'#1f2937', color:'#fff', padding:'2px 8px', borderRadius:4, fontWeight:700 }}>🔒 Oculto</span>}
                 </div>
               </div>
               <button onClick={() => setPopupPpto(null)} style={{ background:'none', border:'none', fontSize:22, cursor:'pointer', color:'#8aa0b8' }}>✕</button>
@@ -523,6 +537,12 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
                 }}>
                 {ESTADOS_PPTO.map(e => <option key={e} value={e}>{ESTADOS_PPTO_LABELS[e]}</option>)}
               </select>
+              {userRole === 'admin' && (
+                <label title="Si está activo, solo lo ven admin, financiero y quien lo creó o tiene asignado" style={{ display:'flex', alignItems:'center', gap:6, fontSize:12, cursor:'pointer', flexShrink:0, padding:'6px 10px', background:popupPpto.oculto?'#1f2937':'#f8fafc', color:popupPpto.oculto?'#fff':'inherit', borderRadius:6, border:'1px solid #dde6ef' }}>
+                  <input type="checkbox" checked={!!popupPpto.oculto} onChange={() => toggleOculto(popupPpto)} style={{ cursor:'pointer' }}/>
+                  🔒 Oculto
+                </label>
+              )}
               {canMarkEjecutado(userRole) && (
                 <label style={{ display:'flex', alignItems:'center', gap:6, fontSize:12, cursor:'pointer', flexShrink:0, padding:'6px 10px', background:popupPpto.ejecutado?'#edf7ed':'#f8fafc', borderRadius:6, border:'1px solid #dde6ef' }}>
                   <input type="checkbox" checked={!!popupPpto.ejecutado} onChange={() => { markEjecutado(popupPpto); setPopupPpto(prev => ({...prev, ejecutado:!prev.ejecutado})); }} style={{ cursor:'pointer' }}/>
