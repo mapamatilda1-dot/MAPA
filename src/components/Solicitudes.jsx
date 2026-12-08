@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
 import { notifySolicitudAprobada } from '../notifyHelper';
+import { construirCodigos, numPpto } from '../solCodigo';
 
 // ── Helpers ───────────────────────────────────────────────────
 function fmt(n) {
@@ -40,13 +41,28 @@ const ESTADOS = {
   rechazada: { bg:'#fee2e2', color:'#991b1b',  border:'#fca5a5', label:'Rechazada' },
 };
 
+// Estado de liquidación de cada solicitud pagada (viene de la función solicitud_liquidacion() del SQL 05)
+const LIQ_CHIP = {
+  sin:       { label:'Sin liquidar',          bg:'#fef3c7', color:'#92400e', border:'#fcd34d' },
+  abierta:   { label:'En liquidación',        bg:'#e0f2fe', color:'#075985', border:'#7dd3fc' },
+  enviada:   { label:'Enviada a Financiero',  bg:'#dbeafe', color:'#1e40af', border:'#93c5fd' },
+  liquidada: { label:'Liquidada',             bg:'#dcfce7', color:'#166534', border:'#86efac' },
+};
+function liqEstadoDe(sid, liqMap) {
+  const r = liqMap.get(String(sid)) || [];
+  if (!r.length) return 'sin';
+  if (r.some(x => x.estado === 'liquidado')) return 'liquidada';
+  if (r.some(x => x.estado && x.estado !== 'abierta')) return 'enviada';
+  return 'abierta';
+}
+
 function EstadoBadge({ estado }) {
   const e = ESTADOS[estado] || ESTADOS.borrador;
   return <span style={{ fontSize:11, padding:'3px 10px', borderRadius:999, fontWeight:600, background:e.bg, color:e.color, border:`1px solid ${e.border}` }}>{e.label}</span>;
 }
 
 // ── PDF de solicitud ──────────────────────────────────────────
-function buildPDFSolicitud(sol, solsAnteriores) {
+function buildPDFSolicitud(sol, solsAnteriores, codigo) {
   const items = sol.items || [];
   const solsPrev = (solsAnteriores||[]).filter(s=>s.id!==sol.id).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
   const solsPrevEnv = solsPrev.filter(s=>['enviada','pagado'].includes(s.estado));
@@ -99,7 +115,7 @@ function buildPDFSolicitud(sol, solsAnteriores) {
   </div>
   <div style="background:#c8264a;height:3px;"></div>
   <div style="padding:14px 28px;background:#f8fafc;border-bottom:1px solid #dde6ef;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
-    ${[['Presupuesto',sol.presupuesto_nombre],['Cliente',sol.cliente_nombre],['Fecha evento',sol.fecha_evento?fmtDate(sol.fecha_evento):'—'],['Lugar',sol.lugar],['Solicitado por',sol.created_by_nombre||sol.created_by],['Estado',estado.label]].map(([l,v])=>`
+    ${[...(codigo?[['N.º solicitud',codigo]]:[]),['Presupuesto',sol.presupuesto_nombre],['Cliente',sol.cliente_nombre],['Fecha evento',sol.fecha_evento?fmtDate(sol.fecha_evento):'—'],['Lugar',sol.lugar],['Solicitado por',sol.created_by_nombre||sol.created_by],['Estado',estado.label]].map(([l,v])=>`
       <div><div style="font-size:9px;color:#3dbfb8;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:2px;">${l}</div>
       <div style="font-size:13px;font-weight:600;color:#0d3b5e;">${v||'—'}</div></div>`).join('')}
   </div>
@@ -132,7 +148,7 @@ function buildPDFSolicitud(sol, solsAnteriores) {
 }
 
 // ── Editor de solicitud ───────────────────────────────────────
-function SolicitudEditor({ solicitud, presupuesto_id_inicial, presupuestos, userEmail, userName, onSave, onEnviar, onCancel, solicitudesAnteriores }) {
+function SolicitudEditor({ solicitud, codigo, presupuesto_id_inicial, presupuestos, userEmail, userName, onSave, onEnviar, onCancel, solicitudesAnteriores }) {
   const [form, setForm] = useState(() => {
     if (solicitud) return solicitud;
     return {
@@ -340,7 +356,7 @@ function SolicitudEditor({ solicitud, presupuesto_id_inicial, presupuestos, user
     <div>
       <div style={{display:'flex',alignItems:'center',gap:12,marginBottom:20}}>
         <button onClick={onCancel} style={{background:'none',border:'1px solid #ddd',borderRadius:8,padding:'6px 12px',cursor:'pointer',fontSize:13,fontFamily:'inherit'}}>← Volver</button>
-        <h2 style={{fontSize:17,fontWeight:700,color:'#0d3b5e',flex:1}}>{solicitud?'Solicitud de valores':'Nueva solicitud de valores'}</h2>
+        <h2 style={{fontSize:17,fontWeight:700,color:'#0d3b5e',flex:1}}>{solicitud?'Solicitud de valores':'Nueva solicitud de valores'}{codigo&&<span style={{marginLeft:10,fontSize:13,background:'#eef4fb',border:'1px solid #cfe0f1',borderRadius:6,padding:'2px 10px'}}>N.º {codigo}</span>}</h2>
         {form.created_by_nombre && <span style={{fontSize:12,color:'#888'}}>👤 {form.created_by_nombre}</span>}
         {!bloqueado && <EstadoBadge estado="borrador"/>}
         {bloqueado && <EstadoBadge estado={form.estado}/>}
@@ -500,7 +516,7 @@ function SolicitudEditor({ solicitud, presupuesto_id_inicial, presupuestos, user
       {bloqueado && (
         <div style={{display:'flex',gap:8,justifyContent:'flex-end'}}>
           <Btn variant="secondary" onClick={onCancel}>← Volver</Btn>
-          <Btn variant="secondary" onClick={()=>{const html=buildPDFSolicitud(form,[]);const w=window.open('','_blank');w.document.write(html);w.document.close();}}>📄 PDF</Btn>
+          <Btn variant="secondary" onClick={()=>{const html=buildPDFSolicitud(form,[],codigo);const w=window.open('','_blank');w.document.write(html);w.document.close();}}>📄 PDF</Btn>
         </div>
       )}
     </div>
@@ -508,7 +524,7 @@ function SolicitudEditor({ solicitud, presupuesto_id_inicial, presupuestos, user
 }
 
 // ── Grupo de solicitudes por presupuesto ──────────────────────
-function GrupoPpto({ grupo, canCreate, canFinanciero, onEdit, onDelete, onPago, onRechazo, onPDF }) {
+function GrupoPpto({ grupo, codigos, liqOk, liqMap, canLiquidar, onLiquidar, canCreate, canFinanciero, onEdit, onDelete, onPago, onRechazo, onPDF }) {
   const [open, setOpen] = useState(true);
   const totalGrupo = grupo.sols.reduce((a,s)=>(s.items||[]).reduce((x,it)=>x+Number(it.valor_solicitado||0),0)+a, 0);
   const estadosGrupo = [...new Set(grupo.sols.map(s=>s.estado))];
@@ -519,7 +535,7 @@ function GrupoPpto({ grupo, canCreate, canFinanciero, onEdit, onDelete, onPago, 
       <div onClick={()=>setOpen(o=>!o)} style={{display:'flex',alignItems:'center',gap:12,padding:'12px 16px',cursor:'pointer',background:'#f8fafc',userSelect:'none'}}>
         <span style={{fontSize:16,color:'#0d3b5e'}}>{open?'▾':'▸'}</span>
         <div style={{flex:1}}>
-          <div style={{fontWeight:700,fontSize:14,color:'#0d3b5e'}}>{grupo.nombre}</div>
+          <div style={{fontWeight:700,fontSize:14,color:'#0d3b5e'}}>{grupo.num&&<span style={{background:'#0d3b5e',color:'#fff',borderRadius:6,padding:'1px 8px',fontSize:12,marginRight:8}}>#{grupo.num}</span>}{grupo.nombre}</div>
           {grupo.cliente&&<div style={{fontSize:12,color:'#888'}}>🏢 {grupo.cliente}</div>}
         </div>
         <div style={{display:'flex',gap:8,alignItems:'center',flexWrap:'wrap'}}>
@@ -541,7 +557,9 @@ function GrupoPpto({ grupo, canCreate, canFinanciero, onEdit, onDelete, onPago, 
                 <div style={{display:'flex',alignItems:'flex-start',gap:8,justifyContent:'space-between'}}>
                   <div style={{flex:1,minWidth:0}}>
                     <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap',marginBottom:3}}>
+                      {codigos.get(String(sol.id))&&<span title="Número de solicitud" style={{fontWeight:700,fontSize:12,color:'#0d3b5e',background:'#eef4fb',border:'1px solid #cfe0f1',borderRadius:6,padding:'2px 8px'}}>#{codigos.get(String(sol.id))}</span>}
                       <EstadoBadge estado={sol.estado}/>
+                      {liqOk&&sol.estado==='pagado'&&(()=>{const c=LIQ_CHIP[liqEstadoDe(sol.id,liqMap)];return <span style={{fontSize:11,padding:'3px 10px',borderRadius:999,fontWeight:600,background:c.bg,color:c.color,border:`1px solid ${c.border}`}}>{c.label}</span>;})()}
                       {sol.tiene_exceso&&<span title="Supera el presupuesto" style={{fontSize:14}}>⚠️</span>}
                       <span style={{fontSize:11,color:'#aaa'}}>{fmtDateTime(sol.created_at)}</span>
                       {sol.created_by_nombre&&<span style={{fontSize:12,color:'#777'}}>👤 {sol.created_by_nombre}</span>}
@@ -559,6 +577,9 @@ function GrupoPpto({ grupo, canCreate, canFinanciero, onEdit, onDelete, onPago, 
                     {!bloqueado&&canCreate&&<Btn size="xs" variant="secondary" onClick={()=>onEdit(sol)}>Editar</Btn>}
                     {bloqueado&&<Btn size="xs" variant="secondary" onClick={()=>onEdit(sol)}>Ver</Btn>}
                     <Btn size="xs" variant="secondary" onClick={()=>onPDF(sol)}>📄 PDF</Btn>
+                    {onLiquidar&&canLiquidar&&sol.estado==='pagado'&&(
+                      <Btn size="xs" variant="primary" onClick={()=>onLiquidar(sol)}>{liqOk&&liqEstadoDe(sol.id,liqMap)!=='sin'?'🧾 Ver liquidación':'🧾 Liquidar'}</Btn>
+                    )}
                   </div>
                 </div>
                 {/* Detalle ítems expandible */}
@@ -597,7 +618,7 @@ function GrupoPpto({ grupo, canCreate, canFinanciero, onEdit, onDelete, onPago, 
 }
 
 // ── Componente principal ──────────────────────────────────────
-export default function Solicitudes({ userRole, userEmail, userName, presupuesto_id_inicial, onClearPptoInicial }) {
+export default function Solicitudes({ userRole, userEmail, userName, presupuesto_id_inicial, onClearPptoInicial, onLiquidar }) {
   const [solicitudes, setSolicitudes]   = useState([]);
   const [presupuestos, setPresupuestos] = useState([]);
   const [loading, setLoading]           = useState(true);
@@ -606,9 +627,13 @@ export default function Solicitudes({ userRole, userEmail, userName, presupuesto
   const [toast, setToast]               = useState('');
   const [rechazarModal, setRechazarModal] = useState(null);
   const [motivoRechazo, setMotivoRechazo] = useState('');
+  const [codigos, setCodigos]           = useState(new Map());
+  const [liqMap, setLiqMap]             = useState(new Map());
+  const [liqOk, setLiqOk]               = useState(false);
 
   const canCreate = ['admin','produccion'].includes(userRole);
   const canFinanciero = ['admin','financiero'].includes(userRole);
+  const canLiquidar = ['admin','produccion','financiero'].includes(userRole);
 
   function showToast(m) { setToast(m); setTimeout(()=>setToast(''),3000); }
 
@@ -642,6 +667,20 @@ export default function Solicitudes({ userRole, userEmail, userName, presupuesto
     ]);
     setSolicitudes(solR.data||[]);
     setPresupuestos(ppR.data||[]);
+    // Números de solicitud (se calculan con TODAS las solicitudes, no solo las del usuario)
+    try {
+      const {data:todas} = await supabase.from('solicitudes').select('id,presupuesto_id,presupuesto_nombre,created_at,codigo');
+      setCodigos(construirCodigos(todas||solR.data||[], ppR.data||[]));
+    } catch(e) { setCodigos(construirCodigos(solR.data||[], ppR.data||[])); }
+    // Estado de liquidación por solicitud (requiere SQL 05, partes 1–3). Si no existe, simplemente no se muestran los chips.
+    try {
+      const {data:lm,error:lerr} = await supabase.rpc('solicitud_liquidacion');
+      if (!lerr && Array.isArray(lm)) {
+        const m = new Map();
+        lm.forEach(r=>{const k=String(r.solicitud_id);if(!m.has(k))m.set(k,[]);m.get(k).push(r);});
+        setLiqMap(m); setLiqOk(true);
+      } else setLiqOk(false);
+    } catch(e) { setLiqOk(false); }
     setLoading(false);
   }
 
@@ -717,7 +756,7 @@ export default function Solicitudes({ userRole, userEmail, userName, presupuesto
     showToast('Solicitud rechazada');
   }
 
-  const filtered = solicitudes.filter(s=>filtro==='todos'||s.estado===filtro);
+  const filtered = solicitudes.filter(s=>filtro==='todos'||(filtro==='sin_liquidar'?(s.estado==='pagado'&&liqEstadoDe(s.id,liqMap)==='sin'):s.estado===filtro));
 
   if(loading) return <div style={{padding:'2rem',textAlign:'center',color:'#888'}}>Cargando...</div>;
 
@@ -726,6 +765,7 @@ export default function Solicitudes({ userRole, userEmail, userName, presupuesto
     const solicitudesAnteriores = solicitudes.filter(s=>s.presupuesto_id===(solEditing?.presupuesto_id||presupuesto_id_inicial));
     return <SolicitudEditor
       solicitud={solEditing}
+      codigo={solEditing?codigos.get(String(solEditing.id)):''}
       presupuesto_id_inicial={editing==='new'?presupuesto_id_inicial:null}
       presupuestos={presupuestos}
       userEmail={userEmail} userName={userName}
@@ -749,6 +789,7 @@ export default function Solicitudes({ userRole, userEmail, userName, presupuesto
         {Object.entries(ESTADOS).map(([k,e])=>(
           <button key={k} onClick={()=>setFiltro(k)} style={{padding:'4px 14px',borderRadius:999,border:'1px solid',fontSize:12,cursor:'pointer',fontFamily:'inherit',background:filtro===k?e.bg:'transparent',color:filtro===k?e.color:'#555',borderColor:filtro===k?e.border:'#ddd',fontWeight:filtro===k?600:400}}>{e.label}</button>
         ))}
+        {liqOk&&<button onClick={()=>setFiltro('sin_liquidar')} style={{padding:'4px 14px',borderRadius:999,border:'1px solid',fontSize:12,cursor:'pointer',fontFamily:'inherit',background:filtro==='sin_liquidar'?LIQ_CHIP.sin.bg:'transparent',color:filtro==='sin_liquidar'?LIQ_CHIP.sin.color:'#555',borderColor:filtro==='sin_liquidar'?LIQ_CHIP.sin.border:'#ddd',fontWeight:filtro==='sin_liquidar'?600:400}}>Pagadas sin liquidar</button>}
       </div>
 
       {filtered.length===0 && (
@@ -760,14 +801,14 @@ export default function Solicitudes({ userRole, userEmail, userName, presupuesto
         const grupos = {};
         filtered.forEach(sol => {
           const key = sol.presupuesto_id || 'sin-presupuesto';
-          if (!grupos[key]) grupos[key] = { nombre: sol.presupuesto_nombre||'Sin presupuesto', cliente: sol.cliente_nombre||'', sols:[] };
+          if (!grupos[key]) grupos[key] = { nombre: sol.presupuesto_nombre||'Sin presupuesto', cliente: sol.cliente_nombre||'', num: numPpto(presupuestos.find(p=>String(p.id)===String(sol.presupuesto_id))?.nomenclatura), sols:[] };
           grupos[key].sols.push(sol);
         });
         return Object.entries(grupos).map(([pptoId, grupo]) => (
-          <GrupoPpto key={pptoId} grupo={grupo} canCreate={canCreate} canFinanciero={canFinanciero}
+          <GrupoPpto key={pptoId} grupo={grupo} codigos={codigos} liqOk={liqOk} liqMap={liqMap} canLiquidar={canLiquidar} onLiquidar={onLiquidar?(sol=>onLiquidar({presupuesto_id:sol.presupuesto_id,solicitud_id:sol.id})):null} canCreate={canCreate} canFinanciero={canFinanciero}
             onEdit={sol=>setEditing(sol)} onDelete={async sol=>{if(!window.confirm('¿Eliminar?'))return;await supabase.from('solicitudes').delete().eq('id',sol.id);loadAll();showToast('Eliminada');}}
             onPago={marcarPagado} onRechazo={sol=>{setRechazarModal(sol);setMotivoRechazo('');}}
-            onPDF={sol=>{const solsDelPpto=solicitudes.filter(s=>s.presupuesto_id===sol.presupuesto_id);const html=buildPDFSolicitud(sol,solsDelPpto);const w=window.open('','_blank');w.document.write(html);w.document.close();}}
+            onPDF={sol=>{const solsDelPpto=solicitudes.filter(s=>s.presupuesto_id===sol.presupuesto_id);const html=buildPDFSolicitud(sol,solsDelPpto,codigos.get(String(sol.id)));const w=window.open('','_blank');w.document.write(html);w.document.close();}}
           />
         ));
       })()}

@@ -4,6 +4,7 @@ import { notifyLiquidacion } from '../notifyHelper';
 import { S, Label, Toast, Modal } from '../styles.jsx';
 import { fmt } from '../calc';
 import { CATS_LIQUIDACION, canEditLiq, canChangeLiqToLiquidado } from '../roles';
+import { construirCodigos, numPpto } from '../solCodigo';
 
 const r2 = n => Math.round((Number(n)||0) * 100) / 100;
 const IVA_OPCIONES = [0, 5, 8, 15];
@@ -71,8 +72,14 @@ function errorAutorizacion(v){
   if(/\D/.test(a)) return 'El número de autorización solo debe tener números (sin espacios, guiones ni letras).';
   return '';
 }
+// Gasto "No deducible" (sin factura): solo se exige el valor (Subtotal 0%); no aplican RUC, factura ni autorización
+const esNoDed=g=>String(g?.categoria||'').toLowerCase().replace(/\s+/g,' ').trim().startsWith('no deducible');
 function erroresGasto(g){
   const e=[];
+  if(esNoDed(g)){
+    if(!(Number(g.total)>0)) e.push('El total debe ser mayor a $0 (llena el Subtotal 0%).');
+    return e;
+  }
   if(!g.fecha_factura) e.push('Falta la fecha de la factura.');
   if(!String(g.ruc_proveedor||'').trim()) e.push('Falta el RUC del proveedor.');
   if(!String(g.nombre_proveedor||'').trim()) e.push('Falta el nombre del proveedor.');
@@ -85,6 +92,9 @@ function AvisoAut({v}){
   const m=String(v||'').trim()?errorAutorizacion(v):'';
   return m?<div style={{color:'#c8264a',fontSize:11,marginTop:3,lineHeight:1.3}}>{m}</div>:null;
 }
+
+// Búsqueda: sin tildes ni mayúsculas
+const norm = t => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 function emptyGasto() {
   return {
@@ -129,6 +139,8 @@ export default function Liquidaciones({ presupuestos, userRole, userEmail, inici
   const [openLiq, setOpenLiq] = useState(null);
   const [subTab, setSubTab]   = useState('activas'); // 'activas' | 'liquidadas'
   const [liqsListas, setLiqsListas] = useState(false);
+  const [codigos, setCodigos] = useState(new Map()); // id de solicitud → número (296-A)
+  const [busq, setBusq] = useState('');
 
   const emptyLiq = () => ({
     presupuesto_id:'', presupuesto_nombre:'', evento:'',
@@ -137,7 +149,7 @@ export default function Liquidaciones({ presupuestos, userRole, userEmail, inici
     gastos:[], solicitud_id:'', valor_recibido:0,
   });
 
-  useEffect(()=>{fetchAll();},[]);
+  useEffect(()=>{fetchAll();},[presupuestos.length]);
 
   async function fetchAll(){
     const isAdminOrFinanciero = ['admin','financiero'].includes(userRole);
@@ -155,6 +167,11 @@ export default function Liquidaciones({ presupuestos, userRole, userEmail, inici
     }
     const{data}=await q;
     setLiqs(data||[]);
+    // Números de solicitud (de TODAS las solicitudes, para que las letras no cambien según quién mira)
+    try{
+      const {data:todas}=await supabase.from('solicitudes').select('id,presupuesto_id,presupuesto_nombre,created_at,codigo');
+      setCodigos(construirCodigos(todas||[],presupuestos));
+    }catch(e){/* sin números */}
     setLiqsListas(true);
   }
 
@@ -595,7 +612,25 @@ export default function Liquidaciones({ presupuestos, userRole, userEmail, inici
   const estadoColor={abierta:'#3dbfb8',enviada:'#0d3b5e',liquidado:'#2e8b4e'};
   const activas=liqs.filter(l=>l.estado!=='liquidado');
   const liquidadas=liqs.filter(l=>l.estado==='liquidado');
-  const listaActual=subTab==='activas'?activas:liquidadas;
+  // Números de solicitud ligados a una liquidación (columna, gastos con _solicitud_id)
+  const codigosDe=liq=>{
+    const ids=new Set([liq.solicitud_id,...(liq.gastos||[]).map(g=>g._solicitud_id)].filter(Boolean).map(String));
+    return [...ids].map(id=>codigos.get(id)).filter(Boolean).sort();
+  };
+  const textoBusqueda=liq=>{
+    const pp=presupuestos.find(p=>String(p.id)===String(liq.presupuesto_id));
+    const num=numPpto(pp?.nomenclatura)||numPpto(liq.presupuesto_nombre);
+    return norm([
+      liq.evento,liq.responsable,liq.solicitante,liq.presupuesto_nombre,pp?.nomenclatura,pp?.nombre,pp?.cliente,liq.cliente_nombre,
+      num&&('ppto '+num),codigosDe(liq).join(' '),liq.estado,liq.notas,
+      ...(liq.gastos||[]).flatMap(g=>[g.concepto,g.nombre_proveedor,g.ruc_proveedor,g.num_factura,g.num_autorizacion]),
+    ].filter(Boolean).join(' | '));
+  };
+  const terminos=norm(busq).split(/\s+/).filter(Boolean);
+  const coincide=liq=>!terminos.length||terminos.every(t=>textoBusqueda(liq).includes(t));
+  const listaBase=subTab==='activas'?activas:liquidadas;
+  const listaActual=listaBase.filter(coincide);
+  const otraTab=(subTab==='activas'?liquidadas:activas).filter(coincide).length;
   // Solo presupuestos activos para relacionar (no los ya liquidados)
   const pptosActivos=presupuestos.filter(p=>p.estado!=='facturado'||subTab==='activas');
 
@@ -614,6 +649,13 @@ export default function Liquidaciones({ presupuestos, userRole, userEmail, inici
         <button onClick={()=>setSubTab('liquidadas')} style={{padding:'8px 16px',border:'none',cursor:'pointer',fontSize:13,background:'none',borderBottom:subTab==='liquidadas'?'2px solid #2e8b4e':'2px solid transparent',fontWeight:subTab==='liquidadas'?700:400,color:subTab==='liquidadas'?'#2e8b4e':'#5a7a9a',marginBottom:-2}}>
           Liquidadas ({liquidadas.length})
         </button>
+      </div>
+
+      {/* Buscador */}
+      <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:14,flexWrap:'wrap'}}>
+        <input value={busq} onChange={e=>setBusq(e.target.value)} placeholder="🔍 Buscar por n.º de solicitud (296-A), n.º de presupuesto (296), evento, responsable, proveedor, factura…" style={{...S.input,flex:1,minWidth:260}}/>
+        {busq&&<button style={S.btnSm} onClick={()=>setBusq('')}>✕ Limpiar</button>}
+        {busq&&<span style={{fontSize:12,color:'#5a7a9a'}}>{listaActual.length} resultado(s) aquí{otraTab>0?` · ${otraTab} en ${subTab==='activas'?'Liquidadas':'Activas'}`:''}</span>}
       </div>
 
       {/* Modal editor */}
@@ -675,7 +717,7 @@ export default function Liquidaciones({ presupuestos, userRole, userEmail, inici
                       {/* Banda azul por solicitud */}
                       <div style={{background:'#0d3b5e',color:'#fff',padding:'8px 14px',borderRadius:'8px 8px 0 0',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
                         <div style={{display:'flex',alignItems:'center',gap:10}}>
-                          <span style={{fontSize:13,fontWeight:700}}>📤 Solicitud del {sol.created_at?.slice(0,10)}</span>
+                          <span style={{fontSize:13,fontWeight:700}}>📤 Solicitud {codigos.get(String(sol.id))?<span style={{background:'rgba(255,255,255,.2)',borderRadius:6,padding:'1px 8px',marginRight:4}}>{codigos.get(String(sol.id))}</span>:''} del {sol.created_at?.slice(0,10)}</span>
                           <span style={{fontSize:11,color:'rgba(255,255,255,.7)'}}>{(sol.items||[]).length} ítem(s)</span>
                         </div>
                         <div style={{display:'flex',alignItems:'center',gap:12}}>
@@ -780,7 +822,7 @@ export default function Liquidaciones({ presupuestos, userRole, userEmail, inici
                   <div><Label>RUC proveedor</Label><input style={S.input} value={g.ruc_proveedor||''} onChange={e=>updGasto(g.id,'ruc_proveedor',e.target.value)}/></div>
                   <div><Label>Nombre proveedor</Label><input style={S.input} value={g.nombre_proveedor||''} onChange={e=>updGasto(g.id,'nombre_proveedor',e.target.value)}/></div>
                   <div><Label># Factura</Label><input style={S.input} value={g.num_factura||''} onChange={e=>updGasto(g.id,'num_factura',e.target.value)}/></div>
-                  <div><Label># Autorización</Label><input style={{...S.input,...(errorAutorizacion(g.num_autorizacion)&&String(g.num_autorizacion||'').trim()?{borderColor:'#c8264a'}:{})}} value={g.num_autorizacion||''} onChange={e=>updGasto(g.id,'num_autorizacion',e.target.value)}/><AvisoAut v={g.num_autorizacion}/></div>
+                  <div><Label># Autorización</Label><input style={{...S.input,...(!esNoDed(g)&&errorAutorizacion(g.num_autorizacion)&&String(g.num_autorizacion||'').trim()?{borderColor:'#c8264a'}:{})}} value={g.num_autorizacion||''} onChange={e=>updGasto(g.id,'num_autorizacion',e.target.value)}/><AvisoAut v={esNoDed(g)?'':g.num_autorizacion}/></div>
                         </div>
                         </div>
                         ))}
@@ -856,7 +898,7 @@ export default function Liquidaciones({ presupuestos, userRole, userEmail, inici
                           <div><Label>RUC proveedor</Label><input style={S.input} value={g.ruc_proveedor||''} onChange={e=>updGasto(g.id,'ruc_proveedor',e.target.value)}/></div>
                           <div><Label>Nombre proveedor</Label><input style={S.input} value={g.nombre_proveedor||''} onChange={e=>updGasto(g.id,'nombre_proveedor',e.target.value)}/></div>
                           <div><Label># Factura</Label><input style={S.input} value={g.num_factura||''} onChange={e=>updGasto(g.id,'num_factura',e.target.value)}/></div>
-                          <div><Label># Autorización</Label><input style={{...S.input,...(errorAutorizacion(g.num_autorizacion)&&String(g.num_autorizacion||'').trim()?{borderColor:'#c8264a'}:{})}} value={g.num_autorizacion||''} onChange={e=>updGasto(g.id,'num_autorizacion',e.target.value)}/><AvisoAut v={g.num_autorizacion}/></div>
+                          <div><Label># Autorización</Label><input style={{...S.input,...(!esNoDed(g)&&errorAutorizacion(g.num_autorizacion)&&String(g.num_autorizacion||'').trim()?{borderColor:'#c8264a'}:{})}} value={g.num_autorizacion||''} onChange={e=>updGasto(g.id,'num_autorizacion',e.target.value)}/><AvisoAut v={esNoDed(g)?'':g.num_autorizacion}/></div>
                         </div>
                       </div>
                     ))}
@@ -887,7 +929,7 @@ export default function Liquidaciones({ presupuestos, userRole, userEmail, inici
         </Modal>
       )}
 
-      {listaActual.length===0&&<div style={S.empty}>{subTab==='activas'?'Sin liquidaciones activas.':'Sin liquidaciones liquidadas.'}</div>}
+      {listaActual.length===0&&<div style={S.empty}>{busq?'Ninguna liquidación coincide con la búsqueda.':(subTab==='activas'?'Sin liquidaciones activas.':'Sin liquidaciones liquidadas.')}</div>}
       <div style={{display:'flex',flexDirection:'column',gap:8}}>
         {listaActual.map(liq=>{
           const t=totalesLiq(liq);const open=openLiq===liq.id;
@@ -903,6 +945,7 @@ export default function Liquidaciones({ presupuestos, userRole, userEmail, inici
                   </div>
                   <div style={{fontSize:12,color:'#8aa0b8',display:'flex',gap:12}}>
                     {liq.presupuesto_nombre&&<span>📋 {liq.presupuesto_nombre}</span>}
+                    {codigosDe(liq).length>0&&<span title="Solicitud(es) de esta liquidación" style={{color:'#0d3b5e',fontWeight:700}}>📤 Sol. {codigosDe(liq).join(', ')}</span>}
                     {liq.responsable&&<span>👤 {liq.responsable}</span>}
                     <span>🧾 {(liq.gastos||[]).length} gastos</span>
                   </div>

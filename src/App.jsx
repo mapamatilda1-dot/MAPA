@@ -82,6 +82,7 @@ export default function App() {
   const [loading, setLoading]   = useState(true);
   const [activeTab, setActiveTab] = useState(null);
   const [pptoInicial, setPptoInicial] = useState(null);
+  const [liqInicial, setLiqInicial]   = useState(null); // desde el botón "Liquidar" de una solicitud
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -153,8 +154,8 @@ export default function App() {
       case 'trafico':          return <Trafico userRole={role} userEmail={email} />;
       case 'proformas':        return <Proformas userRole={role} userEmail={email} />;
       case 'presupuestos':     return <Presupuestos userRole={role} userEmail={email} logoUrl={null} onNavigate={(tab,pptoId)=>{if(pptoId)setPptoInicial(pptoId);setActiveTab(tab);}} />;
-      case 'solicitudes':      return <Solicitudes userRole={role} userEmail={email} userName={email.split('@')[0]} presupuesto_id_inicial={pptoInicial} onClearPptoInicial={()=>setPptoInicial(null)}/>;
-      case 'liquidaciones':    return <LiquidacionesTab userRole={role} userEmail={email} />;
+      case 'solicitudes':      return <Solicitudes userRole={role} userEmail={email} userName={email.split('@')[0]} presupuesto_id_inicial={pptoInicial} onClearPptoInicial={()=>setPptoInicial(null)} onLiquidar={x=>{setLiqInicial(x);setActiveTab('liquidaciones');}}/>;
+      case 'liquidaciones':    return <LiquidacionesTab userRole={role} userEmail={email} inicial={liqInicial} onClearInicial={()=>setLiqInicial(null)} />;
       case 'actas':            return <ActasEntrega userEmail={email} />;
       case 'scouting':         return <ScoutingTab userEmail={email} />;
       case 'calendario':       return <Calendario />;
