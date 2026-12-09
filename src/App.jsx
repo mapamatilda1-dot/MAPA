@@ -8,6 +8,7 @@ import Propuestas from './components/Propuestas';
 import Trafico from './components/Trafico';
 import Calendario from './components/Calendario';
 import Presupuestos from './components/Presupuestos';
+import Contratos from './components/Contratos';
 import LiquidacionesTab from './components/LiquidacionesTab';
 import Implementaciones from './components/Implementaciones';
 import AdminPanel from './components/AdminPanel';
@@ -40,6 +41,7 @@ const TAB_CONFIG = {
   trafico:          { label: 'Tráfico',         icon: '🗂️' },
   proformas:        { label: 'Proformas',       icon: '📋' },
   presupuestos:     { label: 'Presupuestos',    icon: '💰' },
+  contratos:        { label: 'Contratos',       icon: '📑' },
   solicitudes:      { label: 'Solicitudes',     icon: '📤' },
   liquidaciones:    { label: 'Liquidaciones',   icon: '🧾' },
   calendario:       { label: 'Calendario',      icon: '📅' },
@@ -58,7 +60,7 @@ const NAV_GROUPS = [
   { id: 'trafico',          label: 'Tráfico',        icon: '🗂️', tabs: ['trafico'] },
   { id: 'crm',              label: 'CRM',             icon: '◎', tabs: ['crm'] },
   { id: 'creatividad',      label: 'Creatividad',    icon: '◈', tabs: ['briefs', 'propuestas'] },
-  { id: 'produccion',       label: 'Producción',     icon: '💰', tabs: ['presupuestos', 'proformas', 'scouting', 'solicitudes', 'liquidaciones', 'actas'] },
+  { id: 'produccion',       label: 'Producción',     icon: '💰', tabs: ['presupuestos', 'contratos', 'proformas', 'scouting', 'solicitudes', 'liquidaciones', 'actas'] },
   { id: 'implementaciones', label: 'Implementac.',   icon: '⚙️', tabs: ['implementaciones'] },
   { id: 'dashboard',        label: 'Dashboard',      icon: '📊', tabs: ['dashboard'] },
   { id: 'admin_panel',      label: 'Admin',          icon: '⚙', tabs: ['admin_panel'] },
@@ -139,7 +141,8 @@ export default function App() {
   const role     = session.user?.user_metadata?.role || 'produccion';
   const email    = session.user?.email || '';
   const initials = email.slice(0, 2).toUpperCase();
-  const tabs     = getNavTabs(role);
+  // Contratos: solo admin y financiero (la base de datos también lo hace cumplir)
+  const tabs     = [...getNavTabs(role), ...(['admin', 'financiero'].includes(role) ? ['contratos'] : [])];
 
   async function logout() {
     await supabase.auth.signOut();
@@ -155,6 +158,7 @@ export default function App() {
       case 'proformas':        return <Proformas userRole={role} userEmail={email} />;
       case 'presupuestos':     return <Presupuestos userRole={role} userEmail={email} logoUrl={null} onNavigate={(tab,pptoId)=>{if(pptoId)setPptoInicial(pptoId);setActiveTab(tab);}} />;
       case 'solicitudes':      return <Solicitudes userRole={role} userEmail={email} userName={email.split('@')[0]} presupuesto_id_inicial={pptoInicial} onClearPptoInicial={()=>setPptoInicial(null)} onLiquidar={x=>{setLiqInicial(x);setActiveTab('liquidaciones');}}/>;
+      case 'contratos':        return <Contratos userRole={role} userEmail={email} />;
       case 'liquidaciones':    return <LiquidacionesTab userRole={role} userEmail={email} inicial={liqInicial} onClearInicial={()=>setLiqInicial(null)} />;
       case 'actas':            return <ActasEntrega userEmail={email} />;
       case 'scouting':         return <ScoutingTab userEmail={email} />;

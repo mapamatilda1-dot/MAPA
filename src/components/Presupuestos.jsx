@@ -60,6 +60,22 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
 
   useEffect(() => { fetchAll(); }, [soloMios]);
 
+  // Contratos activos (solo admin/financiero) para asignar el presupuesto a un contrato
+  const [contratosLista, setContratosLista] = useState([]);
+  useEffect(() => {
+    if (!['admin','financiero'].includes(userRole)) return;
+    supabase.from('contratos').select('id,nombre').eq('estado','activo').order('nombre')
+      .then(({ data }) => setContratosLista(data || []));
+  }, [userRole]);
+  async function asignarContrato(ppto, contrato_id) {
+    const val = contrato_id || null;
+    const { error } = await supabase.from('presupuestos').update({ contrato_id: val }).eq('id', ppto.id);
+    if (error) { showToast('Error: ' + error.message); return; }
+    setPopupPpto(prev => prev ? { ...prev, contrato_id: val } : prev);
+    showToast(val ? '📑 Presupuesto asignado al contrato' : 'Presupuesto sin contrato');
+    fetchAll();
+  }
+
   async function fetchAll() {
     setLoading(true);
     let query = supabase.from('presupuestos').select('*').order('created_at', { ascending: false });
@@ -163,6 +179,7 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
       fecha_evento: null,        // fecha limpia
       brief_id:     null,        // proyecto vinculado limpio
       estado:       'borrador',
+      contrato_id:  null,        // el duplicado no cuenta en ningún contrato hasta asignarlo
       ejecutado:    false,
       created_at:   undefined,
       updated_at:   undefined,
@@ -537,6 +554,13 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
                 }}>
                 {ESTADOS_PPTO.map(e => <option key={e} value={e}>{ESTADOS_PPTO_LABELS[e]}</option>)}
               </select>
+              {['admin','financiero'].includes(userRole) && contratosLista.length > 0 && (
+                <select title="Contrato público al que descuenta este presupuesto" style={{ ...S.select, width:'auto', flexShrink:0 }}
+                  value={popupPpto.contrato_id || ''} onChange={e => asignarContrato(popupPpto, e.target.value)}>
+                  <option value="">📑 Sin contrato</option>
+                  {contratosLista.map(c => <option key={c.id} value={c.id}>📑 {c.nombre}</option>)}
+                </select>
+              )}
               {userRole === 'admin' && (
                 <label title="Si está activo, solo lo ven admin, financiero y quien lo creó o tiene asignado" style={{ display:'flex', alignItems:'center', gap:6, fontSize:12, cursor:'pointer', flexShrink:0, padding:'6px 10px', background:popupPpto.oculto?'#1f2937':'#f8fafc', color:popupPpto.oculto?'#fff':'inherit', borderRadius:6, border:'1px solid #dde6ef' }}>
                   <input type="checkbox" checked={!!popupPpto.oculto} onChange={() => toggleOculto(popupPpto)} style={{ cursor:'pointer' }}/>
