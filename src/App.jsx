@@ -9,6 +9,7 @@ import Trafico from './components/Trafico';
 import Calendario from './components/Calendario';
 import Presupuestos from './components/Presupuestos';
 import Contratos from './components/Contratos';
+import LogoMatilda from './components/LogoMatilda';
 import LiquidacionesTab from './components/LiquidacionesTab';
 import Implementaciones from './components/Implementaciones';
 import AdminPanel from './components/AdminPanel';
@@ -22,6 +23,15 @@ import ScoutingPublico from './components/ScoutingPublico';
 import ScoutingTab from './components/ScoutingTab';
 import InformePublico from './components/InformePublico';
 import AsistenteIA from './AsistenteIA';
+
+
+// Estilos globales de marca (Brand Book 2026): azul #013551, magenta #C3114D, naranja #F39524
+const ESTILO_MARCA = `
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap');
+:root { --m-azul:#013551; --m-magenta:#C3114D; --m-naranja:#F39524; --m-fondo:#f6f1f4; }
+body { font-family: 'Outfit', 'Neulis Alt', system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--m-fondo); }
+button, input, select, textarea { font-family: inherit; }
+`;
 
 // Placeholders — se reemplazarán en las fases siguientes
 const Placeholder = ({ nombre }) => (
@@ -171,57 +181,57 @@ export default function App() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: '#f5f4f0' }}>
-      {/* Header */}
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: '#f6f1f4' }}>
+      <style>{ESTILO_MARCA}</style>
+      {/* Header + franja de marca */}
+      <div style={{ position: 'sticky', top: 0, zIndex: 100 }}>
       <header style={{
-        background: '#0d3b5e', color: '#fff',
+        background: '#013551', color: '#fff',
         display: 'flex', alignItems: 'center',
-        padding: '0 1.5rem', height: 52, gap: 12,
-        position: 'sticky', top: 0, zIndex: 100,
+        padding: '0 1.5rem', height: 56, gap: 12,
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 1 }}>
-          <div style={{
-            width: 30, height: 30, borderRadius: 8, background: '#fff',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontSize: 13, fontWeight: 700, color: '#0d3b5e',
-          }}>M</div>
-          <span style={{ fontSize: 15, fontWeight: 600, letterSpacing: '-.01em' }}>
-            Matilda Hub
-          </span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, flex: 1 }}>
+          <LogoMatilda height={32} />
+          <div style={{ lineHeight: 1.15 }}>
+            <div style={{ fontSize: 17, fontWeight: 500, letterSpacing: '.05em' }}>MAPA</div>
+            <div style={{ fontSize: 10, letterSpacing: '.14em', color: '#F39524' }}>EVENT DESIGNERS</div>
+          </div>
         </div>
 
         {/* Rol badge */}
         <div style={{
-          background: 'rgba(255,255,255,0.15)', borderRadius: 20,
-          padding: '3px 10px', fontSize: 11, fontWeight: 500,
+          background: '#C3114D', borderRadius: 20,
+          padding: '3px 11px', fontSize: 11, fontWeight: 500,
           textTransform: 'uppercase', letterSpacing: '.06em',
         }}>
           {ROLES_LABELS[role] || role}
         </div>
 
         {/* User chip */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <div style={{
-            width: 28, height: 28, borderRadius: '50%',
-            background: 'rgba(255,255,255,0.2)',
+            width: 30, height: 30, borderRadius: '50%',
+            background: '#F39524', color: '#013551',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontSize: 11, fontWeight: 500,
+            fontSize: 12, fontWeight: 600,
           }}>{initials}</div>
-          <span style={{ fontSize: 12, opacity: 0.85 }}>{email}</span>
+          <span style={{ fontSize: 12, opacity: 0.9 }}>{email}</span>
         </div>
 
         <button onClick={logout} style={{
-          background: 'transparent', border: '1px solid rgba(255,255,255,0.3)',
-          color: '#fff', borderRadius: 7, padding: '4px 12px',
+          background: 'transparent', border: '1px solid rgba(255,255,255,0.45)',
+          color: '#fff', borderRadius: 8, padding: '4px 12px',
           fontSize: 12, cursor: 'pointer',
         }}>
           Salir
         </button>
       </header>
+      <div style={{ height: 4, background: 'linear-gradient(90deg,#C3114D 0%,#C3114D 50%,#F39524 50%,#F39524 100%)' }} />
+      </div>
 
       {/* Navigation — fila 1: grupos principales */}
       <nav style={{
-        background: '#fff', borderBottom: '1px solid #e8e8e8',
+        background: '#fff', borderBottom: '1px solid #eadfe5',
         display: 'flex', padding: '0 1.5rem', overflowX: 'auto',
         gap: 2,
       }}>
@@ -235,15 +245,14 @@ export default function App() {
               onClick={() => setActiveTab(visibleSubTabs.includes(activeTab) ? activeTab : visibleSubTabs[0])}
               style={{
                 display: 'flex', alignItems: 'center', gap: 5,
-                padding: '12px 14px', background: 'transparent',
-                border: 'none', borderBottom: isActiveGroup ? '2px solid #0d3b5e' : '2px solid transparent',
+                padding: '13px 14px', background: 'transparent',
+                border: 'none', borderBottom: isActiveGroup ? '3px solid #C3114D' : '3px solid transparent',
                 fontSize: 13, fontWeight: isActiveGroup ? 600 : 400,
-                color: isActiveGroup ? '#0d3b5e' : '#666',
+                color: isActiveGroup ? '#C3114D' : '#5b6b7d',
                 cursor: 'pointer', whiteSpace: 'nowrap',
                 transition: 'color .15s, border-color .15s',
               }}
             >
-              <span style={{ fontSize: 13 }}>{group.icon}</span>
               {group.label}
             </button>
           );
@@ -257,9 +266,9 @@ export default function App() {
         if (!activeGroup || visibleSubTabs.length <= 1) return null;
         return (
           <nav style={{
-            background: '#fafbfc', borderBottom: '1px solid #e8e8e8',
-            display: 'flex', padding: '0 1.5rem', overflowX: 'auto',
-            gap: 2,
+            background: '#fdeef3', borderBottom: '1px solid #f3d3df',
+            display: 'flex', padding: '8px 1.5rem', overflowX: 'auto',
+            gap: 6,
           }}>
             {visibleSubTabs.map(tab => {
               const cfg = TAB_CONFIG[tab] || { label: tab, icon: '' };
@@ -270,15 +279,14 @@ export default function App() {
                   onClick={() => setActiveTab(tab)}
                   style={{
                     display: 'flex', alignItems: 'center', gap: 5,
-                    padding: '9px 14px', background: 'transparent',
-                    border: 'none', borderBottom: isActive ? '2px solid #7c3aed' : '2px solid transparent',
-                    fontSize: 12, fontWeight: isActive ? 600 : 400,
-                    color: isActive ? '#7c3aed' : '#888',
+                    padding: '5px 14px', borderRadius: 999,
+                    border: 'none', background: isActive ? '#013551' : 'transparent',
+                    fontSize: 12, fontWeight: isActive ? 500 : 400,
+                    color: isActive ? '#fff' : '#013551',
                     cursor: 'pointer', whiteSpace: 'nowrap',
                     transition: 'color .15s, border-color .15s',
                   }}
                 >
-                  <span style={{ fontSize: 12 }}>{cfg.icon}</span>
                   {cfg.label}
                 </button>
               );

@@ -12,19 +12,30 @@ import InformeEditor from './InformeEditor';
 import { generatePdfClienteHTML, generatePdfFinancieroHTML } from './PdfCliente';
 import ExpedientePanel from './ExpedientePanel';
 
+// Colores por estado (marca Matilda). Si hay un estado nuevo, usa su color de roles.js.
+const ESTADO_UI = {
+  borrador:           { fg:'#4a5a6b', bg:'#eceff3' },
+  enviado_cliente:    { fg:'#013551', bg:'#dfe9f3' },
+  aprobado:           { fg:'#1b6b3a', bg:'#dcf1e4' },
+  pendiente_facturar: { fg:'#8a4b0a', bg:'#fde3bf' },
+  facturado:          { fg:'#0b6a66', bg:'#d8f0ef' },
+  cancelado:          { fg:'#9b0f3f', bg:'#fbd9e4' },
+};
+const estadoUI = (e, fallback) => ESTADO_UI[e] || { fg: fallback || '#4a5a6b', bg: (fallback || '#4a5a6b') + '22' };
+
 function GrupoCliente({ cliente, pptos, PptoCard }) {
   const [open, setOpen] = useState(false);
   return (
-    <div style={{ marginBottom:10, border:'1px solid #dde6ef', borderRadius:10, overflow:'hidden' }}>
-      <div onClick={()=>setOpen(v=>!v)} style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'10px 16px', background:'#f0f4f8', cursor:'pointer', userSelect:'none' }}>
+    <div style={{ marginBottom:12, border:'1px solid #eadfe5', borderRadius:10, overflow:'hidden', background:'#fff' }}>
+      <div onClick={()=>setOpen(v=>!v)} style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'10px 16px', background:'#013551', color:'#fff', cursor:'pointer', userSelect:'none' }}>
         <div style={{ display:'flex', alignItems:'center', gap:10 }}>
-          <span style={{ fontSize:13, color:'#8aa0b8' }}>{open ? '▼' : '▶'}</span>
-          <span style={{ fontSize:14, fontWeight:700, color:'#0d3b5e' }}>{cliente}</span>
-          <span style={{ fontSize:12, color:'#8aa0b8', background:'#e8f0f8', padding:'2px 8px', borderRadius:999 }}>{pptos.length} presupuesto{pptos.length!==1?'s':''}</span>
+          <span style={{ fontSize:11, color:'#F39524' }}>{open ? '▼' : '▶'}</span>
+          <span style={{ fontSize:14, fontWeight:500, letterSpacing:'.03em' }}>{cliente}</span>
         </div>
+        <span style={{ fontSize:11, fontWeight:500, background:'#F39524', color:'#013551', padding:'2px 10px', borderRadius:999 }}>{pptos.length} presupuesto{pptos.length!==1?'s':''}</span>
       </div>
       {open && (
-        <div style={{ display:'flex', flexDirection:'column', gap:4, padding:'6px 8px', background:'#fff' }}>
+        <div style={{ display:'flex', flexDirection:'column', background:'#fff' }}>
           {pptos.map(p => <PptoCard key={p.id} p={p}/>)}
         </div>
       )}
@@ -317,18 +328,6 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
   });
 
   const anioActual = new Date().getFullYear();
-  const pptosAnio  = pptos.filter(p => p.fecha_evento?.startsWith(String(anioActual)));
-  const facturados = pptosAnio.filter(p => p.estado === 'facturado');
-  const pendFacturar = pptos.filter(p => p.estado === 'pendiente_facturar');
-  const globales = {
-    facturado:  facturados.reduce((a,p) => a + calcPpto(p).totalSinIva, 0),
-    costoFact:  facturados.reduce((a,p) => a + calcPpto(p).subtotalCosto, 0),
-    margenFact: facturados.reduce((a,p) => a + calcPpto(p).margenTotal, 0),
-  };
-  const clienteCount = {};
-  pendFacturar.forEach(p => { const c = p.cliente || 'Sin cliente'; clienteCount[c] = (clienteCount[c]||0)+1; });
-  const chartData = Object.entries(clienteCount).sort((a,b) => b[1]-a[1]).slice(0,8);
-  const maxCount  = Math.max(...chartData.map(([,n]) => n), 1);
 
   // Si está editando, mostrar editor
   if (editing !== null) {
@@ -347,35 +346,35 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
   function PptoCard({ p }) {
     const t = calcPpto(p);
     const sel = selectedIds.has(p.id);
+    const ui = estadoUI(p.estado, ESTADOS_PPTO_COLORS[p.estado]);
+    const franja = t.hasWarning ? '#C3114D' : p.estado === 'pendiente_facturar' ? '#F39524' : ui.fg;
     return (
-      <div style={{ ...S.card, border: t.hasWarning ? '2px solid #c8264a' : sel ? '2px solid #3dbfb8' : '1px solid #dde6ef', background: sel ? '#f0fcfc' : '#fff', cursor:'pointer' }}>
-        <div style={{ display:'flex', alignItems:'center', gap:10 }}>
-          <input type="checkbox" checked={sel} onChange={e => { e.stopPropagation(); toggleSelect(p.id); }} onClick={e => e.stopPropagation()} style={{ width:18, height:18, cursor:'pointer', accentColor:'#3dbfb8', flexShrink:0 }}/>
-          <div style={{ flex:1 }} onClick={() => setPopupPpto(p)}>
-            {p.nomenclatura && <div style={{ fontSize:10, color:'#8aa0b8', fontFamily:'monospace', marginBottom:1 }}>{p.nomenclatura}</div>}
-            <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:3 }}>
-              <span style={{ fontSize:15, fontWeight:700, color:'#0d3b5e' }}>{p.nombre || p.cliente}</span>
-              <Badge estado={p.estado}/>
-              {t.hasWarning && <span style={{ fontSize:11, color:'#fff', fontWeight:700, background:'#c8264a', padding:'2px 8px', borderRadius:4 }}>⚠️ COSTO &gt; PRECIO</span>}
-              {p.ejecutado && <span style={{ fontSize:10, background:'#edf7ed', color:'#2e8b4e', padding:'2px 6px', borderRadius:4, fontWeight:700 }}>✅ Ejecutado</span>}
-              {p.oculto && <span title="Solo lo ven admin, financiero y su creador/productor" style={{ fontSize:10, background:'#1f2937', color:'#fff', padding:'2px 8px', borderRadius:4, fontWeight:700 }}>🔒 Oculto</span>}
+      <div style={{ borderLeft:`5px solid ${franja}`, borderBottom:'1px solid #f1e8ed', padding:'11px 14px', background: sel ? '#eefafa' : p.estado === 'pendiente_facturar' ? '#fffaf2' : '#fff', cursor:'pointer' }}>
+        <div style={{ display:'flex', alignItems:'center', gap:12 }}>
+          <input type="checkbox" checked={sel} onChange={e => { e.stopPropagation(); toggleSelect(p.id); }} onClick={e => e.stopPropagation()} style={{ width:18, height:18, cursor:'pointer', accentColor:'#C3114D', flexShrink:0 }}/>
+          <div style={{ flex:1, minWidth:0 }} onClick={() => setPopupPpto(p)}>
+            {p.nomenclatura && <div style={{ fontSize:11, color:'#C3114D', letterSpacing:'.04em', fontWeight:500, marginBottom:1, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{p.nomenclatura}</div>}
+            <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:3, flexWrap:'wrap' }}>
+              <span style={{ fontSize:15, fontWeight:500, color:'#013551' }}>{p.nombre || p.cliente}</span>
+              {t.hasWarning && <span style={{ fontSize:11, color:'#fff', fontWeight:600, background:'#C3114D', padding:'2px 8px', borderRadius:999 }}>Costo mayor al precio</span>}
+              {p.ejecutado && <span style={{ fontSize:11, background:'#dcf1e4', color:'#1b6b3a', padding:'2px 8px', borderRadius:999, fontWeight:500 }}>Ejecutado</span>}
+              {p.oculto && <span title="Solo lo ven admin, financiero y su creador/productor" style={{ fontSize:11, background:'#013551', color:'#fff', padding:'2px 8px', borderRadius:999, fontWeight:500 }}>Oculto</span>}
             </div>
-            <div style={{ fontSize:12, color:'#8aa0b8', display:'flex', gap:10, flexWrap:'wrap' }}>
-              {p.cliente && <span>🏢 {p.cliente}</span>}
-              {p.fecha_evento && <span>📅 {p.fecha_evento}</span>}
-              {p.ciudad && <span>📍 {p.ciudad}</span>}
-              <span>📦 {(p.items||[]).filter(it=>!it._type).length} ítems</span>
+            <div style={{ fontSize:12, color:'#5b6b7d', display:'flex', gap:6, flexWrap:'wrap', alignItems:'center' }}>
+              {[p.cliente, p.fecha_evento, p.ciudad, `${(p.items||[]).filter(it=>!it._type).length} ítems`].filter(Boolean).map((x,i,arr) => (
+                <span key={i}>{x}{i < arr.length-1 ? ' ·' : ''}</span>
+              ))}
               {p.brief_id
-                ? <span style={{ color:'#7c3aed', cursor:'pointer', fontWeight:500 }} onClick={e=>{ e.stopPropagation(); setExpedienteId(p.brief_id); }}>📁 Ver expediente</span>
-                : <span style={{ color:'#7c3aed', cursor:'pointer', fontWeight:500 }} onClick={e=>{ e.stopPropagation(); setExpedientePptoId(p.id); }}>📁 Ver expediente</span>
+                ? <span style={{ color:'#C3114D', cursor:'pointer', fontWeight:500 }} onClick={e=>{ e.stopPropagation(); setExpedienteId(p.brief_id); }}>· Ver expediente</span>
+                : <span style={{ color:'#C3114D', cursor:'pointer', fontWeight:500 }} onClick={e=>{ e.stopPropagation(); setExpedientePptoId(p.id); }}>· Ver expediente</span>
               }
-              {!p.brief_id && <span style={{ color:'#aaa', cursor:'pointer', fontSize:11 }} onClick={e=>{ e.stopPropagation(); setVincularPpto(p); }}>🔗 Vincular proyecto</span>}
+              {!p.brief_id && <span style={{ color:'#8a97a6', cursor:'pointer', fontSize:11 }} onClick={e=>{ e.stopPropagation(); setVincularPpto(p); }}>· Vincular proyecto</span>}
             </div>
           </div>
-          <div style={{ textAlign:'right' }} onClick={() => setPopupPpto(p)}>
-            <div style={{ fontSize:11, color:'#aaa' }}>Subtotal s/IVA</div>
-            <div style={{ fontSize:16, fontWeight:700, color:'#0d3b5e' }}>{fmt(t.totalSinIva)}</div>
-            <div style={{ fontSize:11, color:'#aaa' }}>Margen: {fmt(t.margenTotal)} ({fmtPct(t.margenPct)})</div>
+          <div style={{ textAlign:'right', whiteSpace:'nowrap' }} onClick={() => setPopupPpto(p)}>
+            <span style={{ fontSize:11, padding:'3px 10px', borderRadius:999, background:ui.bg, color:ui.fg, fontWeight:500 }}>{ESTADOS_PPTO_LABELS[p.estado] || p.estado}</span>
+            <div style={{ fontSize:16, fontWeight:500, color:'#013551', marginTop:4 }}>{fmt(t.totalSinIva)}</div>
+            <div style={{ fontSize:11, color:'#8a97a6' }}>Margen {fmt(t.margenTotal)} ({fmtPct(t.margenPct)})</div>
           </div>
         </div>
       </div>
@@ -386,7 +385,7 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
     <div>
       {/* Header resumen */}
       <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:16, flexWrap:'wrap', gap:10 }}>
-        <h2 style={{ fontSize:20, fontWeight:700, color:'#0d3b5e' }}>📊 Presupuestos {anioActual}</h2>
+        <div style={{ display:'flex', alignItems:'center', gap:10 }}><span style={{ width:6, height:26, borderRadius:3, background:'#F39524', display:'inline-block' }}/><h2 style={{ fontSize:21, fontWeight:500, color:'#013551', margin:0 }}>Presupuestos {anioActual}</h2></div>
         <div style={{ display:'flex', gap:8, alignItems:'center', flexWrap:'wrap' }}>
           {/* Toggle mis presupuestos / todos */}
           <button
@@ -394,12 +393,12 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
             style={{
               padding:'7px 14px', borderRadius:8, fontSize:12, fontWeight:500,
               cursor:'pointer', fontFamily:'inherit', border:'1px solid',
-              background: soloMios ? '#0d3b5e' : '#fff',
-              color:      soloMios ? '#fff'    : '#0d3b5e',
-              borderColor: '#0d3b5e',
+              background: soloMios ? '#013551' : '#fff',
+              color:      soloMios ? '#fff'    : '#013551',
+              borderColor: '#013551',
             }}
           >
-            {soloMios ? '👤 Mis presupuestos' : '👥 Todos'}
+            {soloMios ? 'Mis presupuestos' : 'Todos'}
           </button>
           <select style={{ ...S.select, width:'auto' }} value={exportPeriod.type} onChange={e => setExportPeriod(p => ({...p, type:e.target.value}))}>
             <option value="mes">Por mes</option><option value="anio">Por año</option>
@@ -422,50 +421,24 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
               {ESTADOS_PPTO.map(e => <option key={e} value={e}>{ESTADOS_PPTO_LABELS[e]}</option>)}
             </select>
           )}
-          {canDownloadExcel(userRole) && <button style={S.btnPrimary} onClick={exportExcel}>📊 Exportar</button>}
-          <button style={{ ...S.btnPrimary, background:'#c8264a' }} onClick={() => setEditing('new')}>+ Nuevo presupuesto</button>
+          {canDownloadExcel(userRole) && <button style={{ ...S.btnPrimary, background:'#fff', color:'#013551', border:'1.5px solid #013551' }} onClick={exportExcel}>Exportar</button>}
+          <button style={{ ...S.btnPrimary, background:'#C3114D', border:'1px solid #C3114D' }} onClick={() => setEditing('new')}>+ Nuevo presupuesto</button>
         </div>
       </div>
-
-      {/* Métricas — solo admin y financiero */}
-      {['admin','financiero'].includes(userRole) && (<>
-      <div style={{ ...S.grid4, marginBottom:16 }}>
-        <div style={S.metricNavy}><div style={{ fontSize:11, color:'#8ab4d4', marginBottom:4 }}>Facturado {anioActual}</div><div style={{ fontSize:18, fontWeight:800, color:'#fff' }}>{fmt(globales.facturado)}</div></div>
-        <div style={S.metricCard}><div style={{ fontSize:11, color:'#8aa0b8', marginBottom:4 }}>Costo facturado</div><div style={{ fontSize:18, fontWeight:700 }}>{fmt(globales.costoFact)}</div></div>
-        <div style={S.metricTeal}><div style={{ fontSize:11, color:'#0d6e69', marginBottom:4 }}>Margen facturado</div><div style={{ fontSize:18, fontWeight:700, color:'#0d6e69' }}>{fmt(globales.margenFact)}</div></div>
-        <div style={S.metricFucsia}><div style={{ fontSize:11, color:'#c8264a', marginBottom:4 }}>Pendiente facturar</div><div style={{ fontSize:18, fontWeight:700, color:'#c8264a' }}>{pendFacturar.length} pptos</div></div>
-      </div>
-
-      {/* Chart pendientes */}
-      {chartData.length > 0 && (
-        <div style={{ ...S.card, marginBottom:16 }}>
-          <div style={{ fontSize:13, fontWeight:700, color:'#0d3b5e', marginBottom:12 }}>Presupuestos pendientes de facturar por cliente</div>
-          {chartData.map(([cli, n]) => (
-            <div key={cli} style={{ display:'flex', alignItems:'center', gap:10, marginBottom:6 }}>
-              <div style={{ width:130, fontSize:12, color:'#5a7a9a', textAlign:'right', flexShrink:0, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{cli}</div>
-              <div style={{ flex:1, background:'#f0f4f8', borderRadius:4, height:20, overflow:'hidden' }}>
-                <div style={{ width:`${(n/maxCount)*100}%`, background:'#c8264a', height:'100%', borderRadius:4 }}/>
-              </div>
-              <div style={{ fontSize:12, fontWeight:700, color:'#0d3b5e', minWidth:20 }}>{n}</div>
-            </div>
-          ))}
-        </div>
-      )}
-      </>)}
 
       {/* Filtros */}
       <div style={{ display:'flex', gap:8, marginBottom:12, flexWrap:'wrap', alignItems:'center' }}>
         <input style={{ ...S.input, maxWidth:260 }} value={search} onChange={e => setSearch(e.target.value)} placeholder="Buscar…"/>
         <div style={{ display:'flex', gap:4, flexWrap:'wrap' }}>
-          <button onClick={() => setFiltro('todos')} style={{ ...S.btnSm, background:filtroEstado==='todos'?'#0d3b5e':'#fff', color:filtroEstado==='todos'?'#fff':'#0d3b5e', fontSize:11 }}>Todos</button>
+          <button onClick={() => setFiltro('todos')} style={{ ...S.btnSm, background:filtroEstado==='todos'?'#013551':'#eef1f5', color:filtroEstado==='todos'?'#fff':'#013551', border:'none', borderRadius:999, padding:'5px 13px', fontSize:12 }}>Todos</button>
           {ESTADOS_PPTO.map(e => (
-            <button key={e} onClick={() => setFiltro(e)} style={{ ...S.btnSm, background:filtroEstado===e?ESTADOS_PPTO_COLORS[e]:'#fff', color:filtroEstado===e?'#fff':ESTADOS_PPTO_COLORS[e], borderColor:ESTADOS_PPTO_COLORS[e]+'66', fontSize:11 }}>
+            <button key={e} onClick={() => setFiltro(e)} style={{ ...S.btnSm, background:filtroEstado===e?estadoUI(e,ESTADOS_PPTO_COLORS[e]).fg:estadoUI(e,ESTADOS_PPTO_COLORS[e]).bg, color:filtroEstado===e?'#fff':estadoUI(e,ESTADOS_PPTO_COLORS[e]).fg, border:'none', borderRadius:999, padding:'5px 13px', fontSize:12 }}>
               {ESTADOS_PPTO_LABELS[e]}
             </button>
           ))}
           <div style={{width:1,height:20,background:'#dde6ef',margin:'0 4px'}}/>
           {['todos', String(new Date().getFullYear()), String(new Date().getFullYear()-1)].map(a=>(
-            <button key={a} onClick={()=>setFiltroAnio(a)} style={{...S.btnSm,background:filtroAnio===a?'#5b21b6':'#fff',color:filtroAnio===a?'#fff':'#5b21b6',borderColor:'#7c3aed44',fontSize:11}}>
+            <button key={a} onClick={()=>setFiltroAnio(a)} style={{...S.btnSm,background:filtroAnio===a?'#C3114D':'#fdeef3',color:filtroAnio===a?'#fff':'#C3114D',border:'none',borderRadius:999,padding:'5px 13px',fontSize:12}}>
               {a==='todos'?'Todos los años':a}
             </button>
           ))}
