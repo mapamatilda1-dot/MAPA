@@ -550,9 +550,9 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
                 </div>
               ))}
             </div>
-            <div style={{ display:'flex', gap:8, marginBottom:12, alignItems:'center' }}>
-              <span style={{ fontSize:12, color:'#5a7a9a', flexShrink:0 }}>Estado:</span>
-              <select style={{ ...S.select, flex:1 }} value={popupPpto.estado}
+            <div style={{ marginBottom:10 }}>
+              <div style={{ fontSize:10, color:'#F39524', fontWeight:700, letterSpacing:1, textTransform:'uppercase', marginBottom:4 }}>Estado</div>
+              <select style={{ ...S.select, width:'100%', fontSize:15, fontWeight:700, padding:'10px 12px', color:estadoUI(popupPpto.estado, ESTADOS_PPTO_COLORS[popupPpto.estado]).fg, border:'2px solid '+estadoUI(popupPpto.estado, ESTADOS_PPTO_COLORS[popupPpto.estado]).fg }} value={popupPpto.estado}
                 onChange={e => {
                   if (!canChangeEstadoPpto(userRole, e.target.value)) { showToast('⚠️ Sin permiso'); return; }
                   changeEstado(popupPpto.id, e.target.value, popupPpto.estado);
@@ -560,21 +560,23 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
                 }}>
                 {ESTADOS_PPTO.map(e => <option key={e} value={e}>{ESTADOS_PPTO_LABELS[e]}</option>)}
               </select>
+            </div>
+            <div style={{ display:'flex', gap:6, marginBottom:14, alignItems:'center', flexWrap:'wrap' }}>
               {['admin','financiero'].includes(userRole) && contratosLista.length > 0 && (
-                <select title="Contrato público al que descuenta este presupuesto" style={{ ...S.select, width:'auto', flexShrink:0 }}
+                <select title="Contrato público al que descuenta este presupuesto" style={{ ...S.select, flex:'1 1 120px', minWidth:0, maxWidth:200, fontSize:11, padding:'5px 6px', color:'#5a7a9a' }}
                   value={popupPpto.contrato_id || ''} onChange={e => asignarContrato(popupPpto, e.target.value)}>
-                  <option value="">📑 Sin contrato</option>
+                  <option value="">Sin contrato</option>
                   {contratosLista.map(c => <option key={c.id} value={c.id}>📑 {c.nombre}</option>)}
                 </select>
               )}
               {userRole === 'admin' && (
-                <label title="Si está activo, solo lo ven admin, financiero y quien lo creó o tiene asignado" style={{ display:'flex', alignItems:'center', gap:6, fontSize:12, cursor:'pointer', flexShrink:0, padding:'6px 10px', background:popupPpto.oculto?'#1f2937':'#f8fafc', color:popupPpto.oculto?'#fff':'inherit', borderRadius:6, border:'1px solid #dde6ef' }}>
+                <label title="Si está activo, solo lo ven admin, financiero y quien lo creó o tiene asignado" style={{ display:'flex', alignItems:'center', gap:6, fontSize:12, cursor:'pointer', flexShrink:0, padding:'4px 8px', background:popupPpto.oculto?'#1f2937':'#f8fafc', color:popupPpto.oculto?'#fff':'inherit', borderRadius:6, border:'1px solid #dde6ef' }}>
                   <input type="checkbox" checked={!!popupPpto.oculto} onChange={() => toggleOculto(popupPpto)} style={{ cursor:'pointer' }}/>
                   🔒 Oculto
                 </label>
               )}
               {canMarkEjecutado(userRole) && (
-                <label style={{ display:'flex', alignItems:'center', gap:6, fontSize:12, cursor:'pointer', flexShrink:0, padding:'6px 10px', background:popupPpto.ejecutado?'#edf7ed':'#f8fafc', borderRadius:6, border:'1px solid #dde6ef' }}>
+                <label style={{ display:'flex', alignItems:'center', gap:6, fontSize:12, cursor:'pointer', flexShrink:0, padding:'4px 8px', background:popupPpto.ejecutado?'#edf7ed':'#f8fafc', borderRadius:6, border:'1px solid #dde6ef' }}>
                   <input type="checkbox" checked={!!popupPpto.ejecutado} onChange={() => { markEjecutado(popupPpto); setPopupPpto(prev => ({...prev, ejecutado:!prev.ejecutado})); }} style={{ cursor:'pointer' }}/>
                   Ejecutado
                 </label>
