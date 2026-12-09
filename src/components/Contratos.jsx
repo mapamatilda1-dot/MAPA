@@ -412,7 +412,7 @@ export default function Contratos({ userRole, userEmail }) {
       {modal?.tipo === 'contrato' && <FormContrato datos={modal.datos} onSave={guardarContrato} onClose={() => setModal(null)} />}
       {modal?.tipo === 'rubro' && <FormRubro datos={modal.datos} onSave={guardarRubro} onClose={() => setModal(null)} />}
       {modal?.tipo === 'ejec' && <FormEjec datos={modal.datos} onSave={guardarEjec} onClose={() => setModal(null)} />}
-      {modal?.tipo === 'factura' && sel && <FormFactura datos={modal.datos} rubros={R.rs} pptos={R.ps} onSave={guardarFactura} onClose={() => setModal(null)} />}
+      {modal?.tipo === 'factura' && sel && <FormFactura datos={modal.datos} rubros={R.rs} pptosInfo={R.detallePptos} facturas={R.fs} onSave={guardarFactura} onClose={() => setModal(null)} />}
       {modal?.tipo === 'vincular' && sel && (
         <Modal titulo="Vincular presupuesto al contrato" onClose={() => setModal(null)} ancho={620}>
           <input style={{ ...inp, marginBottom: 10 }} placeholder="Buscar por nombre, número o cliente…" value={buscaP} onChange={e => setBuscaP(e.target.value)} />
@@ -521,17 +521,42 @@ function FormEjec({ datos, onSave, onClose }) {
   );
 }
 
-function FormFactura({ datos, rubros, pptos, onSave, onClose }) {
+function FormFactura({ datos, rubros, pptosInfo, facturas, onSave, onClose }) {
   const [d, set, setD] = useForm(datos);
+  const [verTodos, setVerTodos] = useState(false);
+  const [auto, setAuto] = useState(!datos.id);
   const ids = d.presupuesto_ids || [];
-  const alternar = id => setD(p => ({ ...p, presupuesto_ids: ids.includes(id) ? ids.filter(x => x !== id) : [...ids, id] }));
+
+  // Lo ya facturado por presupuesto (sin contar la factura que se está editando).
+  // Si una factura cubre varios presupuestos, su monto se reparte en proporción al total de cada uno.
+  const info = useMemo(() => {
+    const tot = {}; pptosInfo.forEach(x => { tot[x.p.id] = x.total; });
+    const fact = {}; pptosInfo.forEach(x => { fact[x.p.id] = 0; });
+    facturas.filter(f => f.id !== d.id).forEach(f => {
+      const cub = (f.presupuesto_ids || []).filter(id => tot[id] !== undefined);
+      const suma = cub.reduce((a, id) => a + tot[id], 0);
+      cub.forEach(id => { fact[id] += suma > 0 ? num(f.monto) * tot[id] / suma : num(f.monto) / cub.length; });
+    });
+    return pptosInfo.map(x => ({ ...x, facturado: fact[x.p.id], pendiente: Math.max(0, x.total - fact[x.p.id]) }));
+  }, [pptosInfo, facturas, d.id]);
+
+  const visibles = info.filter(x => verTodos || x.pendiente > 0.009 || ids.includes(x.p.id));
+  const ocultos = info.length - visibles.length;
+
+  const alternar = id => {
+    const nuevos = ids.includes(id) ? ids.filter(x => x !== id) : [...ids, id];
+    setD(p => {
+      const sug = info.filter(x => nuevos.includes(x.p.id)).reduce((a, x) => a + x.pendiente, 0);
+      return { ...p, presupuesto_ids: nuevos, monto: auto && nuevos.length ? String(Math.round(sug * 100) / 100) : p.monto };
+    });
+  };
   return (
     <Modal titulo={d.id ? 'Editar factura' : 'Nueva factura'} onClose={onClose} ancho={580}>
       <div style={{ display: 'grid', gap: 10 }}>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
           <Campo label="N.º de factura"><input style={inp} value={d.numero || ''} onChange={set('numero')} placeholder="001-001-000000123" /></Campo>
           <Campo label="Fecha"><input type="date" style={inp} value={d.fecha || ''} onChange={set('fecha')} /></Campo>
-          <Campo label="Monto (sin IVA)"><input style={inp} inputMode="decimal" value={d.monto ?? ''} onChange={set('monto')} /></Campo>
+          <Campo label="Monto (sin IVA)"><input style={inp} inputMode="decimal" value={d.monto ?? ''} onChange={e => { setAuto(false); set('monto')(e); }} /></Campo>
         </div>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
           <Campo label="Rubro (opcional)">
@@ -544,16 +569,28 @@ function FormFactura({ datos, rubros, pptos, onSave, onClose }) {
             <select style={inp} value={d.estado || 'emitida'} onChange={set('estado')}><option value="emitida">Emitida</option><option value="cobrada">Cobrada</option><option value="anulada">Anulada</option></select>
           </Campo>
         </div>
-        {pptos.length > 0 && (
+        {info.length > 0 && (
           <div>
-            <div style={{ fontSize: 11, color: '#8aa0b8', textTransform: 'uppercase', letterSpacing: '.04em', marginBottom: 4 }}>Presupuestos que cubre esta factura</div>
-            <div style={{ maxHeight: 150, overflowY: 'auto', border: '1px solid ' + C.border, borderRadius: 7, padding: '4px 10px' }}>
-              {pptos.map(p => (
-                <label key={p.id} style={{ display: 'flex', gap: 8, alignItems: 'center', fontSize: 13, padding: '3px 0', cursor: 'pointer' }}>
-                  <input type="checkbox" checked={ids.includes(p.id)} onChange={() => alternar(p.id)} />{p.nomenclatura || p.nombre}
+            <div style={{ fontSize: 11, color: '#8aa0b8', textTransform: 'uppercase', letterSpacing: '.04em', marginBottom: 4 }}>Presupuestos que cubre esta factura (solo con saldo por facturar)</div>
+            <div style={{ maxHeight: 190, overflowY: 'auto', border: '1px solid ' + C.border, borderRadius: 7, padding: '4px 10px' }}>
+              {visibles.length === 0 && <Vacio t="Todos los presupuestos de este contrato ya están facturados completos." />}
+              {visibles.map(x => (
+                <label key={x.p.id} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: 13, padding: '5px 0', cursor: 'pointer' }}>
+                  <input type="checkbox" checked={ids.includes(x.p.id)} onChange={() => alternar(x.p.id)} style={{ width: 16, height: 16, margin: '2px 0 0', flexShrink: 0 }} />
+                  <span style={{ flex: 1, minWidth: 0 }}>
+                    {x.p.nomenclatura || x.p.nombre}
+                    <span style={{ display: 'block', fontSize: 11, color: x.pendiente > 0.009 ? '#7a5500' : C.green }}>
+                      {x.pendiente > 0.009 ? `Por facturar ${$(x.pendiente)} de ${$(x.total)}` : `Facturado completo (${$(x.total)})`}
+                    </span>
+                  </span>
                 </label>
               ))}
             </div>
+            {(ocultos > 0 || verTodos) && (
+              <a style={{ cursor: 'pointer', color: C.blue, fontSize: 12 }} onClick={() => setVerTodos(v => !v)}>
+                {verTodos ? 'Ocultar los ya facturados' : `Mostrar también los ya facturados (${ocultos})`}
+              </a>
+            )}
           </div>
         )}
         <Campo label="Notas"><input style={inp} value={d.notas || ''} onChange={set('notas')} /></Campo>
