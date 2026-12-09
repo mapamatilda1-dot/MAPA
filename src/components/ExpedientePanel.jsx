@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
 import { calcPpto, fmt } from '../calc';
 import { ESTADOS_BRIEF_LABELS, ESTADOS_BRIEF_COLORS, ESTADOS_PROPUESTA_LABELS, ESTADOS_PROPUESTA_COLORS, ESTADOS_PPTO_LABELS, ESTADOS_PPTO_COLORS } from '../roles';
-import { generatePdfClienteHTML } from './PdfCliente';
+import { generatePdfClienteHTML, generatePdfFinancieroHTML } from './PdfCliente';
 import { buildPDFHtml as buildProformaPdfHtml } from './Proformas';
 import { generateActaPdfHTML } from './ActaPdfGenerator';
 import { generateScoutingPdfHTML } from './ScoutingPdfGenerator';
@@ -62,6 +62,8 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
   const [scoutings, setScoutings]   = useState([]);
   const [informes, setInformes]     = useState([]);
   const [loading, setLoading]       = useState(true);
+  const [historial, setHistorial]   = useState([]);
+  const puedeHistorial = ['admin','financiero'].includes(userRole);
 
   useEffect(() => {
     if (!briefId && !presupuestoId) return;
@@ -139,6 +141,33 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
       setInformes([]);
     }
     setLoading(false);
+  }
+
+  async function cargarHistorial(ids) {
+    if (!puedeHistorial || !ids?.length) { setHistorial([]); return; }
+    const { data } = await supabase.from('presupuesto_historial')
+      .select('id,presupuesto_id,creado_en,motivo,estado,nomenclatura,nombre,cambiado_por')
+      .in('presupuesto_id', ids).order('creado_en', { ascending: false }).limit(60);
+    setHistorial(data || []);
+  }
+  useEffect(() => { cargarHistorial(presupuestos.map(p => p.id)); }, [presupuestos, userRole]);
+
+  async function traerCopia(id) {
+    const { data, error } = await supabase.from('presupuesto_historial').select('*').eq('id', id).single();
+    if (error || !data) { alert('No se pudo leer la copia: ' + (error?.message || '')); return null; }
+    return data;
+  }
+  async function verCostosCopia(h) {
+    const c = await traerCopia(h.id); if (!c) return;
+    const pseudo = { ...(c.datos || {}), id: c.presupuesto_id, items: c.items || [], opciones_adicionales: c.opciones_adicionales || [] };
+    try { abrirPdf(generatePdfFinancieroHTML(pseudo, null)); } catch (e) { alert('No se pudo generar el PDF: ' + e.message); }
+  }
+  async function restaurarCopia(h) {
+    if (!window.confirm('¿Restaurar los ítems de esta copia (' + new Date(h.creado_en).toLocaleString('es-EC') + ')?\n\nLa versión actual también se guarda en el historial, así que podrás volver atrás.')) return;
+    const { error } = await supabase.rpc('restaurar_version_presupuesto', { p_historial_id: h.id });
+    if (error) { alert('No se pudo restaurar: ' + error.message); return; }
+    alert('Restaurado ✓');
+    loadAll();
   }
 
   if (!briefId && !presupuestoId) return null;
@@ -547,18 +576,18 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
                 </Section>
               )}
 
-              {/* Versiones de presupuestos — solo las guardadas con "Nueva versión" */}
-              {versiones.filter(v=>v.estado==='enviado_cliente').length > 0 && (
-                <Section icon="🗂️" title="Versiones enviadas al cliente" count={versiones.filter(v=>v.estado==='enviado_cliente').length}>
+              {/* Versiones de presupuestos — las guardadas con "Nueva versión" (en cualquier estado) */}
+              {versiones.length > 0 && (
+                <Section icon="🗂️" title="Versiones guardadas" count={versiones.length}>
                   <div style={{ position:'relative', paddingLeft:16 }}>
                     <div style={{ position:'absolute', left:6, top:0, bottom:0, width:2, background:'#e8e8e8', borderRadius:2 }}/>
-                    {versiones.filter(v=>v.estado==='enviado_cliente').map((v, i) => {
+                    {versiones.map((v, i) => {
                       const ppto = presupuestos.find(p => p.id === v.presupuesto_id);
                       return (
                         <div key={v.id} style={{ position:'relative', marginBottom:12, paddingLeft:12 }}>
                           <div style={{ position:'absolute', left:-10, top:4, width:10, height:10, borderRadius:'50%', background:'#0d3b5e', border:'2px solid #fff' }}/>
                           <div style={{ fontSize:11, color:'#888', marginBottom:3 }}>
-                            v{v.version_num} · {fmtDate(v.created_at?.slice(0,10))} · {v.created_by}
+                            v{v.version_num} · {fmtDate(v.created_at?.slice(0,10))} · {ESTADOS_PPTO_LABELS[v.estado] || v.estado} · {v.created_by}
                           </div>
                           <div style={{ display:'flex', alignItems:'center', gap:8 }}>
                             <span style={{ fontSize:12, color:'#555' }}>{ppto?.nomenclatura || 'Presupuesto'}</span>
@@ -599,6 +628,22 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
                       );
                     })}
                   </div>
+                </Section>
+              )}
+              {/* Historial automático (copias de seguridad con costos) — solo admin y financiero */}
+              {puedeHistorial && historial.length > 0 && (
+                <Section icon="🛟" title="Historial automático (copias de seguridad)" count={historial.length}>
+                  <div style={{ fontSize:11, color:'#8aa0b8', marginBottom:8 }}>Se guarda sola una copia antes de cada cambio de estado o edición de ítems. Solo la ven admin y financiero.</div>
+                  {historial.map(h => (
+                    <div key={h.id} style={{ background:'#f8fafc', border:'1px solid #eee', borderRadius:8, padding:'8px 10px', marginBottom:6 }}>
+                      <div style={{ fontSize:12, color:'#013551', fontWeight:600 }}>{new Date(h.creado_en).toLocaleString('es-EC')}</div>
+                      <div style={{ fontSize:11, color:'#555', marginTop:2 }}>{h.motivo}{h.cambiado_por ? ' · ' + h.cambiado_por : ''}</div>
+                      <div style={{ display:'flex', gap:8, marginTop:6 }}>
+                        <button onClick={() => verCostosCopia(h)} style={{ fontSize:11, padding:'3px 9px', borderRadius:6, border:'1px solid #ddd', background:'#fff', cursor:'pointer', color:'#013551' }}>💰 Ver costos</button>
+                        <button onClick={() => restaurarCopia(h)} style={{ fontSize:11, padding:'3px 9px', borderRadius:6, border:'1px solid #C3114D55', background:'#fff', cursor:'pointer', color:'#C3114D' }}>↩ Restaurar</button>
+                      </div>
+                    </div>
+                  ))}
                 </Section>
               )}
             </>

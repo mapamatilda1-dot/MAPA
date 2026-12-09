@@ -69,7 +69,10 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
   const [loading, setLoading]     = useState(false);
   const [loadError, setLoadError]  = useState('');
 
-  useEffect(() => { fetchAll(); }, [soloMios]);
+  // La lista se recarga al cambiar "mis presupuestos" o el año. Las tablas de referencia
+  // (categorías, clientes, config…) se cargan UNA vez: antes se volvían a pedir tras cada cambio.
+  useEffect(() => { fetchPptos(); }, [soloMios, filtroAnio]);
+  useEffect(() => { cargarReferencias(); }, []);
 
   // Contratos activos (solo admin/financiero) para asignar el presupuesto a un contrato
   const [contratosLista, setContratosLista] = useState([]);
@@ -87,9 +90,18 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
     fetchAll();
   }
 
-  async function fetchAll() {
+  // Presupuestos: solo el año elegido (si no es "todos los años") — mucho menos datos por carga
+  async function fetchPptos() {
     setLoading(true);
     let query = supabase.from('presupuestos').select('*').order('created_at', { ascending: false });
+    if (filtroAnio !== 'todos') {
+      const y = parseInt(filtroAnio, 10);
+      if (y) query = query.or(
+        `and(fecha_evento.gte.${y}-01-01,fecha_evento.lte.${y}-12-31),` +
+        `and(created_at.gte.${y}-01-01,created_at.lt.${y + 1}-01-01),` +
+        `nomenclatura.ilike.%-${String(y).slice(2)}`
+      );
+    }
     if (soloMios) {
       // Buscar nombre del productor asociado al email del usuario
       const {data: prod} = await supabase.from('productores').select('nombre').eq('email', userEmail).single();
@@ -106,22 +118,32 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
         query = query.or('created_by.eq.' + userEmail + ',productor_email.eq.' + userEmail);
       }
     }
-    // Cada consulta actualiza su estado apenas responde: si una tarda o falla,
-    // no bloquea la lista de presupuestos.
     setLoadError('');
-    const tareas = [
-      query.then(r => { if (r.error) setLoadError('No se pudieron cargar los presupuestos: ' + r.error.message); else if (r.data) setPptos(r.data); }),
+    try {
+      const r = await query;
+      if (r.error) setLoadError('No se pudieron cargar los presupuestos: ' + r.error.message);
+      else if (r.data) setPptos(r.data);
+    } catch (e) {
+      setLoadError('Error de conexión: ' + (e?.message || e));
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  // Tablas de referencia: cada una actualiza su estado apenas responde, sin bloquear la lista
+  async function cargarReferencias() {
+    await Promise.allSettled([
       supabase.from('categorias').select('*').order('nombre').then(r => { if (r.data) setCats(r.data); }),
       supabase.from('clientes').select('*').order('nombre').then(r => { if (r.data) setClis(r.data); }),
       supabase.from('config').select('*').single().then(r => { if (r.data) setCfg(r.data); }),
       supabase.from('ejecutivos').select('*').order('nombre').then(r => { if (r.data) setEjecs(r.data); }),
       supabase.from('productores').select('*').order('nombre').then(r => { if (r.data) setProds(r.data); }),
-      supabase.from('briefs').select('id, nombre, cliente_nombre, fecha_entrega, fecha_evento, dias_evento, lugar, ciudad, pax, ejecutivo_nombre, ejecutivo_email').order('nombre').then(r => { if (r.data) setBriefs(r.data); }),
-    ];
-    // La pantalla deja de decir "Cargando" en cuanto llegan los presupuestos
-    tareas[0].catch(e => setLoadError('Error de conexión: ' + (e?.message || e))).finally(() => setLoading(false));
-    await Promise.allSettled(tareas);
+      supabase.from('briefs').select('id, nombre, cliente_nombre, fecha_entrega, fecha_evento, dias_evento, lugar, ciudad, pax, ejecutivo_nombre, ejecutivo_email').order('nombre').then(r => { if (r.data) setBriefs(r.data); })
+    ]);
   }
+
+  // fetchAll = solo la lista (lo usan los cambios de estado, borrados, etc.)
+  const fetchAll = fetchPptos;
 
   function showToast(m) { setToast(m); setTimeout(() => setToast(''), 3000); }
 
@@ -290,8 +312,19 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
     return null;
   }
 
-  function exportExcel() {
-    const filtrados = pptos.filter(p => {
+  async function exportExcel() {
+    let base = pptos;
+    if (filtroAnio !== 'todos' && String(exportPeriod.anio) !== filtroAnio) {
+      const y = exportPeriod.anio;
+      const { data, error } = await supabase.from('presupuestos').select('*').or(
+        `and(fecha_evento.gte.${y}-01-01,fecha_evento.lte.${y}-12-31),` +
+        `and(created_at.gte.${y}-01-01,created_at.lt.${y + 1}-01-01),` +
+        `nomenclatura.ilike.%-${String(y).slice(2)}`
+      );
+      if (error) { showToast('Error al cargar ' + y + ': ' + error.message); return; }
+      base = data || [];
+    }
+    const filtrados = base.filter(p => {
       const y = anioEfectivo(p);
       if (y === null) return false;
       if (exportPeriod.cliente !== 'todos' && p.cliente !== exportPeriod.cliente) return false;
@@ -337,7 +370,7 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
         cfg={cfg} categorias={categorias} clientes={clientes}
         ejecutivos={ejecutivos} productores={productores} logoUrl={logoUrl} userRole={userRole}
         briefs={briefs.map(b => ({ ...b, _usado: pptos.some(p => p.brief_id === b.id && p.id !== (editing?.id)) }))}
-        onSave={() => { setEditing(null); fetchAll(); showToast('Presupuesto guardado ✓'); }}
+        onSave={() => { setEditing(null); fetchPptos(); cargarReferencias(); showToast('Presupuesto guardado ✓'); }}
         onCancel={() => setEditing(null)}
       />
     );

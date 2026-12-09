@@ -1204,7 +1204,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
               {(p.fee_agencia||0)>0&&<span> · Fee {p.fee_agencia}%: <strong style={{color:'#5b21b6'}}>{fmt(totales.feeAgencia)}</strong> · Total c/fee: <strong style={{color:'#0d3b5e'}}>{fmt(totales.totalSinIva)}</strong></span>}
             </span>
             <div style={{display:'flex',gap:8}}>
-              {p.estado==='enviado_cliente' && p.id && (
+              {p.id && (
                 <button style={{...S.btnPrimary,background:'#7c3aed'}} onClick={async()=>{
                   await saveVersion(p, p.estado);
                   showToast('📄 Versión guardada en el expediente ✓');
