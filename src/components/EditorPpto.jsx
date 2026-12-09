@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { supabase } from '../lib/supabase';
-import { notifyPresupuestoAprobado, notifyPresupuestoCerrado } from '../notifyHelper';
+
 import { S, Label, Badge, Toast, Modal } from '../styles.jsx';
 import { calcItem, calcPpto, genNomenclatura, extraerNumeroNomenclatura, proveedoresDe, fmt, fmtPct, fmtDate } from '../calc';
 import { generatePdfClienteHTML, generatePdfFinancieroHTML, generateExcelFinancieroData } from './PdfCliente';
@@ -1047,7 +1047,6 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
               await supabase.from('presupuestos').update({ estado: nuevoEstado }).eq('id', p.id);
               await saveVersion({ ...p, estado: nuevoEstado }, nuevoEstado);
               if (nuevoEstado === 'aprobado') {
-                notifyPresupuestoAprobado(p);
                 if (p.fecha_evento) {
                   const fechaFin = (() => {
                     if (!p.dias_evento || p.dias_evento <= 1) return p.fecha_evento;
@@ -1916,7 +1915,6 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
                 disabled={!puedecerrarse && !p.cerrado_produccion}
                 onChange={e => {
                   setField('cerrado_produccion', e.target.checked);
-                  if (e.target.checked) notifyPresupuestoCerrado(p);
                 }}
                 style={{width:18,height:18,cursor:puedecerrarse?'pointer':'not-allowed',accentColor:'#2e8b4e'}}/>
               <label htmlFor="cerrado_prod" style={{fontSize:13,fontWeight:600,cursor:puedecerrarse?'pointer':'default',color:p.cerrado_produccion?'#2e8b4e':puedecerrarse?'#0d3b5e':'#aaa'}}>

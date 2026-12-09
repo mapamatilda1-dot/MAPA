@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
-import { notifyBriefNuevo } from '../notifyHelper';
+import { notifyBriefNuevo, notifyBriefCambio } from '../notifyHelper';
 import { canCreateBrief, canEditBrief, canDeleteBrief, ESTADOS_BRIEF, ESTADOS_BRIEF_LABELS, ESTADOS_BRIEF_COLORS } from '../roles';
 import ExpedientePanel from './ExpedientePanel';
 import ListadoProduccion from './ListadoProduccion';
@@ -491,7 +491,21 @@ export default function Briefs({ userRole, userEmail }) {
 
   if (view === 'form') return (
     <div>
-      <div style={{ fontSize:16, fontWeight:500, marginBottom:'1rem' }}>{editBrief ? 'Editar proyecto' : 'Nuevo proyecto'}</div>
+      <div style={{ display:'flex', alignItems:'center', gap:10, marginBottom:'1rem', flexWrap:'wrap' }}>
+        <div style={{ fontSize:16, fontWeight:500, flex:1 }}>{editBrief ? 'Editar proyecto' : 'Nuevo proyecto'}</div>
+        {editBrief && (
+          <button type="button" title="Guarda primero los cambios y luego pulsa este botón para avisar al equipo por correo"
+            onClick={async () => {
+              const cambio = window.prompt('¿Qué cambió? (opcional, saldrá en el correo)', '');
+              if (cambio === null) return;
+              const r = await notifyBriefCambio(editBrief, cambio, userEmail);
+              alert(r?.ok ? 'Correo enviado al equipo ✓' : 'No se pudo enviar el correo');
+            }}
+            style={{ padding:'7px 14px', borderRadius:8, border:'1.5px solid #C3114D', background:'#fff', color:'#C3114D', fontWeight:600, fontSize:13, cursor:'pointer' }}>
+            ✉️ Enviar cambio al equipo
+          </button>
+        )}
+      </div>
       <BriefForm
         clientes={clientes} ejecutivos={ejecutivos}
         initial={editBrief || {}}

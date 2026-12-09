@@ -23,10 +23,11 @@ async function callEdgeFunction(name, body) {
 
 export const notifyBriefNuevo       = (brief)            => callEdgeFunction('notify-brief-nuevo',           { brief });
 export const notifyPropuestaNueva   = (propuesta)        => callEdgeFunction('notify-propuesta-nueva',       { propuesta });
-export const notifyPresupuestoAprobado = (ppto)          => callEdgeFunction('notify-presupuesto-aprobado',  { ppto });
-export const notifyPresupuestoCerrado  = (ppto)          => callEdgeFunction('notify-presupuesto-cerrado',   { ppto });
 export const notifyLiquidacion      = (liq)              => callEdgeFunction('notify-liquidacion',            { liq });
 export const notifySolicitudAprobada = (solicitud, solicitanteEmail) => callEdgeFunction('notify-solicitud-aprobada', { solicitud, solicitanteEmail });
 
 export const notifyProductorAsignado = (ppto) => callEdgeFunction('notify-productor-asignado', { ppto });
 export const notifyTareaAsignada     = (tarea) => callEdgeFunction('notify-tarea-asignada',     { tarea });
+
+export const notifyBriefCambio = (brief, cambio, enviadoPor) => callEdgeFunction('notify-brief', { brief, cambio, enviadoPor });
+export const notifySolicitudRechazada = (solicitud, solicitanteEmail) => callEdgeFunction('notify-solicitud-rechazada', { solicitud, solicitanteEmail });

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
-import { notifySolicitudAprobada } from '../notifyHelper';
+import { notifySolicitudAprobada, notifySolicitudRechazada } from '../notifyHelper';
 import { construirCodigos, numPpto } from '../solCodigo';
 
 // ── Helpers ───────────────────────────────────────────────────
@@ -714,8 +714,18 @@ export default function Solicitudes({ userRole, userEmail, userName, presupuesto
     }
     // Enviar correo — limpiar campos internos antes de serializar
     try {
+      // Número de la solicitud (ej. 296-B): se calcula con todas las solicitudes del mismo presupuesto
+      let codigoCorreo = '';
+      try {
+        const [{data:todas},{data:pp}] = await Promise.all([
+          supabase.from('solicitudes').select('id,presupuesto_id,presupuesto_nombre,created_at,codigo'),
+          supabase.from('presupuestos').select('id,nombre,nomenclatura').eq('id', data.presupuesto_id),
+        ]);
+        codigoCorreo = construirCodigos(todas||[], pp||[]).get(String(savedId)) || '';
+      } catch(e) { /* sin número: el correo sale igual */ }
       const solParaCorreo = {
         id: savedId,
+        codigo: codigoCorreo,
         presupuesto_nombre: data.presupuesto_nombre,
         cliente_nombre: data.cliente_nombre,
         fecha_evento: data.fecha_evento,
@@ -742,7 +752,7 @@ export default function Solicitudes({ userRole, userEmail, userName, presupuesto
   async function marcarPagado(id) {
     await supabase.from('solicitudes').update({estado:'pagado'}).eq('id',id);
     const sol = solicitudes.find(s=>s.id===id);
-    if (sol?.created_by) notifySolicitudAprobada(sol, sol.created_by);
+    if (sol?.created_by) notifySolicitudAprobada({...sol, codigo: codigos.get(String(sol.id))||sol.codigo||''}, sol.created_by);
     setSolicitudes(prev=>prev.map(s=>s.id===id?{...s,estado:'pagado'}:s));
     showToast('Solicitud marcada como pagada ✓');
   }
@@ -751,9 +761,11 @@ export default function Solicitudes({ userRole, userEmail, userName, presupuesto
     if (!motivoRechazo.trim()) { alert('El motivo de rechazo es obligatorio'); return; }
     await supabase.from('solicitudes').update({estado:'rechazada',motivo_rechazo:motivoRechazo}).eq('id',rechazarModal.id);
     setSolicitudes(prev=>prev.map(s=>s.id===rechazarModal.id?{...s,estado:'rechazada',motivo_rechazo:motivoRechazo}:s));
+    // Avisar a quien hizo la solicitud, con el número y el motivo
+    if (rechazarModal.created_by) notifySolicitudRechazada({...rechazarModal, codigo: codigos.get(String(rechazarModal.id))||rechazarModal.codigo||'', motivo_rechazo: motivoRechazo}, rechazarModal.created_by);
     setRechazarModal(null);
     setMotivoRechazo('');
-    showToast('Solicitud rechazada');
+    showToast('Solicitud rechazada · se avisó a quien la pidió');
   }
 
   const filtered = solicitudes.filter(s=>filtro==='todos'||(filtro==='sin_liquidar'?(s.estado==='pagado'&&liqEstadoDe(s.id,liqMap)==='sin'):s.estado===filtro));
