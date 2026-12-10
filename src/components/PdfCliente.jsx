@@ -169,8 +169,6 @@ export function generatePdfClienteHTML(ppto, logoUrlOverride, mostrarSeparados=t
   </div>` : '';
 
   const infoFields = [
-    ['Cliente', ppto.cliente],
-    ['Evento',  ppto.nombre],
     ['Fecha evento',   fmtDate(ppto.fecha_evento)],
     ['Lugar',   ppto.lugar],
     ['PAX',     ppto.personas ? ppto.personas + ' personas' : ''],
@@ -189,8 +187,9 @@ export function generatePdfClienteHTML(ppto, logoUrlOverride, mostrarSeparados=t
 <meta charset="utf-8"/>
 <title>${ppto.nomenclatura || 'Presupuesto'}</title>
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:Arial,sans-serif; background:#fff; color:#1a1a2e; font-size:13px; }
+  body { font-family:'Montserrat',Arial,sans-serif; background:#fff; color:#1a1a2e; font-size:13px; }
   @media print {
     body { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
     .no-print { display:none; }
@@ -204,12 +203,18 @@ export function generatePdfClienteHTML(ppto, logoUrlOverride, mostrarSeparados=t
 </button>
 <div style="max-width:800px;margin:0 auto;padding:0;">
   <!-- HEADER -->
-  <div style="background:#013551;padding:22px 36px;display:flex;justify-content:space-between;align-items:center;">
-    <div style="background:#013551;">${logoTag}</div>
-    <div style="text-align:right;">
-      <div style="color:#F39524;font-size:9px;letter-spacing:2px;font-weight:700;text-transform:uppercase;margin-bottom:5px;">Propuesta Comercial</div>
-      <div style="color:#fff;font-size:11px;font-weight:700;font-family:monospace;">${ppto.nomenclatura || ''}</div>
-      <div style="color:#8ab4d4;font-size:11px;margin-top:4px;">Guayaquil, ${fmtDate(new Date().toISOString().slice(0,10))}</div>
+  <div style="background:#013551;padding:26px 36px 18px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px;">
+      <div style="flex:none;">${logoTag}</div>
+      <div style="text-align:right;max-width:520px;">
+        <div style="color:#F39524;font-size:10px;letter-spacing:4px;font-weight:500;text-transform:uppercase;margin-bottom:8px;">Propuesta Comercial</div>
+        <div style="color:#fff;font-size:26px;line-height:1.15;font-weight:700;text-transform:uppercase;letter-spacing:.3px;">${ppto.nombre || ''}</div>
+        ${ppto.cliente ? `<div style="color:#fff;font-size:14px;font-weight:400;margin-top:8px;">${ppto.cliente}</div>` : ''}
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.25);margin-top:18px;padding-top:10px;text-align:right;">
+      <div style="color:#9fb8cb;font-size:10px;font-weight:500;letter-spacing:1px;text-transform:uppercase;">${ppto.nomenclatura || ''}</div>
+      <div style="color:#9fb8cb;font-size:10px;font-weight:400;margin-top:3px;">Guayaquil, ${fmtDate(new Date().toISOString().slice(0,10))}</div>
     </div>
   </div>
   <div style="background:#C3114D;height:3px;"></div>
