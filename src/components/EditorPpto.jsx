@@ -735,8 +735,14 @@ export default function EditorPpto({ ppto, onSave, onCancel, cfg, categorias, cl
     if (numeroExistente) {
       nomenclatura = genNomenclatura(p.nombre, p.cliente, numeroExistente);
     } else {
-      const{count}=await supabase.from('presupuestos').select('*',{count:'exact',head:true});
-      nomenclatura=genNomenclatura(p.nombre,p.cliente,(count||0)+1);
+      // Número único entregado por la base de datos (SQL 11). Si todavía no se ejecutó, usa el método anterior.
+      const { data: numNuevo, error: errNum } = await supabase.rpc('siguiente_numero_ppto');
+      if (!errNum && numNuevo) {
+        nomenclatura=genNomenclatura(p.nombre,p.cliente,numNuevo);
+      } else {
+        const{count}=await supabase.from('presupuestos').select('*',{count:'exact',head:true});
+        nomenclatura=genNomenclatura(p.nombre,p.cliente,(count||0)+1);
+      }
     }
     const {_notify_productor, ...pClean} = p;
     const payload={...pClean,nomenclatura};
