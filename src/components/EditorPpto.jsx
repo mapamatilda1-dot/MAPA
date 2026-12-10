@@ -1354,6 +1354,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #F3952
                     style={{cursor:'grab',color:'rgba(255,255,255,.5)',fontSize:16,flexShrink:0}}>⠿</span>}
                   <span style={{flex:1,color:'#fff',fontWeight:700,fontSize:14,letterSpacing:0.5}}>{grupo.subcat||<em style={{opacity:.6}}>Sin nombre</em>}</span>
                   <span style={{fontSize:11,color:'#8ab4d4'}}>{grupo.items.length} ítems</span>
+                  <span title="Subtotal interno de esta subcategoría (no sale en el PDF del cliente)" style={{fontSize:12,color:'#fff',fontWeight:700,background:'rgba(255,255,255,.12)',borderRadius:6,padding:'2px 8px'}}>Subtotal {fmt((grupo.items||[]).filter(x=>!x._type).reduce((acc,x)=>acc+calcItem(x).precio,0))}</span>
                   {/* Renombrar subcategoría — siempre visible si tiene subcatId */}
                   {grupo.subcatId&&grupo.subcatId!=='__none__'&&(
                     <button onClick={()=>{

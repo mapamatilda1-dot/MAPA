@@ -72,7 +72,7 @@ export function generatePdfClienteHTML(ppto, logoUrlOverride, mostrarSeparados=t
   const subpptos = groupBySubppto(items);
   // Use uploaded logo from admin, or fall back to embedded logo
   const logoSrc = logoUrlOverride || LOGO_BASE64;
-  const logoTag = `<img src="${logoSrc}" style="height:90px;object-fit:contain;background:transparent;" alt="Matilda Event Designers" />`;
+  const logoTag = `<img src="${logoSrc}" style="height:38px;object-fit:contain;background:transparent;" alt="Matilda Event Designers" />`;
 
   // Single header row for all items
   const tableHeader = `
@@ -177,8 +177,8 @@ export function generatePdfClienteHTML(ppto, logoUrlOverride, mostrarSeparados=t
     ['Correo',  ppto.ejecutivo_email],
   ].filter(([,v]) => v).map(([l,v]) => `
     <div>
-      <div style="font-size:9px;color:#F39524;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:4px;">${l}</div>
-      <div style="font-size:12.5px;font-weight:600;color:#013551;line-height:1.35;">${v}</div>
+      <div style="font-size:8px;color:#F39524;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:3px;">${l}</div>
+      <div style="font-size:11px;font-weight:600;color:#013551;line-height:1.35;">${v}</div>
     </div>`).join('');
 
   return `<!DOCTYPE html>
@@ -203,23 +203,17 @@ export function generatePdfClienteHTML(ppto, logoUrlOverride, mostrarSeparados=t
 </button>
 <div style="max-width:800px;margin:0 auto;padding:0;">
   <!-- HEADER -->
-  <div style="background:#013551;padding:26px 36px 18px;">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px;">
-      <div style="flex:none;">${logoTag}</div>
-      <div style="text-align:right;max-width:520px;">
-        <div style="color:#F39524;font-size:10px;letter-spacing:4px;font-weight:500;text-transform:uppercase;margin-bottom:8px;">Propuesta Comercial</div>
-        <div style="color:#fff;font-size:26px;line-height:1.15;font-weight:700;text-transform:uppercase;letter-spacing:.3px;">${ppto.nombre || ''}</div>
-        ${ppto.cliente ? `<div style="color:#fff;font-size:14px;font-weight:400;margin-top:8px;">${ppto.cliente}</div>` : ''}
-      </div>
-    </div>
-    <div style="border-top:1px solid rgba(255,255,255,.25);margin-top:18px;padding-top:10px;text-align:right;">
-      <div style="color:#9fb8cb;font-size:10px;font-weight:500;letter-spacing:1px;text-transform:uppercase;">${(String(ppto.nomenclatura || '').match(/^[A-Za-z]+-\d+/) || [ppto.nomenclatura || ''])[0]}</div>
-      <div style="color:#9fb8cb;font-size:10px;font-weight:400;margin-top:3px;">Guayaquil, ${fmtDate(new Date().toISOString().slice(0,10))}</div>
+  <div style="background:#013551;padding:10px 36px;display:flex;justify-content:space-between;align-items:center;gap:24px;">
+    <div style="flex:none;">${logoTag}</div>
+    <div style="text-align:right;max-width:540px;">
+      <div style="color:#F39524;font-size:7px;letter-spacing:3px;font-weight:500;text-transform:uppercase;margin-bottom:3px;">Propuesta Comercial · ${(String(ppto.nomenclatura || '').match(/^[A-Za-z]+-\d+/) || [ppto.nomenclatura || ''])[0]}</div>
+      <div style="color:#fff;font-size:13px;line-height:1.2;font-weight:600;text-transform:uppercase;letter-spacing:.3px;">${ppto.nombre || ''}</div>
+      <div style="color:#b9cad8;font-size:8.5px;font-weight:400;margin-top:2px;">${ppto.cliente ? ppto.cliente + ' · ' : ''}Guayaquil, ${fmtDate(new Date().toISOString().slice(0,10))}</div>
     </div>
   </div>
-  <div style="background:#C3114D;height:3px;"></div>
+  <div style="background:#C3114D;height:2px;"></div>
   <!-- INFO EVENTO -->
-  <div style="padding:18px 36px 14px;background:#f8fafc;border-bottom:1px solid #dde6ef;">
+  <div style="padding:12px 36px 8px;background:#f8fafc;border-bottom:1px solid #dde6ef;">
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;">${infoFields}</div>
   </div>
   <!-- ITEMS — una sola tabla continua -->
