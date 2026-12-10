@@ -1,5 +1,5 @@
-// Matilda brand: azul marino #0d3b5e, fucsia #c8264a, teal #3dbfb8, blanco
-export const BRAND = { navy: '#0d3b5e', fucsia: '#c8264a', teal: '#3dbfb8', white: '#fff' };
+// Marca Matilda 2026: azul #013551, magenta #C3114D, naranja #F39524
+export const BRAND = { navy: '#013551', fucsia: '#C3114D', teal: '#F39524', white: '#fff' };
 
 export const S = {
   page: { maxWidth: 980, margin: '0 auto', padding: '20px 16px' },
@@ -12,20 +12,20 @@ export const S = {
   select: { width: '100%', padding: '7px 10px', border: '1px solid #c8d8e8', borderRadius: 6, fontSize: 13, background: '#fff', color: '#1a1a2e', cursor: 'pointer' },
   label: { fontSize: 11, color: '#5a7a9a', marginBottom: 3, fontWeight: 600, display: 'block', textTransform: 'uppercase', letterSpacing: '0.04em' },
   textarea: { width: '100%', padding: '7px 10px', border: '1px solid #c8d8e8', borderRadius: 6, fontSize: 14, outline: 'none', background: '#fff', color: '#1a1a2e', resize: 'vertical' },
-  btnPrimary: { padding: '8px 18px', background: '#0d3b5e', color: '#fff', border: 'none', borderRadius: 6, cursor: 'pointer', fontSize: 13, fontWeight: 700 },
-  btnFucsia: { padding: '8px 18px', background: '#c8264a', color: '#fff', border: 'none', borderRadius: 6, cursor: 'pointer', fontSize: 13, fontWeight: 700 },
-  btnTeal: { padding: '7px 14px', background: '#3dbfb8', color: '#fff', border: 'none', borderRadius: 6, cursor: 'pointer', fontSize: 13, fontWeight: 600 },
-  btnSecondary: { padding: '7px 14px', background: '#fff', color: '#0d3b5e', border: '1px solid #c8d8e8', borderRadius: 6, cursor: 'pointer', fontSize: 13 },
-  btnRed: { padding: '5px 10px', background: 'none', color: '#c8264a', border: '1px solid #f0a0b0', borderRadius: 5, cursor: 'pointer', fontSize: 12 },
-  btnSm: { padding: '5px 10px', background: '#fff', border: '1px solid #c8d8e8', borderRadius: 5, cursor: 'pointer', fontSize: 12, color: '#0d3b5e' },
+  btnPrimary: { padding: '8px 18px', background: '#013551', color: '#fff', border: 'none', borderRadius: 6, cursor: 'pointer', fontSize: 13, fontWeight: 700 },
+  btnFucsia: { padding: '8px 18px', background: '#C3114D', color: '#fff', border: 'none', borderRadius: 6, cursor: 'pointer', fontSize: 13, fontWeight: 700 },
+  btnTeal: { padding: '7px 14px', background: '#F39524', color: '#fff', border: 'none', borderRadius: 6, cursor: 'pointer', fontSize: 13, fontWeight: 600 },
+  btnSecondary: { padding: '7px 14px', background: '#fff', color: '#013551', border: '1px solid #c8d8e8', borderRadius: 6, cursor: 'pointer', fontSize: 13 },
+  btnRed: { padding: '5px 10px', background: 'none', color: '#C3114D', border: '1px solid #f0a0b0', borderRadius: 5, cursor: 'pointer', fontSize: 12 },
+  btnSm: { padding: '5px 10px', background: '#fff', border: '1px solid #c8d8e8', borderRadius: 5, cursor: 'pointer', fontSize: 12, color: '#013551' },
   metricCard: { background: '#f0f4f8', borderRadius: 8, padding: '12px 14px' },
-  metricNavy: { background: '#0d3b5e', borderRadius: 8, padding: '12px 14px' },
-  metricTeal: { background: '#e0f7f6', borderRadius: 8, padding: '12px 14px' },
+  metricNavy: { background: '#013551', borderRadius: 8, padding: '12px 14px' },
+  metricTeal: { background: '#fdf1e0', borderRadius: 8, padding: '12px 14px' },
   metricFucsia: { background: '#fdeef1', borderRadius: 8, padding: '12px 14px' },
   divider: { borderTop: '1px solid #dde6ef', margin: '16px 0' },
   empty: { textAlign: 'center', padding: '3rem', color: '#8aa0b8', border: '1px dashed #c8d8e8', borderRadius: 10 },
   table: { width: '100%', fontSize: 13, borderCollapse: 'collapse', border: '1px solid #dde6ef', borderRadius: 8, overflow: 'hidden' },
-  th: { padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, textTransform: 'uppercase', color: '#fff', background: '#0d3b5e' },
+  th: { padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, textTransform: 'uppercase', color: '#fff', background: '#013551' },
   td: { padding: '8px 12px', borderTop: '1px solid #eef2f7' },
 };
 
@@ -36,15 +36,15 @@ export function Label({ children }) {
 export function Badge({ estado }) {
   const MAP = {
     borrador:           ['#8aa0b8', 'Borrador'],
-    enviado_cliente:    ['#0d3b5e', 'Enviado a cliente'],
-    entregado:          ['#0d3b5e', 'Enviado a cliente'], // compat
-    aprobado:           ['#3dbfb8', 'Aprobado'],
+    enviado_cliente:    ['#013551', 'Enviado a cliente'],
+    entregado:          ['#013551', 'Enviado a cliente'], // compat
+    aprobado:           ['#F39524', 'Aprobado'],
     pendiente_facturar: ['#e8a020', 'Pendiente facturar'],
     a_facturar:         ['#e8a020', 'Pendiente facturar'], // compat
     facturado:          ['#2e8b4e', 'Facturado'],
-    cancelado:          ['#c8264a', 'Cancelado'],
-    abierta:            ['#3dbfb8', 'Abierta'],
-    enviada:            ['#0d3b5e', 'Enviada'],
+    cancelado:          ['#C3114D', 'Cancelado'],
+    abierta:            ['#F39524', 'Abierta'],
+    enviada:            ['#013551', 'Enviada'],
     liquidado:          ['#2e8b4e', 'Liquidado'],
   };
   const [color, label] = MAP[estado] || ['#8aa0b8', estado || 'Borrador'];
@@ -60,7 +60,7 @@ export function Toast({ msg }) {
   if (!msg) return null;
   return (
     <div style={{ position: 'fixed', bottom: 24, left: '50%', transform: 'translateX(-50%)',
-      background: '#0d3b5e', color: '#fff', padding: '9px 22px', borderRadius: 8,
+      background: '#013551', color: '#fff', padding: '9px 22px', borderRadius: 8,
       fontSize: 13, zIndex: 9999, boxShadow: '0 4px 16px rgba(13,59,94,0.35)' }}>
       {msg}
     </div>
@@ -75,7 +75,7 @@ export function Modal({ title, onClose, children, wide }) {
         width: '100%', maxWidth: wide ? 900 : 500, maxHeight: '92vh',
         overflowY: 'auto', boxShadow: '0 8px 40px rgba(13,59,94,0.25)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
-          <h3 style={{ fontSize: 17, fontWeight: 700, color: '#0d3b5e' }}>{title}</h3>
+          <h3 style={{ fontSize: 17, fontWeight: 700, color: '#013551' }}>{title}</h3>
           <button onClick={onClose} style={{ background: 'none', border: 'none', fontSize: 22, cursor: 'pointer', color: '#8aa0b8' }}>✕</button>
         </div>
         {children}

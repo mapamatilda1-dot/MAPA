@@ -120,7 +120,7 @@ export default function ListadoProduccion({ briefId, briefNombre, clienteNombre 
     <div>
       <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:16 }}>
         <div>
-          <div style={{ fontSize:15, fontWeight:700, color:'#0d3b5e' }}>Listado de producción</div>
+          <div style={{ fontSize:15, fontWeight:700, color:'#013551' }}>Listado de producción</div>
           <div style={{ fontSize:12, color:'#8aa0b8', marginTop:2 }}>{itemsReales.length} elemento{itemsReales.length !== 1 ? 's' : ''} · Hacé clic en cualquier celda para editar, Tab para avanzar</div>
         </div>
         <button onClick={descargarExcel} disabled={itemsReales.length === 0}
@@ -186,7 +186,7 @@ export default function ListadoProduccion({ briefId, briefNombre, clienteNombre 
                   {it.imagen_url ? (
                     <div style={{ position:'relative', display:'inline-block' }}>
                       <img src={it.imagen_url} alt="" style={{ width:52, height:52, objectFit:'cover', borderRadius:6, border:'1px solid #ddd' }}/>
-                      <label style={{ position:'absolute', bottom:-4, right:-4, width:20, height:20, borderRadius:'50%', background:'#0d3b5e', display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer' }}>
+                      <label style={{ position:'absolute', bottom:-4, right:-4, width:20, height:20, borderRadius:'50%', background:'#013551', display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer' }}>
                         <input type="file" accept="image/*" style={{ display:'none' }} onChange={e => { const f=e.target.files[0]; if(f) uploadImagen(idx, f); }}/>
                         <span style={{ color:'#fff', fontSize:11 }}>↑</span>
                       </label>
@@ -201,7 +201,7 @@ export default function ListadoProduccion({ briefId, briefNombre, clienteNombre 
                 <td style={{ ...S.td, textAlign:'center' }}>
                   {(it.id || it.nombre.trim()) && (
                     <button onClick={() => deleteItem(idx)}
-                      style={{ background:'none', border:'none', color:'#c8264a', cursor:'pointer', fontSize:16, padding:4 }}>
+                      style={{ background:'none', border:'none', color:'#C3114D', cursor:'pointer', fontSize:16, padding:4 }}>
                       ×
                     </button>
                   )}

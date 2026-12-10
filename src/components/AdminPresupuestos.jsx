@@ -150,10 +150,10 @@ export default function Admin({ onLogoChange }) {
 
   return(
     <div>
-      <h2 style={{fontSize:20,fontWeight:700,color:'#0d3b5e',marginBottom:16}}>⚙️ Administración</h2>
+      <h2 style={{fontSize:20,fontWeight:700,color:'#013551',marginBottom:16,borderLeft:'4px solid #F39524', paddingLeft:10}}>Administración</h2>
       <div style={{display:'flex',gap:6,marginBottom:20,borderBottom:'2px solid #dde6ef',paddingBottom:0,flexWrap:'wrap'}}>
         {TABS.map(([k,l])=>(
-          <button key={k} onClick={()=>setTab(k)} style={{padding:'8px 14px',border:'none',borderBottom:tab===k?'2px solid #c8264a':'2px solid transparent',background:'none',cursor:'pointer',fontSize:13,fontWeight:tab===k?700:400,color:tab===k?'#c8264a':'#5a7a9a',marginBottom:-2}}>
+          <button key={k} onClick={()=>setTab(k)} style={{padding:'8px 14px',border:'none',borderBottom:tab===k?'2px solid #C3114D':'2px solid transparent',background:'none',cursor:'pointer',fontSize:13,fontWeight:tab===k?700:400,color:tab===k?'#C3114D':'#5a7a9a',marginBottom:-2}}>
             {l}
           </button>
         ))}
@@ -161,7 +161,7 @@ export default function Admin({ onLogoChange }) {
 
       {tab==='config'&&(
         <div style={S.card}>
-          <h3 style={{fontSize:15,fontWeight:700,color:'#0d3b5e',marginBottom:6}}>Porcentajes globales</h3>
+          <h3 style={{fontSize:15,fontWeight:700,color:'#013551',marginBottom:6}}>Porcentajes globales</h3>
           <p style={{fontSize:12,color:'#8aa0b8',marginBottom:16}}>⚠️ Solo aplica a presupuestos nuevos creados después del cambio.</p>
           <div style={S.grid4}>
             {[['OH (%)','oh_pct'],['BCO (%)','bco_pct'],['Fee agencia (%)','fee_agencia'],['Rebate (%)','rebate_pct']].map(([l,k])=>(
@@ -174,16 +174,16 @@ export default function Admin({ onLogoChange }) {
 
       {tab==='categorias'&&(
         <div style={S.card}>
-          <h3 style={{fontSize:15,fontWeight:700,color:'#0d3b5e',marginBottom:16}}>Categorías de ítems (internas)</h3>
+          <h3 style={{fontSize:15,fontWeight:700,color:'#013551',marginBottom:16}}>Categorías de ítems (internas)</h3>
           <div style={{display:'flex',gap:8,marginBottom:16}}>
             <input style={{...S.input,flex:1}} value={newCat} onChange={e=>setNewCat(e.target.value)} onKeyDown={e=>e.key==='Enter'&&addCat()} placeholder="Nueva categoría…"/>
             <button style={S.btnPrimary} onClick={addCat}>+ Agregar</button>
           </div>
           <div style={{display:'flex',flexWrap:'wrap',gap:8}}>
             {categorias.map(c=>(
-              <div key={c.id} style={{display:'flex',alignItems:'center',gap:6,background:'#eef4fb',border:'1px solid #c8d8e8',borderRadius:6,padding:'5px 10px'}}>
-                <span style={{fontSize:13,fontWeight:600,color:'#0d3b5e'}}>{c.nombre}</span>
-                <button onClick={()=>deleteCat(c.id)} style={{background:'none',border:'none',cursor:'pointer',color:'#c8264a',fontSize:14}}>✕</button>
+              <div key={c.id} style={{display:'flex',alignItems:'center',gap:6,background:'#e8eff4',border:'1px solid #c8d8e8',borderRadius:6,padding:'5px 10px'}}>
+                <span style={{fontSize:13,fontWeight:600,color:'#013551'}}>{c.nombre}</span>
+                <button onClick={()=>deleteCat(c.id)} style={{background:'none',border:'none',cursor:'pointer',color:'#C3114D',fontSize:14}}>✕</button>
               </div>
             ))}
           </div>
@@ -193,7 +193,7 @@ export default function Admin({ onLogoChange }) {
       {tab==='ejecutivos'&&(
         <div>
           <div style={S.card}>
-            <h3 style={{fontSize:15,fontWeight:700,color:'#0d3b5e',marginBottom:14}}>Agregar ejecutivo de contacto</h3>
+            <h3 style={{fontSize:15,fontWeight:700,color:'#013551',marginBottom:14}}>Agregar ejecutivo de contacto</h3>
             <div style={S.grid2}>
               <div><Label>Nombre completo *</Label><input style={S.input} value={newEjec.nombre} onChange={e=>setNewEjec(p=>({...p,nombre:e.target.value}))}/></div>
               <div><Label>Cargo</Label><input style={S.input} value={newEjec.cargo} onChange={e=>setNewEjec(p=>({...p,cargo:e.target.value}))} placeholder="Ej: Ejecutiva de Eventos"/></div>
@@ -202,7 +202,7 @@ export default function Admin({ onLogoChange }) {
             <button style={{...S.btnPrimary,marginTop:12}} onClick={saveEjec}>+ Agregar ejecutivo</button>
           </div>
           <div style={S.card}>
-            <h3 style={{fontSize:15,fontWeight:700,color:'#0d3b5e',marginBottom:14}}>Ejecutivos ({ejecutivos.length})</h3>
+            <h3 style={{fontSize:15,fontWeight:700,color:'#013551',marginBottom:14}}>Ejecutivos ({ejecutivos.length})</h3>
             <table style={S.table}>
               <thead><tr>{['Nombre','Cargo','Email',''].map(h=><th key={h} style={S.th}>{h}</th>)}</tr></thead>
               <tbody>
@@ -227,7 +227,7 @@ export default function Admin({ onLogoChange }) {
       {tab==='clientes'&&(
         <div>
           <div style={S.card}>
-            <h3 style={{fontSize:15,fontWeight:700,color:'#0d3b5e',marginBottom:14}}>Agregar cliente</h3>
+            <h3 style={{fontSize:15,fontWeight:700,color:'#013551',marginBottom:14}}>Agregar cliente</h3>
             <div style={S.grid2}>
               <div><Label>Nombre / Razón social *</Label><input style={S.input} value={newCli.nombre} onChange={e=>setNewCli(p=>({...p,nombre:e.target.value}))}/></div>
               <div><Label>RUC / Cédula</Label><input style={S.input} value={newCli.ruc} onChange={e=>setNewCli(p=>({...p,ruc:e.target.value}))}/></div>
@@ -237,7 +237,7 @@ export default function Admin({ onLogoChange }) {
             <button style={{...S.btnPrimary,marginTop:12}} onClick={saveCli}>+ Agregar cliente</button>
           </div>
           <div style={S.card}>
-            <h3 style={{fontSize:15,fontWeight:700,color:'#0d3b5e',marginBottom:14}}>Lista de clientes ({clientes.length})</h3>
+            <h3 style={{fontSize:15,fontWeight:700,color:'#013551',marginBottom:14}}>Lista de clientes ({clientes.length})</h3>
             <table style={S.table}>
               <thead><tr>{['Nombre','RUC','Contacto','Email',''].map(h=><th key={h} style={S.th}>{h}</th>)}</tr></thead>
               <tbody>
@@ -257,7 +257,7 @@ export default function Admin({ onLogoChange }) {
 
       {tab==='usuarios'&&(
         <div style={S.card}>
-          <h3 style={{fontSize:15,fontWeight:700,color:'#0d3b5e',marginBottom:16}}>Crear usuario</h3>
+          <h3 style={{fontSize:15,fontWeight:700,color:'#013551',marginBottom:16}}>Crear usuario</h3>
           <div style={S.grid2}>
             <div><Label>Nombre</Label><input style={S.input} value={newUser.nombre} onChange={e=>setNewUser(p=>({...p,nombre:e.target.value}))}/></div>
             <div><Label>Rol</Label><select style={S.select} value={newUser.role} onChange={e=>setNewUser(p=>({...p,role:e.target.value}))}><option value="user">Usuario</option><option value="admin">Administrador</option></select></div>
@@ -271,7 +271,7 @@ export default function Admin({ onLogoChange }) {
 
       {tab==='logo'&&(
         <div style={S.card}>
-          <h3 style={{fontSize:15,fontWeight:700,color:'#0d3b5e',marginBottom:16}}>🖼️ Logo de Matilda</h3>
+          <h3 style={{fontSize:15,fontWeight:700,color:'#013551',marginBottom:16}}>🖼️ Logo de Matilda</h3>
           <p style={{fontSize:13,color:'#5a7a9a',marginBottom:16}}>El logo aparece en el navbar y en todos los PDFs generados.</p>
           <div style={{display:'flex',alignItems:'flex-start',gap:24}}>
             <div style={{flex:1}}>
@@ -280,7 +280,7 @@ export default function Admin({ onLogoChange }) {
             </div>
             <div style={{textAlign:'center'}}>
               <Label>Vista previa</Label>
-              <div style={{marginTop:8,padding:12,background:'#0d3b5e',borderRadius:8,minWidth:160,minHeight:80,display:'flex',alignItems:'center',justifyContent:'center'}}>
+              <div style={{marginTop:8,padding:12,background:'#013551',borderRadius:8,minWidth:160,minHeight:80,display:'flex',alignItems:'center',justifyContent:'center'}}>
                 {logoPreview?<img src={logoPreview} alt="logo" style={{maxHeight:60,maxWidth:140,objectFit:'contain'}}/>:<span style={{color:'#8ab4d4',fontSize:12}}>Sin logo</span>}
               </div>
             </div>
@@ -293,14 +293,14 @@ export default function Admin({ onLogoChange }) {
       {tab==='backup'&&(
         <div>
           <div style={S.card}>
-            <h3 style={{fontSize:15,fontWeight:700,color:'#0d3b5e',marginBottom:8}}>💾 Copia de seguridad</h3>
+            <h3 style={{fontSize:15,fontWeight:700,color:'#013551',marginBottom:8}}>💾 Copia de seguridad</h3>
             <p style={{fontSize:13,color:'#5a7a9a',marginBottom:20,lineHeight:1.6}}>
               Descarga un archivo JSON con todos los datos del sistema: presupuestos, ítems, clientes, ejecutivos, liquidaciones y configuración. Guárdalo en Google Drive o en tu computadora.
             </p>
             <div style={{background:'#f0f4f8',borderRadius:10,padding:'20px',marginBottom:16,display:'flex',alignItems:'center',gap:20}}>
               <div style={{fontSize:48}}>📦</div>
               <div style={{flex:1}}>
-                <div style={{fontSize:15,fontWeight:700,color:'#0d3b5e',marginBottom:4}}>Backup completo</div>
+                <div style={{fontSize:15,fontWeight:700,color:'#013551',marginBottom:4}}>Backup completo</div>
                 <div style={{fontSize:13,color:'#5a7a9a'}}>Incluye: presupuestos · clientes · ejecutivos · liquidaciones · categorías · configuración</div>
                 <div style={{fontSize:12,color:'#8aa0b8',marginTop:4}}>Formato JSON · Se puede restaurar si es necesario</div>
               </div>
@@ -318,13 +318,13 @@ export default function Admin({ onLogoChange }) {
           </div>
 
           <div style={S.card}>
-            <h3 style={{fontSize:15,fontWeight:700,color:'#0d3b5e',marginBottom:8}}>🔒 Backups automáticos en Supabase</h3>
+            <h3 style={{fontSize:15,fontWeight:700,color:'#013551',marginBottom:8}}>🔒 Backups automáticos en Supabase</h3>
             <p style={{fontSize:13,color:'#5a7a9a',marginBottom:12,lineHeight:1.6}}>
               Supabase guarda copias automáticas diarias. Para verlas o activar backups más frecuentes:
             </p>
             <ol style={{fontSize:13,color:'#5a7a9a',lineHeight:2,paddingLeft:20}}>
-              <li>Ve a <strong style={{color:'#0d3b5e'}}>supabase.com</strong> → tu proyecto</li>
-              <li>Clic en <strong style={{color:'#0d3b5e'}}>Settings → Backups</strong></li>
+              <li>Ve a <strong style={{color:'#013551'}}>supabase.com</strong> → tu proyecto</li>
+              <li>Clic en <strong style={{color:'#013551'}}>Settings → Backups</strong></li>
               <li>En el plan gratuito tienes backups diarios por 7 días</li>
               <li>Con el plan Pro ($25/mes) tienes 30 días de historial y restauración con un clic</li>
             </ol>

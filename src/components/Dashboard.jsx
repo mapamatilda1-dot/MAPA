@@ -10,7 +10,7 @@ function pct(n, total) {
   return (n / total * 100).toFixed(1) + '%';
 }
 
-function Bar({ value, max, color='#0d3b5e', height=24 }) {
+function Bar({ value, max, color='#013551', height=24 }) {
   const w = max > 0 ? Math.max(2, (value / max) * 100) : 0;
   return (
     <div style={{ background:'#f0f4f8', borderRadius:6, height, overflow:'hidden', flex:1 }}>
@@ -21,7 +21,7 @@ function Bar({ value, max, color='#0d3b5e', height=24 }) {
   );
 }
 
-function MetricCard({ label, value, sub, color='#0d3b5e', bg='#fff' }) {
+function MetricCard({ label, value, sub, color='#013551', bg='#fff' }) {
   return (
     <div style={{ background:bg, border:'1px solid #e8e8e8', borderRadius:12, padding:'16px 18px', boxShadow:'0 1px 3px rgba(0,0,0,.06)' }}>
       <div style={{ fontSize:11, color:'#888', textTransform:'uppercase', letterSpacing:'.04em', marginBottom:6 }}>{label}</div>
@@ -130,7 +130,7 @@ export default function Dashboard() {
     <div>
       {/* Header */}
       <div style={{ display:'flex', alignItems:'center', gap:12, marginBottom:20, flexWrap:'wrap' }}>
-        <h2 style={{ fontSize:18, fontWeight:700, color:'#0d3b5e', flex:1 }}>📊 Dashboard {anio}</h2>
+        <h2 style={{ fontSize:18, fontWeight:700, color:'#013551', flex:1, borderLeft:'4px solid #F39524', paddingLeft:10 }}>Dashboard {anio}</h2>
         <div style={{ display:'flex', gap:6, alignItems:'center' }}>
           <button onClick={()=>setAnio(a=>a-1)} style={{ width:32, height:32, borderRadius:8, border:'1px solid #ddd', background:'#fff', cursor:'pointer', fontSize:16 }}>‹</button>
           <span style={{ fontSize:15, fontWeight:600, minWidth:50, textAlign:'center' }}>{anio}</span>
@@ -143,10 +143,10 @@ export default function Dashboard() {
         {[['resumen','📈 Resumen'],['clientes','🏢 Por cliente'],['proyectos','📋 Por proyecto'],['mensual','📅 Por mes']].map(([k,l])=>(
           <button key={k} onClick={()=>setVista(k)} style={{
             padding:'8px 16px', border:'none',
-            borderBottom: vista===k?'2px solid #0d3b5e':'2px solid transparent',
+            borderBottom: vista===k?'2px solid #013551':'2px solid transparent',
             background:'none', cursor:'pointer', fontSize:13,
             fontWeight: vista===k?700:400,
-            color: vista===k?'#0d3b5e':'#666',
+            color: vista===k?'#013551':'#666',
             marginBottom:-2, fontFamily:'inherit',
           }}>{l}</button>
         ))}
@@ -157,22 +157,22 @@ export default function Dashboard() {
         <div>
           <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(160px,1fr))', gap:10, marginBottom:20 }}>
             <MetricCard label="Facturado" value={fmt(totalFacturado)} sub={`${facturados.length} presupuesto(s)`} color="#2e8b4e" bg="#e8f5ee"/>
-            <MetricCard label="Costo facturado" value={fmt(costoFacturado)} color="#0d3b5e"/>
+            <MetricCard label="Costo facturado" value={fmt(costoFacturado)} color="#013551"/>
             <MetricCard label="Margen facturado" value={fmt(margenFacturado)} sub={pct(margenFacturado,totalFacturado)} color="#2e8b4e"/>
-            <MetricCard label="Ejecutado s/IVA" value={fmt(totalEjecutado)} sub={`${ejecutados.length} evento(s)`} color="#0d3b5e"/>
+            <MetricCard label="Ejecutado s/IVA" value={fmt(totalEjecutado)} sub={`${ejecutados.length} evento(s)`} color="#013551"/>
             <MetricCard label="Costo real" value={fmt(costoRealEjec)} color="#7c3aed"/>
             <MetricCard label="Margen real" value={fmt(margenRealEjec)} sub={pct(margenRealEjec,totalEjecutado)} color={margenRealEjec>=0?'#2e8b4e':'#dc2626'}/>
             <MetricCard label="Pipeline activo" value={fmt(totalPipeline)} sub={`${withCalc.filter(p=>!['cancelado','facturado'].includes(p.estado)).length} ppto(s)`} color="#d97706"/>
-            <MetricCard label="Pte. facturar" value={fmt(pendFacturar.reduce((a,p)=>a+p._t.totalSinIva,0))} sub={`${pendFacturar.length} ppto(s)`} color="#c8264a"/>
+            <MetricCard label="Pte. facturar" value={fmt(pendFacturar.reduce((a,p)=>a+p._t.totalSinIva,0))} sub={`${pendFacturar.length} ppto(s)`} color="#C3114D"/>
           </div>
 
           {/* Ejecutado vs Facturado */}
           <div style={{ background:'#fff', border:'1px solid #e8e8e8', borderRadius:12, padding:'18px 20px', marginBottom:16 }}>
-            <div style={{ fontSize:14, fontWeight:700, color:'#0d3b5e', marginBottom:14 }}>Ejecutado vs Facturado</div>
+            <div style={{ fontSize:14, fontWeight:700, color:'#013551', marginBottom:14 }}>Ejecutado vs Facturado</div>
             <div style={{ display:'flex', gap:20, alignItems:'center', marginBottom:8 }}>
               <span style={{ fontSize:12, color:'#888', width:100 }}>Ejecutado</span>
-              <Bar value={totalEjecutado} max={Math.max(totalEjecutado,totalFacturado)} color="#0d3b5e"/>
-              <span style={{ fontSize:12, fontWeight:600, color:'#0d3b5e', width:100, textAlign:'right' }}>{fmt(totalEjecutado)}</span>
+              <Bar value={totalEjecutado} max={Math.max(totalEjecutado,totalFacturado)} color="#013551"/>
+              <span style={{ fontSize:12, fontWeight:600, color:'#013551', width:100, textAlign:'right' }}>{fmt(totalEjecutado)}</span>
             </div>
             <div style={{ display:'flex', gap:20, alignItems:'center', marginBottom:8 }}>
               <span style={{ fontSize:12, color:'#888', width:100 }}>Facturado</span>
@@ -188,12 +188,12 @@ export default function Dashboard() {
 
           {/* Top clientes */}
           <div style={{ background:'#fff', border:'1px solid #e8e8e8', borderRadius:12, padding:'18px 20px' }}>
-            <div style={{ fontSize:14, fontWeight:700, color:'#0d3b5e', marginBottom:14 }}>Top clientes {anio}</div>
+            <div style={{ fontSize:14, fontWeight:700, color:'#013551', marginBottom:14 }}>Top clientes {anio}</div>
             {clientesList.slice(0,8).map(c=>(
               <div key={c.nombre} style={{ display:'flex', gap:12, alignItems:'center', marginBottom:10 }}>
                 <span style={{ fontSize:12, color:'#555', width:150, flexShrink:0, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{c.nombre}</span>
-                <Bar value={c.totalPrecio} max={maxCliente} color="#0d3b5e"/>
-                <span style={{ fontSize:12, fontWeight:600, color:'#0d3b5e', width:90, textAlign:'right', flexShrink:0 }}>{fmt(c.totalPrecio)}</span>
+                <Bar value={c.totalPrecio} max={maxCliente} color="#013551"/>
+                <span style={{ fontSize:12, fontWeight:600, color:'#013551', width:90, textAlign:'right', flexShrink:0 }}>{fmt(c.totalPrecio)}</span>
                 <span style={{ fontSize:11, color: c.margen>=0?'#2e8b4e':'#dc2626', width:60, textAlign:'right', flexShrink:0 }}>{pct(c.margen,c.totalPrecio)}</span>
               </div>
             ))}
@@ -207,15 +207,15 @@ export default function Dashboard() {
           {clientesList.map(c=>(
             <div key={c.nombre} style={{ background:'#fff', border:'1px solid #e8e8e8', borderRadius:12, padding:'16px 20px', marginBottom:10 }}>
               <div style={{ display:'flex', alignItems:'center', gap:12, marginBottom:12 }}>
-                <div style={{ fontSize:15, fontWeight:700, color:'#0d3b5e', flex:1 }}>{c.nombre}</div>
-                <span style={{ fontSize:11, padding:'2px 9px', borderRadius:999, background:'#eef4fb', color:'#0d3b5e', fontWeight:500 }}>{c.pptos.length} presupuesto(s)</span>
+                <div style={{ fontSize:15, fontWeight:700, color:'#013551', flex:1 }}>{c.nombre}</div>
+                <span style={{ fontSize:11, padding:'2px 9px', borderRadius:999, background:'#e8eff4', color:'#013551', fontWeight:500 }}>{c.pptos.length} presupuesto(s)</span>
               </div>
               <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(120px,1fr))', gap:10 }}>
                 {[
-                  ['Total precio', fmt(c.totalPrecio), '#0d3b5e'],
+                  ['Total precio', fmt(c.totalPrecio), '#013551'],
                   ['Costo cotizado', fmt(c.totalCosto), '#555'],
                   ['Margen cotizado (sin fee)', fmt(c.margen)+` (${pct(c.margen,c.totalPrecio)})`, c.margen>=0?'#2e8b4e':'#dc2626'],
-                  ['Margen incl. fee', fmt(c.margenInclFee)+` (${pct(c.margenInclFee,c.totalPrecio)})`, c.margenInclFee>=0?'#0d3b5e':'#dc2626'],
+                  ['Margen incl. fee', fmt(c.margenInclFee)+` (${pct(c.margenInclFee,c.totalPrecio)})`, c.margenInclFee>=0?'#013551':'#dc2626'],
                   ['Facturado', fmt(c.facturado), '#2e8b4e'],
                   ['Ejecutado', fmt(c.ejecutado), '#7c3aed'],
                   ['Costo real', fmt(c.totalCostoReal), '#d97706'],
@@ -229,7 +229,7 @@ export default function Dashboard() {
               </div>
               {/* Proyectos del cliente */}
               <details style={{ marginTop:10 }}>
-                <summary style={{ fontSize:12, color:'#0d3b5e', cursor:'pointer', fontWeight:500 }}>Ver proyectos ({c.pptos.length})</summary>
+                <summary style={{ fontSize:12, color:'#013551', cursor:'pointer', fontWeight:500 }}>Ver proyectos ({c.pptos.length})</summary>
                 <div style={{ marginTop:8, overflowX:'auto' }}>
                   <table style={{ width:'100%', borderCollapse:'collapse', fontSize:12 }}>
                     <thead><tr style={{ background:'#f0f4f8' }}>
@@ -244,7 +244,7 @@ export default function Dashboard() {
                           <td style={{ padding:'6px 10px', fontWeight:500 }}>{p.nombre||'—'}</td>
                           <td style={{ padding:'6px 10px', color:'#888' }}>{p.fecha_evento||'—'}</td>
                           <td style={{ padding:'6px 10px' }}>
-                            <span style={{ fontSize:10, padding:'2px 7px', borderRadius:999, background:'#eef4fb', color:'#0d3b5e' }}>{p.estado}</span>
+                            <span style={{ fontSize:10, padding:'2px 7px', borderRadius:999, background:'#e8eff4', color:'#013551' }}>{p.estado}</span>
                           </td>
                           <td style={{ padding:'6px 10px', textAlign:'right', fontWeight:600 }}>{fmt(p._t.totalSinIva)}</td>
                           <td style={{ padding:'6px 10px', textAlign:'right' }}>{fmt(p._t.subtotalCosto)}</td>
@@ -276,7 +276,7 @@ export default function Dashboard() {
             <div style={{ overflowX:'auto' }}>
               <table style={{ width:'100%', borderCollapse:'collapse', fontSize:13 }}>
                 <thead>
-                  <tr style={{ background:'#0d3b5e' }}>
+                  <tr style={{ background:'#013551' }}>
                     {['Código','Nombre','Cliente','Fecha','Estado','Ejec.','Total s/IVA','Costo','Margen s/fee','%','Margen incl.fee','Costo real','Margen real s/fee'].map(h=>(
                       <th key={h} style={{ padding:'10px 12px', textAlign:'left', fontSize:11, color:'rgba(255,255,255,.8)', fontWeight:700, whiteSpace:'nowrap' }}>{h}</th>
                     ))}
@@ -290,7 +290,7 @@ export default function Dashboard() {
                       <td style={{ padding:'8px 12px', color:'#666', maxWidth:140, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{p.cliente||'—'}</td>
                       <td style={{ padding:'8px 12px', color:'#888', whiteSpace:'nowrap' }}>{p.fecha_evento||'—'}</td>
                       <td style={{ padding:'8px 12px', whiteSpace:'nowrap' }}>
-                        <span style={{ fontSize:10, padding:'2px 7px', borderRadius:999, background:'#eef4fb', color:'#0d3b5e' }}>{p.estado}</span>
+                        <span style={{ fontSize:10, padding:'2px 7px', borderRadius:999, background:'#e8eff4', color:'#013551' }}>{p.estado}</span>
                       </td>
                       <td style={{ padding:'8px 12px', textAlign:'center' }}>{p.ejecutado?'✅':'—'}</td>
                       <td style={{ padding:'8px 12px', textAlign:'right', fontWeight:600 }}>{fmt(p._t.totalSinIva)}</td>
@@ -307,16 +307,16 @@ export default function Dashboard() {
                 </tbody>
                 {pptosTabla.length > 0 && (
                   <tfoot>
-                    <tr style={{ background:'#0d3b5e', fontWeight:700 }}>
+                    <tr style={{ background:'#013551', fontWeight:700 }}>
                       <td colSpan={6} style={{ padding:'10px 12px', color:'rgba(255,255,255,.8)', fontSize:12 }}>TOTALES ({pptosTabla.length})</td>
                       <td style={{ padding:'10px 12px', textAlign:'right', color:'#fff' }}>{fmt(pptosTabla.reduce((a,p)=>a+p._t.totalSinIva,0))}</td>
                       <td style={{ padding:'10px 12px', textAlign:'right', color:'rgba(255,255,255,.7)' }}>{fmt(pptosTabla.reduce((a,p)=>a+p._t.subtotalCosto,0))}</td>
-                      <td style={{ padding:'10px 12px', textAlign:'right', color:'#3dbfb8' }}>{fmt(pptosTabla.reduce((a,p)=>a+p._t.margenSinFee,0))}</td>
-                      <td style={{ padding:'10px 12px', textAlign:'right', color:'#3dbfb8' }}>
+                      <td style={{ padding:'10px 12px', textAlign:'right', color:'#F39524' }}>{fmt(pptosTabla.reduce((a,p)=>a+p._t.margenSinFee,0))}</td>
+                      <td style={{ padding:'10px 12px', textAlign:'right', color:'#F39524' }}>
                         {pct(pptosTabla.reduce((a,p)=>a+p._t.margenSinFee,0), pptosTabla.reduce((a,p)=>a+p._t.subtotalPrecio,0))}
                       </td>
                       <td style={{ padding:'10px 12px', textAlign:'right', color:'#c084fc' }}>{fmt(pptosTabla.reduce((a,p)=>a+p._t.subtotalCostoReal,0))}</td>
-                      <td style={{ padding:'10px 12px', textAlign:'right', color:'#3dbfb8' }}>{fmt(pptosTabla.reduce((a,p)=>a+p._t.margenRealSinFee,0))}</td>
+                      <td style={{ padding:'10px 12px', textAlign:'right', color:'#F39524' }}>{fmt(pptosTabla.reduce((a,p)=>a+p._t.margenRealSinFee,0))}</td>
                     </tr>
                   </tfoot>
                 )}
@@ -330,13 +330,13 @@ export default function Dashboard() {
       {vista==='mensual' && (
         <div>
           <div style={{ background:'#fff', border:'1px solid #e8e8e8', borderRadius:12, padding:'18px 20px', marginBottom:16 }}>
-            <div style={{ fontSize:14, fontWeight:700, color:'#0d3b5e', marginBottom:14 }}>Precio cliente por mes</div>
+            <div style={{ fontSize:14, fontWeight:700, color:'#013551', marginBottom:14 }}>Precio cliente por mes</div>
             {porMes.filter(m=>m.count>0).map(m=>(
               <div key={m.mes} style={{ display:'flex', gap:12, alignItems:'center', marginBottom:10 }}>
                 <span style={{ fontSize:12, color:'#555', width:36, flexShrink:0, fontWeight:500 }}>{m.label}</span>
-                <Bar value={m.precio} max={maxMes} color="#0d3b5e"/>
+                <Bar value={m.precio} max={maxMes} color="#013551"/>
                 <div style={{ textAlign:'right', flexShrink:0, minWidth:160 }}>
-                  <div style={{ fontSize:12, fontWeight:600, color:'#0d3b5e' }}>{fmt(m.precio)}</div>
+                  <div style={{ fontSize:12, fontWeight:600, color:'#013551' }}>{fmt(m.precio)}</div>
                   <div style={{ fontSize:11, color:'#888' }}>Costo: {fmt(m.costo)} · Margen: {pct(m.margen,m.precio)}</div>
                 </div>
               </div>
@@ -349,7 +349,7 @@ export default function Dashboard() {
             <div style={{ overflowX:'auto' }}>
               <table style={{ width:'100%', borderCollapse:'collapse', fontSize:13 }}>
                 <thead>
-                  <tr style={{ background:'#0d3b5e' }}>
+                  <tr style={{ background:'#013551' }}>
                     {['Mes','Ppto(s)','Total precio','Costo','Margen','%','Facturado'].map(h=>(
                       <th key={h} style={{ padding:'10px 14px', textAlign: h==='Mes'||h==='Ppto(s)'?'left':'right', fontSize:11, color:'rgba(255,255,255,.8)', fontWeight:700 }}>{h}</th>
                     ))}
@@ -369,13 +369,13 @@ export default function Dashboard() {
                   ))}
                 </tbody>
                 <tfoot>
-                  <tr style={{ background:'#0d3b5e', fontWeight:700 }}>
+                  <tr style={{ background:'#013551', fontWeight:700 }}>
                     <td style={{ padding:'10px 14px', color:'rgba(255,255,255,.8)', fontSize:12 }}>TOTAL {anio}</td>
                     <td style={{ padding:'10px 14px', color:'rgba(255,255,255,.7)' }}>{withCalc.length}</td>
                     <td style={{ padding:'10px 14px', textAlign:'right', color:'#fff' }}>{fmt(withCalc.reduce((a,p)=>a+p._t.totalSinIva,0))}</td>
                     <td style={{ padding:'10px 14px', textAlign:'right', color:'rgba(255,255,255,.7)' }}>{fmt(withCalc.reduce((a,p)=>a+p._t.subtotalCosto,0))}</td>
-                    <td style={{ padding:'10px 14px', textAlign:'right', color:'#3dbfb8' }}>{fmt(withCalc.reduce((a,p)=>a+p._t.margenSinFee,0))}</td>
-                    <td style={{ padding:'10px 14px', textAlign:'right', color:'#3dbfb8' }}>{pct(withCalc.reduce((a,p)=>a+p._t.margenSinFee,0),withCalc.reduce((a,p)=>a+p._t.subtotalPrecio,0))}</td>
+                    <td style={{ padding:'10px 14px', textAlign:'right', color:'#F39524' }}>{fmt(withCalc.reduce((a,p)=>a+p._t.margenSinFee,0))}</td>
+                    <td style={{ padding:'10px 14px', textAlign:'right', color:'#F39524' }}>{pct(withCalc.reduce((a,p)=>a+p._t.margenSinFee,0),withCalc.reduce((a,p)=>a+p._t.subtotalPrecio,0))}</td>
                     <td style={{ padding:'10px 14px', textAlign:'right', color:'#5dc98a' }}>{fmt(facturados.reduce((a,p)=>a+p._t.totalSinIva,0))}</td>
                   </tr>
                 </tfoot>

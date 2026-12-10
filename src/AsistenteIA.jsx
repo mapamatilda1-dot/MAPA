@@ -190,7 +190,7 @@ export default function AsistenteIA() {
         style={{
           position:'fixed', bottom:22, right:22, zIndex:400,
           width:56, height:56, borderRadius:'50%', border:'none',
-          background:'#0d3b5e', color:'#fff', fontSize:24, cursor:'pointer',
+          background:'#013551', color:'#fff', fontSize:24, cursor:'pointer',
           boxShadow:'0 4px 16px rgba(13,59,94,.35)', display:'flex', alignItems:'center', justifyContent:'center',
         }}
         title="Preguntarle a Matilda Hub"
@@ -205,7 +205,7 @@ export default function AsistenteIA() {
           background:'#fff', borderRadius:16, boxShadow:'0 8px 32px rgba(0,0,0,.2)',
           border:'1px solid #e5e5e5', display:'flex', flexDirection:'column', overflow:'hidden',
         }}>
-          <div style={{ padding:'14px 18px', background:'#0d3b5e', color:'#fff', flexShrink:0, display:'flex', justifyContent:'space-between', alignItems:'center', gap:8 }}>
+          <div style={{ padding:'14px 18px', background:'#013551', color:'#fff', flexShrink:0, display:'flex', justifyContent:'space-between', alignItems:'center', gap:8 }}>
             <div>
               <div style={{ fontSize:14, fontWeight:700 }}>🤖 Preguntarle a Matilda Hub</div>
               <div style={{ fontSize:11, color:'rgba(255,255,255,.65)', marginTop:2 }}>Proyectos · Propuestas · Presupuestos · Gastos históricos</div>
@@ -218,7 +218,7 @@ export default function AsistenteIA() {
 
           {showRefForm && (
             <div style={{ padding:14, borderBottom:'1px solid #eee', background:'#f8fafc', flexShrink:0, display:'flex', flexDirection:'column', gap:8 }}>
-              <div style={{ fontSize:12, fontWeight:700, color:'#0d3b5e' }}>📎 Cargar historial de referencia</div>
+              <div style={{ fontSize:12, fontWeight:700, color:'#013551' }}>📎 Cargar historial de referencia</div>
               <input value={refForm.titulo} onChange={e=>setRefForm(f=>({...f,titulo:e.target.value}))} placeholder="Título (ej: Historial de carreras 2025)" style={{...inp, fontSize:12, padding:'7px 10px'}}/>
               <select value={refForm.categoria} onChange={e=>setRefForm(f=>({...f,categoria:e.target.value}))} style={{...inp, fontSize:12, padding:'7px 10px'}}>
                 <option value="movilizacion">Movilización / carreras</option>
@@ -238,7 +238,7 @@ export default function AsistenteIA() {
                 {excelFile && (
                   <div style={{ fontSize:11, color:'#888', marginTop:4, display:'flex', justifyContent:'space-between', alignItems:'center' }}>
                     <span>Cada fila se guarda como referencia — no hace falta IA para leerlo.</span>
-                    <button onClick={()=>setExcelFile(null)} style={{ background:'none', border:'none', color:'#c8264a', cursor:'pointer', fontSize:11 }}>Quitar</button>
+                    <button onClick={()=>setExcelFile(null)} style={{ background:'none', border:'none', color:'#C3114D', cursor:'pointer', fontSize:11 }}>Quitar</button>
                   </div>
                 )}
               </div>
@@ -246,29 +246,29 @@ export default function AsistenteIA() {
               <div>
                 <input ref={fileInputRef} type="file" accept="image/*" multiple style={{display:'none'}}
                   onChange={e=>setImagenes(prev=>[...prev, ...Array.from(e.target.files||[])])}/>
-                <button onClick={()=>fileInputRef.current?.click()} style={{ padding:'7px 12px', borderRadius:8, border:'1px dashed #0d3b5e', background:'#fff', fontSize:12, color:'#0d3b5e', cursor:'pointer', width:'100%' }}>
+                <button onClick={()=>fileInputRef.current?.click()} style={{ padding:'7px 12px', borderRadius:8, border:'1px dashed #013551', background:'#fff', fontSize:12, color:'#013551', cursor:'pointer', width:'100%' }}>
                   📷 {imagenes.length > 0 ? `${imagenes.length} foto(s) elegidas — agregar más` : 'O subir fotos del historial (podés elegir varias a la vez)'}
                 </button>
                 {imagenes.length > 0 && (
                   <div style={{ fontSize:11, color:'#888', marginTop:4, display:'flex', justifyContent:'space-between', alignItems:'center' }}>
                     <span>La IA va a leer cada foto y sacar los datos automáticamente.</span>
-                    <button onClick={()=>setImagenes([])} style={{ background:'none', border:'none', color:'#c8264a', cursor:'pointer', fontSize:11 }}>Quitar todas</button>
+                    <button onClick={()=>setImagenes([])} style={{ background:'none', border:'none', color:'#C3114D', cursor:'pointer', fontSize:11 }}>Quitar todas</button>
                   </div>
                 )}
               </div>
 
               {progreso && (
-                <div style={{ fontSize:12, color:'#0d3b5e', fontWeight:600 }}>
+                <div style={{ fontSize:12, color:'#013551', fontWeight:600 }}>
                   Procesando foto {progreso.actual} de {progreso.total}…
                   <div style={{ height:5, background:'#e5e5e5', borderRadius:99, marginTop:4, overflow:'hidden' }}>
-                    <div style={{ height:'100%', width:`${(progreso.actual/progreso.total)*100}%`, background:'#0d3b5e', transition:'width .2s' }}/>
+                    <div style={{ height:'100%', width:`${(progreso.actual/progreso.total)*100}%`, background:'#013551', transition:'width .2s' }}/>
                   </div>
                 </div>
               )}
 
               <div style={{ display:'flex', gap:8, justifyContent:'flex-end' }}>
                 <button onClick={()=>{ setShowRefForm(false); setImagenes([]); setExcelFile(null); }} disabled={savingRef} style={{ padding:'6px 12px', borderRadius:8, border:'1px solid #ddd', background:'#fff', fontSize:12, cursor:'pointer' }}>Cancelar</button>
-                <button onClick={guardarReferencia} disabled={savingRef || !refForm.titulo.trim() || (!refForm.contenido.trim() && imagenes.length===0 && !excelFile)} style={{ padding:'6px 14px', borderRadius:8, border:'none', background:'#0d3b5e', color:'#fff', fontSize:12, fontWeight:700, cursor:'pointer', opacity:(savingRef||!refForm.titulo.trim()||(!refForm.contenido.trim()&&imagenes.length===0&&!excelFile))?0.5:1 }}>
+                <button onClick={guardarReferencia} disabled={savingRef || !refForm.titulo.trim() || (!refForm.contenido.trim() && imagenes.length===0 && !excelFile)} style={{ padding:'6px 14px', borderRadius:8, border:'none', background:'#013551', color:'#fff', fontSize:12, fontWeight:700, cursor:'pointer', opacity:(savingRef||!refForm.titulo.trim()||(!refForm.contenido.trim()&&imagenes.length===0&&!excelFile))?0.5:1 }}>
                   {savingRef ? 'Procesando…' : 'Guardar'}
                 </button>
               </div>
@@ -290,7 +290,7 @@ export default function AsistenteIA() {
             {historial.map((h, i) => (
               <div key={i} style={{
                 alignSelf: h.role === 'user' ? 'flex-end' : 'flex-start',
-                maxWidth:'88%', background: h.role === 'user' ? '#0d3b5e' : '#f0f4f8',
+                maxWidth:'88%', background: h.role === 'user' ? '#013551' : '#f0f4f8',
                 color: h.role === 'user' ? '#fff' : '#1a1a2e',
                 padding:'9px 13px', borderRadius:12, fontSize:13, lineHeight:1.5, whiteSpace:'pre-wrap',
               }}>
@@ -313,7 +313,7 @@ export default function AsistenteIA() {
               autoFocus
             />
             <button onClick={preguntar} disabled={loading || !pregunta.trim()} style={{
-              padding:'0 16px', borderRadius:10, border:'none', background:'#0d3b5e', color:'#fff',
+              padding:'0 16px', borderRadius:10, border:'none', background:'#013551', color:'#fff',
               cursor:'pointer', fontWeight:700, opacity:(loading||!pregunta.trim())?0.5:1, flexShrink:0,
             }}>➤</button>
           </div>

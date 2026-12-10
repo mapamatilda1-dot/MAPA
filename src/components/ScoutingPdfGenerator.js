@@ -29,24 +29,24 @@ export function generateScoutingPdfHTML(s) {
     'body { font-family:Arial,sans-serif; background:#fff; color:#1a1a2e; font-size:13px; }' +
     '@media print { body{-webkit-print-color-adjust:exact;print-color-adjust:exact;} .no-print{display:none;} @page{size:A4;margin:14mm;} }' +
     '</style></head><body>' +
-    '<button class="no-print" onclick="window.print()" style="position:fixed;top:16px;right:16px;background:#0d3b5e;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer;z-index:999;">⬇ Descargar PDF</button>' +
+    '<button class="no-print" onclick="window.print()" style="position:fixed;top:16px;right:16px;background:#013551;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer;z-index:999;">⬇ Descargar PDF</button>' +
     '<div style="max-width:760px;margin:0 auto;">' +
-      '<div style="background:#0d3b5e;padding:18px 28px;display:flex;justify-content:space-between;align-items:center;">' +
+      '<div style="background:#013551;padding:18px 28px;display:flex;justify-content:space-between;align-items:center;">' +
         '<img src="' + LOGO_SCOUT_B64 + '" style="height:150px;object-fit:contain;" alt="Matilda Event Designers"/>' +
         '<div style="text-align:right;color:#fff;">' +
           '<div style="font-size:18px;font-weight:800;letter-spacing:1px;">SCOUTING</div>' +
           (s.estado === 'completado'
-            ? '<div style="font-size:11px;color:#3dbfb8;margin-top:4px;">✓ Completado el ' + fechaCompletado + '</div>'
+            ? '<div style="font-size:11px;color:#F39524;margin-top:4px;">✓ Completado el ' + fechaCompletado + '</div>'
             : '<div style="font-size:11px;color:#ffb74d;margin-top:4px;">En proceso</div>') +
         '</div>' +
       '</div>' +
-      '<div style="height:3px;background:#c8264a;"></div>' +
+      '<div style="height:3px;background:#C3114D;"></div>' +
 
       '<div style="padding:24px 28px;background:#f8fafc;display:grid;grid-template-columns:1fr 1fr;gap:16px;">' +
         '<div><div style="font-size:10px;color:#0d6e69;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Lugar</div>' +
-          '<div style="font-size:15px;font-weight:700;color:#0d3b5e;margin-top:2px;">' + (s.lugar||'—') + '</div></div>' +
+          '<div style="font-size:15px;font-weight:700;color:#013551;margin-top:2px;">' + (s.lugar||'—') + '</div></div>' +
         '<div><div style="font-size:10px;color:#0d6e69;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Cliente</div>' +
-          '<div style="font-size:15px;font-weight:700;color:#0d3b5e;margin-top:2px;">' + (s.cliente_nombre||'—') + '</div></div>' +
+          '<div style="font-size:15px;font-weight:700;color:#013551;margin-top:2px;">' + (s.cliente_nombre||'—') + '</div></div>' +
         '<div><div style="font-size:10px;color:#0d6e69;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Evento</div>' +
           '<div style="font-size:13px;color:#333;margin-top:2px;">' + (nombreEvento||'—') + '</div></div>' +
         '<div><div style="font-size:10px;color:#0d6e69;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Realizado por</div>' +
@@ -55,20 +55,20 @@ export function generateScoutingPdfHTML(s) {
 
       (fotosHtml ? (
         '<div style="padding:20px 28px;">' +
-          '<div style="font-size:12px;font-weight:700;color:#0d3b5e;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">Registro fotográfico</div>' +
+          '<div style="font-size:12px;font-weight:700;color:#013551;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">Registro fotográfico</div>' +
           '<div>' + fotosHtml + '</div>' +
         '</div>'
       ) : '') +
 
       (s.comentarios_generales ? (
         '<div style="padding:0 28px 24px;">' +
-          '<div style="font-size:12px;font-weight:700;color:#0d3b5e;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Comentarios generales</div>' +
+          '<div style="font-size:12px;font-weight:700;color:#013551;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Comentarios generales</div>' +
           '<div style="border:1px solid #e8e8e8;border-radius:8px;padding:12px 14px;background:#fafbfc;font-size:13px;color:#333;white-space:pre-wrap;">' + s.comentarios_generales + '</div>' +
         '</div>'
       ) : '') +
 
-      '<div style="background:#0d3b5e;padding:10px 28px;text-align:center;">' +
-        '<span style="color:#3dbfb8;font-size:10px;font-style:italic;">"Donde la estrategia se convierte en experiencia."</span>' +
+      '<div style="background:#013551;padding:10px 28px;text-align:center;">' +
+        '<span style="color:#F39524;font-size:10px;font-style:italic;">"Donde la estrategia se convierte en experiencia."</span>' +
       '</div>' +
     '</div>' +
     '</body></html>';

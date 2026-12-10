@@ -5,7 +5,7 @@ import { generateInformePdfHTML } from './InformePdfGenerator';
 const S = {
   input: { fontFamily:'inherit', fontSize:13, padding:'9px 12px', border:'1px solid #ddd', borderRadius:9, width:'100%', outline:'none' },
   label: { fontSize:11, fontWeight:700, color:'#8aa0b8', textTransform:'uppercase', letterSpacing:.5, marginBottom:4, display:'block' },
-  btnPrimary: { padding:'9px 16px', borderRadius:9, border:'none', background:'#0d3b5e', color:'#fff', fontFamily:'inherit', fontSize:13, fontWeight:600, cursor:'pointer' },
+  btnPrimary: { padding:'9px 16px', borderRadius:9, border:'none', background:'#013551', color:'#fff', fontFamily:'inherit', fontSize:13, fontWeight:600, cursor:'pointer' },
   btnSecondary: { padding:'9px 16px', borderRadius:9, border:'1px solid #ddd', background:'#fff', color:'#333', fontFamily:'inherit', fontSize:13, cursor:'pointer' },
   btnSm: { padding:'5px 11px', borderRadius:7, border:'1px solid #ddd', background:'#fff', fontFamily:'inherit', fontSize:11, cursor:'pointer' },
 };
@@ -137,7 +137,7 @@ export default function InformeEditor({ presupuesto, onClose }) {
     <div onClick={onClose} style={{ position:'fixed', inset:0, background:'rgba(0,0,0,.45)', zIndex:400, display:'flex', alignItems:'center', justifyContent:'center', padding:16 }}>
       <div onClick={e=>e.stopPropagation()} style={{ background:'#f5f4f0', borderRadius:14, width:'100%', maxWidth:720, maxHeight:'92vh', overflowY:'auto' }}>
         {/* Header */}
-        <div style={{ background:'#0d3b5e', padding:'16px 20px', display:'flex', justifyContent:'space-between', alignItems:'center', borderRadius:'14px 14px 0 0' }}>
+        <div style={{ background:'#013551', padding:'16px 20px', display:'flex', justifyContent:'space-between', alignItems:'center', borderRadius:'14px 14px 0 0' }}>
           <div>
             <div style={{ fontSize:11, color:'#8ab4d4', textTransform:'uppercase', letterSpacing:1 }}>Informe</div>
             <div style={{ fontSize:16, fontWeight:700, color:'#fff' }}>{informe.evento_nombre}</div>
@@ -149,7 +149,7 @@ export default function InformeEditor({ presupuesto, onClose }) {
           {/* Status bar */}
           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:16, padding:'10px 14px', background:'#fff', borderRadius:10, border:'1px solid #dde6ef' }}>
             <div style={{ fontSize:13, color:'#5a7a9a' }}>
-              <strong style={{ color:'#0d3b5e' }}>{incluidosCount}</strong> de {informe.items.length} ítems seleccionados
+              <strong style={{ color:'#013551' }}>{incluidosCount}</strong> de {informe.items.length} ítems seleccionados
               {informe.estado === 'generado' && <span style={{ marginLeft:10, color:'#2e8b4e', fontWeight:600 }}>✓ Generado</span>}
               {saving && <span style={{ marginLeft:10, color:'#8aa0b8' }}>Guardando...</span>}
             </div>
@@ -163,7 +163,7 @@ export default function InformeEditor({ presupuesto, onClose }) {
               <div key={it.item_id} style={{ background:'#fff', border:'1px solid #dde6ef', borderRadius:10, marginBottom:8, overflow:'hidden' }}>
                 <div onClick={()=>setOpenItem(isOpen ? null : it.item_id)} style={{ display:'flex', alignItems:'center', gap:10, padding:'10px 14px', cursor:'pointer', background: it.incluido ? '#f5f3ff' : '#fff' }}>
                   <input type="checkbox" checked={it.incluido} onClick={e=>e.stopPropagation()} onChange={()=>toggleIncluido(it.item_id)} style={{ width:17, height:17, cursor:'pointer', accentColor:'#7c3aed' }}/>
-                  <span style={{ flex:1, fontSize:13, fontWeight:600, color: it.incluido ? '#5b21b6' : '#0d3b5e' }}>{it.item_nombre}</span>
+                  <span style={{ flex:1, fontSize:13, fontWeight:600, color: it.incluido ? '#5b21b6' : '#013551' }}>{it.item_nombre}</span>
                   {it.fotos.length > 0 && <span style={{ fontSize:11, color:'#8aa0b8' }}>📷 {it.fotos.length}</span>}
                   <span style={{ fontSize:12, color:'#aab4c0' }}>{isOpen ? '▼' : '▶'}</span>
                 </div>
@@ -173,13 +173,13 @@ export default function InformeEditor({ presupuesto, onClose }) {
                       {it.fotos.map((url, i) => (
                         <div key={i} style={{ position:'relative' }}>
                           <img src={url} alt="" style={{ width:80, height:80, objectFit:'cover', borderRadius:8, border:'1px solid #ddd' }}/>
-                          <button onClick={()=>removeFoto(it.item_id, i)} style={{ position:'absolute', top:-6, right:-6, width:20, height:20, borderRadius:'50%', background:'#c8264a', color:'#fff', border:'none', fontSize:11, cursor:'pointer' }}>✕</button>
+                          <button onClick={()=>removeFoto(it.item_id, i)} style={{ position:'absolute', top:-6, right:-6, width:20, height:20, borderRadius:'50%', background:'#C3114D', color:'#fff', border:'none', fontSize:11, cursor:'pointer' }}>✕</button>
                         </div>
                       ))}
                     </div>
                     <label style={{ display:'inline-block', cursor:'pointer', marginBottom:10 }}>
                       <input type="file" accept="image/*" capture="environment" style={{ display:'none' }} onChange={e=>{ const f=e.target.files[0]; if(f) uploadFoto(it.item_id, f); }}/>
-                      <span style={{ ...S.btnSm, background:'#eef4fb', color:'#0d3b5e', display:'inline-block' }}>
+                      <span style={{ ...S.btnSm, background:'#e8eff4', color:'#013551', display:'inline-block' }}>
                         {uploadingFor === it.item_id ? 'Subiendo...' : '📷 Agregar foto'}
                       </span>
                     </label>

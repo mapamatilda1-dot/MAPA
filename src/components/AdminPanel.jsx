@@ -260,17 +260,17 @@ export default function AdminPanel() {
 
   return (
     <div>
-      <h2 style={{ fontSize:20, fontWeight:700, color:'#0d3b5e', marginBottom:16 }}>⚙️ Administración</h2>
+      <h2 style={{ fontSize:20, fontWeight:700, color:'#013551', marginBottom:16, borderLeft:'4px solid #F39524', paddingLeft:10}}>Administración</h2>
 
       {/* Tabs */}
       <div style={{ display:'flex', gap:4, marginBottom:20, borderBottom:'2px solid #dde6ef', flexWrap:'wrap' }}>
         {TABS.map(([k, l]) => (
           <button key={k} onClick={() => setTab(k)} style={{
             padding:'8px 14px', border:'none',
-            borderBottom: tab===k ? '2px solid #c8264a' : '2px solid transparent',
+            borderBottom: tab===k ? '2px solid #C3114D' : '2px solid transparent',
             background:'none', cursor:'pointer', fontSize:13,
             fontWeight: tab===k ? 700 : 400,
-            color: tab===k ? '#c8264a' : '#5a7a9a',
+            color: tab===k ? '#C3114D' : '#5a7a9a',
             marginBottom: -2,
           }}>{l}</button>
         ))}
@@ -280,7 +280,7 @@ export default function AdminPanel() {
       {tab === 'usuarios' && (
         <div>
           <div style={S.card}>
-            <h3 style={{ fontSize:15, fontWeight:700, color:'#0d3b5e', marginBottom:6 }}>Crear nuevo usuario</h3>
+            <h3 style={{ fontSize:15, fontWeight:700, color:'#013551', marginBottom:6 }}>Crear nuevo usuario</h3>
             <p style={{ fontSize:12, color:'#8aa0b8', marginBottom:16 }}>El usuario recibirá acceso según el rol asignado.</p>
             <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:12 }}>
               <div><Label>Email *</Label><input style={S.input} type="email" value={newUser.email} onChange={e=>setNewUser(p=>({...p,email:e.target.value}))} placeholder="usuario@matilda.agency"/></div>
@@ -291,10 +291,10 @@ export default function AdminPanel() {
                   {ROLES_LIST.map(r => (
                     <div key={r.id} onClick={() => setNewUser(p=>({...p,role:r.id}))} style={{
                       padding:'10px 12px', borderRadius:9, cursor:'pointer',
-                      border: newUser.role===r.id ? '2px solid #0d3b5e' : '1px solid #dde6ef',
-                      background: newUser.role===r.id ? '#eef4fb' : '#fff',
+                      border: newUser.role===r.id ? '2px solid #013551' : '1px solid #dde6ef',
+                      background: newUser.role===r.id ? '#e8eff4' : '#fff',
                     }}>
-                      <div style={{ fontSize:13, fontWeight:600, color:'#0d3b5e' }}>{r.label}</div>
+                      <div style={{ fontSize:13, fontWeight:600, color:'#013551' }}>{r.label}</div>
                       <div style={{ fontSize:11, color:'#8aa0b8', marginTop:2 }}>{r.desc}</div>
                     </div>
                   ))}
@@ -305,7 +305,7 @@ export default function AdminPanel() {
           </div>
 
           <div style={S.card}>
-            <h3 style={{ fontSize:15, fontWeight:700, color:'#0d3b5e', marginBottom:14 }}>Usuarios actuales ({usuarios.length})</h3>
+            <h3 style={{ fontSize:15, fontWeight:700, color:'#013551', marginBottom:14 }}>Usuarios actuales ({usuarios.length})</h3>
             <table style={S.table}>
               <thead><tr>{['Email','Rol','Creado',''].map(h=><th key={h} style={S.th}>{h}</th>)}</tr></thead>
               <tbody>
@@ -329,7 +329,7 @@ export default function AdminPanel() {
 
           {/* Tabla de roles por rol */}
           <div style={S.card}>
-            <h3 style={{ fontSize:15, fontWeight:700, color:'#0d3b5e', marginBottom:14 }}>Permisos por rol</h3>
+            <h3 style={{ fontSize:15, fontWeight:700, color:'#013551', marginBottom:14 }}>Permisos por rol</h3>
             <div style={{ overflowX:'auto' }}>
               <table style={{ ...S.table, fontSize:12 }}>
                 <thead>
@@ -367,7 +367,7 @@ export default function AdminPanel() {
       {tab === 'equipo' && (
         <div>
           <div style={S.card}>
-            <h3 style={{ fontSize:15, fontWeight:700, color:'#0d3b5e', marginBottom:6 }}>Agregar persona al equipo</h3>
+            <h3 style={{ fontSize:15, fontWeight:700, color:'#013551', marginBottom:6 }}>Agregar persona al equipo</h3>
             <p style={{ fontSize:12, color:'#8aa0b8', marginBottom:16 }}>Un solo registro por persona. Marcá las categorías que le apliquen — eso decide en qué listas va a aparecer (Responsable de proyectos, asignación de presupuestos, tareas de Tráfico).</p>
             <div style={S.grid2}>
               <div><Label>Nombre completo *</Label><input style={S.input} value={newTeam.nombre} onChange={e=>setNewTeam(p=>({...p,nombre:e.target.value}))} placeholder="Ej: Juan Villao"/></div>
@@ -393,7 +393,7 @@ export default function AdminPanel() {
 
           {editTeam && (
             <div style={S.card}>
-              <h3 style={{ fontSize:15, fontWeight:700, color:'#0d3b5e', marginBottom:14 }}>Editar persona</h3>
+              <h3 style={{ fontSize:15, fontWeight:700, color:'#013551', marginBottom:14 }}>Editar persona</h3>
               <div style={S.grid2}>
                 <div><Label>Nombre</Label><input style={S.input} value={editTeam.nombre} onChange={e=>setEditTeam(p=>({...p,nombre:e.target.value}))}/></div>
                 <div><Label>Cargo</Label><input style={S.input} value={editTeam.cargo||''} onChange={e=>setEditTeam(p=>({...p,cargo:e.target.value}))}/></div>
@@ -418,7 +418,7 @@ export default function AdminPanel() {
           )}
 
           <div style={S.card}>
-            <h3 style={{ fontSize:15, fontWeight:700, color:'#0d3b5e', marginBottom:14 }}>Equipo ({equipo.length})</h3>
+            <h3 style={{ fontSize:15, fontWeight:700, color:'#013551', marginBottom:14 }}>Equipo ({equipo.length})</h3>
             <table style={S.table}>
               <thead><tr>{['Nombre','Cargo','Email','Categorías',''].map(h=><th key={h} style={S.th}>{h}</th>)}</tr></thead>
               <tbody>
@@ -429,8 +429,8 @@ export default function AdminPanel() {
                     <td style={S.td}>{p.email||'—'}</td>
                     <td style={S.td}>
                       <div style={{ display:'flex', gap:4, flexWrap:'wrap' }}>
-                        {p.es_productor && <span style={{ fontSize:10, padding:'2px 7px', borderRadius:999, background:'#fdf5e8', color:'#c8264a', fontWeight:600 }}>Productor</span>}
-                        {p.es_ejecutivo && <span style={{ fontSize:10, padding:'2px 7px', borderRadius:999, background:'#eef4fb', color:'#0d3b5e', fontWeight:600 }}>Ejecutivo</span>}
+                        {p.es_productor && <span style={{ fontSize:10, padding:'2px 7px', borderRadius:999, background:'#fdf5e8', color:'#C3114D', fontWeight:600 }}>Productor</span>}
+                        {p.es_ejecutivo && <span style={{ fontSize:10, padding:'2px 7px', borderRadius:999, background:'#e8eff4', color:'#013551', fontWeight:600 }}>Ejecutivo</span>}
                         {p.es_creativo  && <span style={{ fontSize:10, padding:'2px 7px', borderRadius:999, background:'#f5f3ff', color:'#7c3aed', fontWeight:600 }}>Creativo</span>}
                       </div>
                     </td>
@@ -453,7 +453,7 @@ export default function AdminPanel() {
       {tab === 'clientes' && (
         <div>
           <div style={S.card}>
-            <h3 style={{ fontSize:15, fontWeight:700, color:'#0d3b5e', marginBottom:14 }}>Agregar cliente</h3>
+            <h3 style={{ fontSize:15, fontWeight:700, color:'#013551', marginBottom:14 }}>Agregar cliente</h3>
             <div style={S.grid2}>
               <div><Label>Nombre / Razón social *</Label><input style={S.input} value={newCli.nombre} onChange={e=>setNewCli(p=>({...p,nombre:e.target.value}))}/></div>
               <div><Label>RUC / Cédula</Label><input style={S.input} value={newCli.ruc} onChange={e=>setNewCli(p=>({...p,ruc:e.target.value}))}/></div>
@@ -473,7 +473,7 @@ export default function AdminPanel() {
             <button style={{ ...S.btnPrimary, marginTop:12 }} onClick={saveCli}>+ Agregar cliente</button>
           </div>
           <div style={S.card}>
-            <h3 style={{ fontSize:15, fontWeight:700, color:'#0d3b5e', marginBottom:14 }}>Clientes ({clientes.length})</h3>
+            <h3 style={{ fontSize:15, fontWeight:700, color:'#013551', marginBottom:14 }}>Clientes ({clientes.length})</h3>
             <table style={S.table}>
               <thead><tr>{['Nombre','RUC','Contacto','Email','Fee %','BCO',''].map(h=><th key={h} style={S.th}>{h}</th>)}</tr></thead>
               <tbody>
@@ -503,16 +503,16 @@ export default function AdminPanel() {
       {/* ── CATEGORÍAS ── */}
       {tab === 'categorias' && (
         <div style={S.card}>
-          <h3 style={{ fontSize:15, fontWeight:700, color:'#0d3b5e', marginBottom:16 }}>Categorías de ítems</h3>
+          <h3 style={{ fontSize:15, fontWeight:700, color:'#013551', marginBottom:16 }}>Categorías de ítems</h3>
           <div style={{ display:'flex', gap:8, marginBottom:16 }}>
             <input style={{ ...S.input, flex:1 }} value={newCat} onChange={e=>setNewCat(e.target.value)} onKeyDown={e=>e.key==='Enter'&&addCat()} placeholder="Nueva categoría…"/>
             <button style={S.btnPrimary} onClick={addCat}>+ Agregar</button>
           </div>
           <div style={{ display:'flex', flexWrap:'wrap', gap:8 }}>
             {categorias.map(c=>(
-              <div key={c.id} style={{ display:'flex', alignItems:'center', gap:6, background:'#eef4fb', border:'1px solid #c8d8e8', borderRadius:6, padding:'5px 10px' }}>
-                <span style={{ fontSize:13, fontWeight:600, color:'#0d3b5e' }}>{c.nombre}</span>
-                <button onClick={()=>deleteCat(c.id)} style={{ background:'none', border:'none', cursor:'pointer', color:'#c8264a', fontSize:14 }}>✕</button>
+              <div key={c.id} style={{ display:'flex', alignItems:'center', gap:6, background:'#e8eff4', border:'1px solid #c8d8e8', borderRadius:6, padding:'5px 10px' }}>
+                <span style={{ fontSize:13, fontWeight:600, color:'#013551' }}>{c.nombre}</span>
+                <button onClick={()=>deleteCat(c.id)} style={{ background:'none', border:'none', cursor:'pointer', color:'#C3114D', fontSize:14 }}>✕</button>
               </div>
             ))}
           </div>
@@ -522,7 +522,7 @@ export default function AdminPanel() {
       {/* ── CONFIG ── */}
       {tab === 'config' && (
         <div style={S.card}>
-          <h3 style={{ fontSize:15, fontWeight:700, color:'#0d3b5e', marginBottom:6 }}>Porcentajes globales de presupuestos</h3>
+          <h3 style={{ fontSize:15, fontWeight:700, color:'#013551', marginBottom:6 }}>Porcentajes globales de presupuestos</h3>
           <p style={{ fontSize:12, color:'#8aa0b8', marginBottom:16 }}>⚠️ Solo aplica a presupuestos nuevos creados después del cambio.</p>
           <div style={S.grid4}>
             {[['OH (%)','oh_pct'],['BCO (%)','bco_pct'],['Fee agencia (%)','fee_agencia'],['Rebate (%)','rebate_pct']].map(([l,k])=>(
@@ -538,7 +538,7 @@ export default function AdminPanel() {
       {/* ── LOGO ── */}
       {tab === 'logo' && (
         <div style={S.card}>
-          <h3 style={{ fontSize:15, fontWeight:700, color:'#0d3b5e', marginBottom:16 }}>🖼️ Logo de Matilda</h3>
+          <h3 style={{ fontSize:15, fontWeight:700, color:'#013551', marginBottom:16 }}>🖼️ Logo de Matilda</h3>
           <p style={{ fontSize:13, color:'#5a7a9a', marginBottom:16 }}>El logo aparece en el header y en todos los PDFs generados.</p>
           <div style={{ display:'flex', alignItems:'flex-start', gap:24 }}>
             <div style={{ flex:1 }}>
@@ -547,7 +547,7 @@ export default function AdminPanel() {
             </div>
             <div style={{ textAlign:'center' }}>
               <Label>Vista previa</Label>
-              <div style={{ marginTop:8, padding:12, background:'#0d3b5e', borderRadius:8, minWidth:160, minHeight:80, display:'flex', alignItems:'center', justifyContent:'center' }}>
+              <div style={{ marginTop:8, padding:12, background:'#013551', borderRadius:8, minWidth:160, minHeight:80, display:'flex', alignItems:'center', justifyContent:'center' }}>
                 {logoPreview
                   ? <img src={logoPreview} alt="logo" style={{ maxHeight:60, maxWidth:140, objectFit:'contain' }}/>
                   : <span style={{ color:'#8ab4d4', fontSize:12 }}>Sin logo</span>
@@ -562,14 +562,14 @@ export default function AdminPanel() {
       {tab === 'backup' && (
         <div>
           <div style={S.card}>
-            <h3 style={{ fontSize:15, fontWeight:700, color:'#0d3b5e', marginBottom:8 }}>💾 Copia de seguridad</h3>
+            <h3 style={{ fontSize:15, fontWeight:700, color:'#013551', marginBottom:8 }}>💾 Copia de seguridad</h3>
             <p style={{ fontSize:13, color:'#5a7a9a', marginBottom:20, lineHeight:1.6 }}>
               Descargá un archivo JSON con todos los datos: presupuestos, ítems, clientes, equipo, briefs, propuestas, liquidaciones y configuración.
             </p>
             <div style={{ background:'#f0f4f8', borderRadius:10, padding:20, marginBottom:16, display:'flex', alignItems:'center', gap:20 }}>
               <div style={{ fontSize:48 }}>📦</div>
               <div style={{ flex:1 }}>
-                <div style={{ fontSize:15, fontWeight:700, color:'#0d3b5e', marginBottom:4 }}>Backup completo Matilda Hub</div>
+                <div style={{ fontSize:15, fontWeight:700, color:'#013551', marginBottom:4 }}>Backup completo Matilda Hub</div>
                 <div style={{ fontSize:13, color:'#5a7a9a' }}>Presupuestos · Clientes · Briefs · Propuestas · Equipo · Liquidaciones · Config</div>
                 <div style={{ fontSize:12, color:'#8aa0b8', marginTop:4 }}>Formato JSON · v2.0</div>
               </div>

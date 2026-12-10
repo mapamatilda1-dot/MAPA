@@ -32,7 +32,7 @@ export default function Login() {
         {/* Logo / Título */}
         <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
           <div style={{
-            width: 48, height: 48, borderRadius: 12, background: '#0d3b5e',
+            width: 48, height: 48, borderRadius: 12, background: '#013551',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             margin: '0 auto 12px', fontSize: 22, color: '#fff', fontWeight: 700,
           }}>M</div>
@@ -78,7 +78,7 @@ export default function Login() {
             type="submit"
             disabled={loading}
             style={{
-              marginTop: 4, padding: '11px', background: '#0d3b5e',
+              marginTop: 4, padding: '11px', background: '#013551',
               color: '#fff', border: 'none', borderRadius: 10,
               fontSize: 14, fontWeight: 500, cursor: loading ? 'not-allowed' : 'pointer',
               opacity: loading ? 0.7 : 1, transition: 'opacity .15s',

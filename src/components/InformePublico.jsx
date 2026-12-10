@@ -3,7 +3,7 @@ import { supabase } from '../lib/supabase';
 
 const S = {
   page: { minHeight:'100vh', background:'#f5f4f0', fontFamily:'Arial,sans-serif' },
-  header: { background:'#0d3b5e', padding:'16px 20px', display:'flex', alignItems:'center', gap:10 },
+  header: { background:'#013551', padding:'16px 20px', display:'flex', alignItems:'center', gap:10 },
   card: { background:'#fff', borderRadius:12, padding:'14px', margin:'10px 12px', boxShadow:'0 1px 3px rgba(0,0,0,.08)' },
   input: { width:'100%', padding:'10px 12px', fontSize:14, border:'1px solid #ddd', borderRadius:8, fontFamily:'inherit', boxSizing:'border-box' },
   btnSm: { padding:'7px 14px', borderRadius:8, border:'1px solid #ddd', background:'#fff', fontSize:12, cursor:'pointer', fontFamily:'inherit' },
@@ -64,7 +64,7 @@ export default function InformePublico({ token }) {
     <div style={{ ...S.page, display:'flex', alignItems:'center', justifyContent:'center', padding:20 }}>
       <div style={{ textAlign:'center' }}>
         <div style={{ fontSize:40, marginBottom:12 }}>⚠️</div>
-        <div style={{ color:'#c8264a', fontSize:15, fontWeight:600 }}>{error}</div>
+        <div style={{ color:'#C3114D', fontSize:15, fontWeight:600 }}>{error}</div>
       </div>
     </div>
   );
@@ -74,7 +74,7 @@ export default function InformePublico({ token }) {
   return (
     <div style={S.page}>
       <div style={S.header}>
-        <div style={{ width:30, height:30, borderRadius:8, background:'#fff', display:'flex', alignItems:'center', justifyContent:'center', fontSize:13, fontWeight:700, color:'#0d3b5e' }}>M</div>
+        <div style={{ width:30, height:30, borderRadius:8, background:'#fff', display:'flex', alignItems:'center', justifyContent:'center', fontSize:13, fontWeight:700, color:'#013551' }}>M</div>
         <span style={{ color:'#fff', fontSize:15, fontWeight:600 }}>Informe — {informe.evento_nombre}</span>
       </div>
 
@@ -91,7 +91,7 @@ export default function InformePublico({ token }) {
         return (
           <div key={it.item_id} style={S.card}>
             <div onClick={()=>setOpenItem(isOpen ? null : it.item_id)} style={{ display:'flex', alignItems:'center', gap:8, cursor:'pointer' }}>
-              <span style={{ flex:1, fontSize:14, fontWeight:700, color:'#0d3b5e' }}>{it.item_nombre}</span>
+              <span style={{ flex:1, fontSize:14, fontWeight:700, color:'#013551' }}>{it.item_nombre}</span>
               {it.fotos.length > 0 && <span style={{ fontSize:11, color:'#8aa0b8' }}>📷 {it.fotos.length}</span>}
               <span style={{ fontSize:12, color:'#aab4c0' }}>{isOpen ? '▼' : '▶'}</span>
             </div>
@@ -101,13 +101,13 @@ export default function InformePublico({ token }) {
                   {it.fotos.map((url, i) => (
                     <div key={i} style={{ position:'relative' }}>
                       <img src={url} alt="" style={{ width:90, height:90, objectFit:'cover', borderRadius:8, border:'1px solid #ddd' }}/>
-                      <button onClick={()=>removeFoto(it.item_id, i)} style={{ position:'absolute', top:-6, right:-6, width:22, height:22, borderRadius:'50%', background:'#c8264a', color:'#fff', border:'none', fontSize:12, cursor:'pointer' }}>✕</button>
+                      <button onClick={()=>removeFoto(it.item_id, i)} style={{ position:'absolute', top:-6, right:-6, width:22, height:22, borderRadius:'50%', background:'#C3114D', color:'#fff', border:'none', fontSize:12, cursor:'pointer' }}>✕</button>
                     </div>
                   ))}
                 </div>
                 <label style={{ display:'inline-block', cursor:'pointer', marginBottom:10 }}>
                   <input type="file" accept="image/*" capture="environment" style={{ display:'none' }} onChange={e=>{ const f=e.target.files[0]; if(f) uploadFoto(it.item_id, f); }}/>
-                  <span style={{ ...S.btnSm, background:'#eef4fb', color:'#0d3b5e', display:'inline-block' }}>
+                  <span style={{ ...S.btnSm, background:'#e8eff4', color:'#013551', display:'inline-block' }}>
                     {uploadingFor === it.item_id ? 'Subiendo...' : '📷 Agregar foto'}
                   </span>
                 </label>

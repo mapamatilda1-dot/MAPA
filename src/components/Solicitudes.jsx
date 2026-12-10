@@ -23,7 +23,7 @@ const lbl = { fontSize:11, fontWeight:600, color:'#666', textTransform:'uppercas
 function Btn({ onClick, variant='primary', size='md', disabled, children, style={} }) {
   const base = { display:'inline-flex', alignItems:'center', gap:5, borderRadius:8, fontFamily:'inherit', fontWeight:500, cursor:disabled?'not-allowed':'pointer', border:'1px solid transparent', opacity:disabled?.6:1, ...style };
   const v = {
-    primary:  { background:'#0d3b5e', color:'#fff' },
+    primary:  { background:'#013551', color:'#fff' },
     secondary:{ background:'#fff', color:'#333', borderColor:'#ddd' },
     danger:   { background:'#dc2626', color:'#fff' },
     green:    { background:'#2e8b4e', color:'#fff' },
@@ -95,7 +95,7 @@ function buildPDFSolicitud(sol, solsAnteriores, codigo) {
       <td style="padding:7px 8px;font-size:13px;font-weight:500;">${it.item||'—'}</td>
       <td style="padding:7px 8px;text-align:right;font-size:12px;">${fmt(it.costo_presupuestado)}</td>
       ${tdPrev}
-      <td style="padding:7px 8px;text-align:right;font-size:13px;font-weight:700;color:#0d3b5e;">${fmt(it.valor_solicitado)}</td>
+      <td style="padding:7px 8px;text-align:right;font-size:13px;font-weight:700;color:#013551;">${fmt(it.valor_solicitado)}</td>
       <td style="padding:7px 8px;text-align:right;font-weight:600;color:${saldoIt>=0?'#166534':'#991b1b'};">${fmt(saldoIt)}</td>
       <td style="padding:7px 8px;font-size:11px;color:#888;">${it.notas||'—'}</td>
     </tr>`;
@@ -104,24 +104,24 @@ function buildPDFSolicitud(sol, solsAnteriores, codigo) {
   return `<!DOCTYPE html><html><head><meta charset="UTF-8">
   <style>*{box-sizing:border-box;margin:0;padding:0;}body{font-family:Arial,sans-serif;color:#1a1a2e;background:#f5f5f5;}@media print{body{background:#fff;}.no-print{display:none;}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}}</style>
   </head><body>
-  <button class="no-print" onclick="window.print()" style="position:fixed;top:16px;right:16px;background:#0d3b5e;color:#fff;border:none;padding:8px 18px;border-radius:6px;font-size:13px;cursor:pointer;">⬇ PDF</button>
+  <button class="no-print" onclick="window.print()" style="position:fixed;top:16px;right:16px;background:#013551;color:#fff;border:none;padding:8px 18px;border-radius:6px;font-size:13px;cursor:pointer;">⬇ PDF</button>
   <div style="max-width:800px;margin:0 auto;background:#fff;min-height:100vh;">
-  <div style="background:#0d3b5e;padding:18px 28px;display:flex;justify-content:space-between;align-items:center;">
-    <div style="color:#fff;font-size:20px;font-style:italic;font-weight:900;">matilda <span style="font-size:10px;color:#3dbfb8;letter-spacing:2px;font-style:normal;font-weight:400;">EVENT DESIGNERS</span></div>
+  <div style="background:#013551;padding:18px 28px;display:flex;justify-content:space-between;align-items:center;">
+    <div style="color:#fff;font-size:20px;font-style:italic;font-weight:900;">matilda <span style="font-size:10px;color:#F39524;letter-spacing:2px;font-style:normal;font-weight:400;">EVENT DESIGNERS</span></div>
     <div style="text-align:right;">
-      <div style="color:#3dbfb8;font-size:9px;letter-spacing:2px;text-transform:uppercase;">Solicitud de Valores</div>
+      <div style="color:#F39524;font-size:9px;letter-spacing:2px;text-transform:uppercase;">Solicitud de Valores</div>
       <div style="color:rgba(255,255,255,0.8);font-size:11px;margin-top:2px;">${fmtDateTime(sol.created_at||new Date().toISOString())}</div>
     </div>
   </div>
-  <div style="background:#c8264a;height:3px;"></div>
+  <div style="background:#C3114D;height:3px;"></div>
   <div style="padding:14px 28px;background:#f8fafc;border-bottom:1px solid #dde6ef;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
     ${[...(codigo?[['N.º solicitud',codigo]]:[]),['Presupuesto',sol.presupuesto_nombre],['Cliente',sol.cliente_nombre],['Fecha evento',sol.fecha_evento?fmtDate(sol.fecha_evento):'—'],['Lugar',sol.lugar],['Solicitado por',sol.created_by_nombre||sol.created_by],['Estado',estado.label]].map(([l,v])=>`
-      <div><div style="font-size:9px;color:#3dbfb8;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:2px;">${l}</div>
-      <div style="font-size:13px;font-weight:600;color:#0d3b5e;">${v||'—'}</div></div>`).join('')}
+      <div><div style="font-size:9px;color:#F39524;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:2px;">${l}</div>
+      <div style="font-size:13px;font-weight:600;color:#013551;">${v||'—'}</div></div>`).join('')}
   </div>
   <div style="padding:16px 28px;">
     <table style="width:100%;border-collapse:collapse;">
-      <thead><tr style="background:#0d3b5e;color:#fff;">
+      <thead><tr style="background:#013551;color:#fff;">
         <th style="padding:8px 10px;text-align:left;font-size:10px;">Subcategoría</th>
         <th style="padding:8px 10px;text-align:left;font-size:10px;">Ítem</th>
         <th style="padding:8px 10px;text-align:right;font-size:10px;">Costo ppto.</th>
@@ -133,16 +133,16 @@ function buildPDFSolicitud(sol, solsAnteriores, codigo) {
       <tbody>${itemsHtml}</tbody>
     </table>
   </div>
-  <div style="margin:0 28px 16px;background:#0d3b5e;border-radius:10px;padding:14px 18px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;">
+  <div style="margin:0 28px 16px;background:#013551;border-radius:10px;padding:14px 18px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;">
     <div><div style="font-size:9px;color:rgba(255,255,255,.6);text-transform:uppercase;margin-bottom:3px;">Costo presupuestado</div><div style="font-size:16px;font-weight:700;color:#fff;">${fmt(totalPpto)}</div></div>
     <div><div style="font-size:9px;color:rgba(255,255,255,.6);text-transform:uppercase;margin-bottom:3px;">Ya solicitado anterior</div><div style="font-size:16px;font-weight:700;color:#f0a500;">${fmt(totalYaSol)}</div></div>
-    <div><div style="font-size:9px;color:rgba(255,255,255,.6);text-transform:uppercase;margin-bottom:3px;">Valor solicitado actual</div><div style="font-size:16px;font-weight:700;color:#3dbfb8;">${fmt(totalSol)}</div></div>
+    <div><div style="font-size:9px;color:rgba(255,255,255,.6);text-transform:uppercase;margin-bottom:3px;">Valor solicitado actual</div><div style="font-size:16px;font-weight:700;color:#F39524;">${fmt(totalSol)}</div></div>
     <div><div style="font-size:9px;color:rgba(255,255,255,.6);text-transform:uppercase;margin-bottom:3px;">Saldo disponible</div><div style="font-size:16px;font-weight:700;color:${saldo>=0?'#5dc98a':'#ff6b6b'};">${fmt(saldo)}</div></div>
   </div>
-  ${sol.notas?`<div style="margin:0 28px 16px;background:#f8fafc;border-left:3px solid #0d3b5e;padding:10px 14px;border-radius:0 6px 6px 0;font-size:13px;color:#555;">${sol.notas}</div>`:''}
+  ${sol.notas?`<div style="margin:0 28px 16px;background:#f8fafc;border-left:3px solid #013551;padding:10px 14px;border-radius:0 6px 6px 0;font-size:13px;color:#555;">${sol.notas}</div>`:''}
   ${sol.motivo_rechazo?`<div style="margin:0 28px 16px;background:#fee2e2;border-left:3px solid #dc2626;padding:10px 14px;border-radius:0 6px 6px 0;font-size:13px;color:#991b1b;"><strong>Motivo de rechazo:</strong> ${sol.motivo_rechazo}</div>`:''}
-  <div style="background:#0d3b5e;padding:10px 28px;text-align:center;margin-top:16px;">
-    <div style="font-size:9px;color:#3dbfb8;font-style:italic;">"Donde la estrategia se convierte en experiencia."</div>
+  <div style="background:#013551;padding:10px 28px;text-align:center;margin-top:16px;">
+    <div style="font-size:9px;color:#F39524;font-style:italic;">"Donde la estrategia se convierte en experiencia."</div>
   </div>
   </div></body></html>`;
 }
@@ -356,7 +356,7 @@ function SolicitudEditor({ solicitud, codigo, presupuesto_id_inicial, presupuest
     <div>
       <div style={{display:'flex',alignItems:'center',gap:12,marginBottom:20}}>
         <button onClick={onCancel} style={{background:'none',border:'1px solid #ddd',borderRadius:8,padding:'6px 12px',cursor:'pointer',fontSize:13,fontFamily:'inherit'}}>← Volver</button>
-        <h2 style={{fontSize:17,fontWeight:700,color:'#0d3b5e',flex:1}}>{solicitud?'Solicitud de valores':'Nueva solicitud de valores'}{codigo&&<span style={{marginLeft:10,fontSize:13,background:'#eef4fb',border:'1px solid #cfe0f1',borderRadius:6,padding:'2px 10px'}}>N.º {codigo}</span>}</h2>
+        <h2 style={{fontSize:17,fontWeight:700,color:'#013551',flex:1}}>{solicitud?'Solicitud de valores':'Nueva solicitud de valores'}{codigo&&<span style={{marginLeft:10,fontSize:13,background:'#e8eff4',border:'1px solid #cfe0f1',borderRadius:6,padding:'2px 10px'}}>N.º {codigo}</span>}</h2>
         {form.created_by_nombre && <span style={{fontSize:12,color:'#888'}}>👤 {form.created_by_nombre}</span>}
         {!bloqueado && <EstadoBadge estado="borrador"/>}
         {bloqueado && <EstadoBadge estado={form.estado}/>}
@@ -364,7 +364,7 @@ function SolicitudEditor({ solicitud, codigo, presupuesto_id_inicial, presupuest
 
       {/* Presupuesto */}
       <div style={{background:'#fff',border:'1px solid #e8e8e8',borderRadius:12,padding:'18px 20px',marginBottom:16}}>
-        <div style={{fontSize:13,fontWeight:700,color:'#0d3b5e',marginBottom:12}}>Presupuesto vinculado</div>
+        <div style={{fontSize:13,fontWeight:700,color:'#013551',marginBottom:12}}>Presupuesto vinculado</div>
         <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12}}>
           <div style={{gridColumn:'1/-1'}}>
             <label style={lbl}>Presupuesto *</label>
@@ -393,7 +393,7 @@ function SolicitudEditor({ solicitud, codigo, presupuesto_id_inicial, presupuest
       {/* Tabla de ítems */}
       {form.items.length > 0 && (
         <div style={{background:'#fff',border:'1px solid #e8e8e8',borderRadius:12,padding:'18px 20px',marginBottom:16}}>
-          <div style={{fontSize:13,fontWeight:700,color:'#0d3b5e',marginBottom:4}}>Ítems del presupuesto</div>
+          <div style={{fontSize:13,fontWeight:700,color:'#013551',marginBottom:4}}>Ítems del presupuesto</div>
           <div style={{fontSize:12,color:'#888',marginBottom:14}}>Marcá el checkbox del ítem para habilitarlo y poder ingresar el valor a solicitar.</div>
           <div style={{overflowX:'auto'}}>
             <table style={{width:'100%',borderCollapse:'collapse',fontSize:13}}>
@@ -415,7 +415,7 @@ function SolicitudEditor({ solicitud, codigo, presupuesto_id_inicial, presupuest
                     </th>
                   ))}
                   <th style={{padding:'8px 6px',textAlign:'right',fontSize:11,color:'#2e8b4e',fontWeight:700,whiteSpace:'nowrap'}}>Saldo disp.</th>
-                  {!bloqueado && <th style={{padding:'8px 6px',textAlign:'right',fontSize:11,color:'#0d3b5e',fontWeight:700,whiteSpace:'nowrap'}}>A solicitar</th>}
+                  {!bloqueado && <th style={{padding:'8px 6px',textAlign:'right',fontSize:11,color:'#013551',fontWeight:700,whiteSpace:'nowrap'}}>A solicitar</th>}
                   {!bloqueado && <th style={{padding:'8px 6px',textAlign:'left',fontSize:11,color:'#666',fontWeight:700}}>Notas</th>}
                 </tr>
               </thead>
@@ -427,7 +427,7 @@ function SolicitudEditor({ solicitud, codigo, presupuesto_id_inicial, presupuest
                   return (
                     <tr key={it.id} style={{borderBottom:'1px solid #f0f0f0',background:it.seleccionado?'#f0f7ff':'#fff'}}>
                       <td style={{padding:'8px 10px',textAlign:'center'}}>
-                        <input type="checkbox" checked={!!it.seleccionado} onChange={()=>toggleItem(it.id)} disabled={bloqueado} style={{width:15,height:15,cursor:'pointer',accentColor:'#0d3b5e'}}/>
+                        <input type="checkbox" checked={!!it.seleccionado} onChange={()=>toggleItem(it.id)} disabled={bloqueado} style={{width:15,height:15,cursor:'pointer',accentColor:'#013551'}}/>
                       </td>
                       <td style={{padding:'8px 6px',fontSize:12,color:'#888'}}>{it.subcategoria||'—'}</td>
                       <td style={{padding:'8px 6px',fontWeight:500}}>{it.item||'—'}</td>
@@ -466,14 +466,14 @@ function SolicitudEditor({ solicitud, codigo, presupuesto_id_inicial, presupuest
 
           {/* Resumen */}
           {seleccionados.length > 0 && (
-            <div style={{marginTop:16,background:'#0d3b5e',borderRadius:10,padding:'14px 18px'}}>
+            <div style={{marginTop:16,background:'#013551',borderRadius:10,padding:'14px 18px'}}>
               <div style={{fontSize:13,fontWeight:700,color:'rgba(255,255,255,.8)',marginBottom:10}}>
                 Resumen — {seleccionados.length} ítem(s)
               </div>
               <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr 1fr',gap:12}}>
                 <div><div style={{fontSize:10,color:'rgba(255,255,255,.6)',marginBottom:3,textTransform:'uppercase'}}>Costo presupuestado</div><div style={{fontSize:15,fontWeight:700,color:'#fff'}}>{fmt(totalPresupuestado)}</div></div>
                 <div><div style={{fontSize:10,color:'rgba(255,255,255,.6)',marginBottom:3,textTransform:'uppercase'}}>Ya solicitado (aprobado/enviado)</div><div style={{fontSize:15,fontWeight:700,color:'#f0a500'}}>{fmt(totalYaSolicitado)}</div></div>
-                <div><div style={{fontSize:10,color:'rgba(255,255,255,.6)',marginBottom:3,textTransform:'uppercase'}}>Valor solicitado actual</div><div style={{fontSize:15,fontWeight:700,color:'#3dbfb8'}}>{fmt(totalSolicitado)}</div></div>
+                <div><div style={{fontSize:10,color:'rgba(255,255,255,.6)',marginBottom:3,textTransform:'uppercase'}}>Valor solicitado actual</div><div style={{fontSize:15,fontWeight:700,color:'#F39524'}}>{fmt(totalSolicitado)}</div></div>
                 <div><div style={{fontSize:10,color:'rgba(255,255,255,.6)',marginBottom:3,textTransform:'uppercase'}}>Saldo disponible</div><div style={{fontSize:15,fontWeight:700,color:saldoFinal>=0?'#5dc98a':'#ff6b6b'}}>{fmt(saldoFinal)}</div></div>
               </div>
             </div>
@@ -533,15 +533,15 @@ function GrupoPpto({ grupo, codigos, liqOk, liqMap, canLiquidar, onLiquidar, can
     <div style={{border:'1px solid #e8e8e8',borderRadius:12,marginBottom:12,overflow:'hidden'}}>
       {/* Header del grupo */}
       <div onClick={()=>setOpen(o=>!o)} style={{display:'flex',alignItems:'center',gap:12,padding:'12px 16px',cursor:'pointer',background:'#f8fafc',userSelect:'none'}}>
-        <span style={{fontSize:16,color:'#0d3b5e'}}>{open?'▾':'▸'}</span>
+        <span style={{fontSize:16,color:'#013551'}}>{open?'▾':'▸'}</span>
         <div style={{flex:1}}>
-          <div style={{fontWeight:700,fontSize:14,color:'#0d3b5e'}}>{grupo.num&&<span style={{background:'#0d3b5e',color:'#fff',borderRadius:6,padding:'1px 8px',fontSize:12,marginRight:8}}>#{grupo.num}</span>}{grupo.nombre}</div>
+          <div style={{fontWeight:700,fontSize:14,color:'#013551'}}>{grupo.num&&<span style={{background:'#013551',color:'#fff',borderRadius:6,padding:'1px 8px',fontSize:12,marginRight:8}}>#{grupo.num}</span>}{grupo.nombre}</div>
           {grupo.cliente&&<div style={{fontSize:12,color:'#888'}}>🏢 {grupo.cliente}</div>}
         </div>
         <div style={{display:'flex',gap:8,alignItems:'center',flexWrap:'wrap'}}>
           {estadosGrupo.map(e=><EstadoBadge key={e} estado={e}/>)}
-          <span style={{fontSize:12,color:'#0d3b5e',fontWeight:600}}>{grupo.sols.length} solicitud(es)</span>
-          <span style={{fontSize:12,color:'#3dbfb8',fontWeight:600}}>{fmt(totalGrupo)} total</span>
+          <span style={{fontSize:12,color:'#013551',fontWeight:600}}>{grupo.sols.length} solicitud(es)</span>
+          <span style={{fontSize:12,color:'#F39524',fontWeight:600}}>{fmt(totalGrupo)} total</span>
         </div>
       </div>
 
@@ -557,13 +557,13 @@ function GrupoPpto({ grupo, codigos, liqOk, liqMap, canLiquidar, onLiquidar, can
                 <div style={{display:'flex',alignItems:'flex-start',gap:8,justifyContent:'space-between'}}>
                   <div style={{flex:1,minWidth:0}}>
                     <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap',marginBottom:3}}>
-                      {codigos.get(String(sol.id))&&<span title="Número de solicitud" style={{fontWeight:700,fontSize:12,color:'#0d3b5e',background:'#eef4fb',border:'1px solid #cfe0f1',borderRadius:6,padding:'2px 8px'}}>#{codigos.get(String(sol.id))}</span>}
+                      {codigos.get(String(sol.id))&&<span title="Número de solicitud" style={{fontWeight:700,fontSize:12,color:'#013551',background:'#e8eff4',border:'1px solid #cfe0f1',borderRadius:6,padding:'2px 8px'}}>#{codigos.get(String(sol.id))}</span>}
                       <EstadoBadge estado={sol.estado}/>
                       {liqOk&&sol.estado==='pagado'&&(()=>{const c=LIQ_CHIP[liqEstadoDe(sol.id,liqMap)];return <span style={{fontSize:11,padding:'3px 10px',borderRadius:999,fontWeight:600,background:c.bg,color:c.color,border:`1px solid ${c.border}`}}>{c.label}</span>;})()}
                       {sol.tiene_exceso&&<span title="Supera el presupuesto" style={{fontSize:14}}>⚠️</span>}
                       <span style={{fontSize:11,color:'#aaa'}}>{fmtDateTime(sol.created_at)}</span>
                       {sol.created_by_nombre&&<span style={{fontSize:12,color:'#777'}}>👤 {sol.created_by_nombre}</span>}
-                      <span style={{fontSize:12,color:'#0d3b5e',fontWeight:600}}>{fmt(totalSol)}</span>
+                      <span style={{fontSize:12,color:'#013551',fontWeight:600}}>{fmt(totalSol)}</span>
                       <span style={{fontSize:11,color:'#888'}}>{(sol.items||[]).length} ítem(s)</span>
                     </div>
                     {sol.motivo_rechazo&&<div style={{fontSize:12,color:'#991b1b',background:'#fee2e2',padding:'4px 8px',borderRadius:5,marginTop:4}}>✕ {sol.motivo_rechazo}</div>}
@@ -585,7 +585,7 @@ function GrupoPpto({ grupo, codigos, liqOk, liqMap, canLiquidar, onLiquidar, can
                 {/* Detalle ítems expandible */}
                 {(sol.items||[]).length>0&&(
                   <details style={{marginTop:8}}>
-                    <summary style={{fontSize:12,color:'#0d3b5e',cursor:'pointer',fontWeight:500}}>Ver ítems ({sol.items.length})</summary>
+                    <summary style={{fontSize:12,color:'#013551',cursor:'pointer',fontWeight:500}}>Ver ítems ({sol.items.length})</summary>
                     <div style={{marginTop:6,overflowX:'auto'}}>
                       <table style={{width:'100%',borderCollapse:'collapse',fontSize:12}}>
                         <thead><tr style={{background:'#f0f4f8'}}>
@@ -599,7 +599,7 @@ function GrupoPpto({ grupo, codigos, liqOk, liqMap, canLiquidar, onLiquidar, can
                               <td style={{padding:'5px 8px',color:'#888'}}>{it.subcategoria||'—'}</td>
                               <td style={{padding:'5px 8px',fontWeight:500}}>{it.item||'—'}</td>
                               <td style={{padding:'5px 8px',textAlign:'right'}}>{fmt(it.costo_presupuestado)}</td>
-                              <td style={{padding:'5px 8px',textAlign:'right',color:'#0d3b5e',fontWeight:600}}>{fmt(it.valor_solicitado)}</td>
+                              <td style={{padding:'5px 8px',textAlign:'right',color:'#013551',fontWeight:600}}>{fmt(it.valor_solicitado)}</td>
                               <td style={{padding:'5px 8px',color:'#888'}}>{it.notas||'—'}</td>
                             </tr>
                           ))}
@@ -791,13 +791,13 @@ export default function Solicitudes({ userRole, userEmail, userName, presupuesto
   return (
     <div>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:16,flexWrap:'wrap',gap:8}}>
-        <h2 style={{fontSize:18,fontWeight:700,color:'#0d3b5e'}}>📤 Solicitudes de valores</h2>
+        <h2 style={{fontSize:18,fontWeight:700,color:'#013551',borderLeft:'4px solid #F39524',paddingLeft:10}}>Solicitudes de valores</h2>
         {canCreate && <Btn onClick={()=>setEditing('new')}>+ Nueva solicitud</Btn>}
       </div>
 
       {/* Filtros por estado con colores */}
       <div style={{display:'flex',gap:6,marginBottom:16,flexWrap:'wrap'}}>
-        <button onClick={()=>setFiltro('todos')} style={{padding:'4px 14px',borderRadius:999,border:'1px solid',fontSize:12,cursor:'pointer',fontFamily:'inherit',background:filtro==='todos'?'#0d3b5e':'transparent',color:filtro==='todos'?'#fff':'#555',borderColor:filtro==='todos'?'#0d3b5e':'#ddd'}}>Todas</button>
+        <button onClick={()=>setFiltro('todos')} style={{padding:'4px 14px',borderRadius:999,border:'1px solid',fontSize:12,cursor:'pointer',fontFamily:'inherit',background:filtro==='todos'?'#013551':'transparent',color:filtro==='todos'?'#fff':'#555',borderColor:filtro==='todos'?'#013551':'#ddd'}}>Todas</button>
         {Object.entries(ESTADOS).map(([k,e])=>(
           <button key={k} onClick={()=>setFiltro(k)} style={{padding:'4px 14px',borderRadius:999,border:'1px solid',fontSize:12,cursor:'pointer',fontFamily:'inherit',background:filtro===k?e.bg:'transparent',color:filtro===k?e.color:'#555',borderColor:filtro===k?e.border:'#ddd',fontWeight:filtro===k?600:400}}>{e.label}</button>
         ))}
@@ -842,7 +842,7 @@ export default function Solicitudes({ userRole, userEmail, userName, presupuesto
         </div>
       )}
 
-      {toast&&<div style={{position:'fixed',bottom:24,right:24,background:'#0d3b5e',color:'#fff',padding:'10px 18px',borderRadius:10,fontSize:13,zIndex:999,boxShadow:'0 4px 16px rgba(0,0,0,.2)'}}>{toast}</div>}
+      {toast&&<div style={{position:'fixed',bottom:24,right:24,background:'#013551',color:'#fff',padding:'10px 18px',borderRadius:10,fontSize:13,zIndex:999,boxShadow:'0 4px 16px rgba(0,0,0,.2)'}}>{toast}</div>}
     </div>
   );
 }

@@ -36,8 +36,8 @@ function generatePdfBriefHTML(brief) {
     ['Ejecutivo', brief.ejecutivo_nombre],
   ].filter(([,v]) => v).map(([l,v]) => `
     <div>
-      <div style="font-size:9px;color:#3dbfb8;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px;">${l}</div>
-      <div style="font-size:13px;font-weight:700;color:#0d3b5e;">${v}</div>
+      <div style="font-size:9px;color:#F39524;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px;">${l}</div>
+      <div style="font-size:13px;font-weight:700;color:#013551;">${v}</div>
     </div>`).join('');
 
   const descripcionBlock = brief.descripcion ? `
@@ -74,20 +74,20 @@ function generatePdfBriefHTML(brief) {
 </head>
 <body style="padding:0;">
 <button class="no-print" onclick="window.print()"
-  style="position:fixed;top:16px;right:16px;background:#c8264a;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer;z-index:999;">
+  style="position:fixed;top:16px;right:16px;background:#C3114D;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer;z-index:999;">
   ⬇ Descargar PDF
 </button>
 <div style="max-width:800px;margin:0 auto;padding:0;">
   <!-- HEADER -->
-  <div style="background:#0d3b5e;padding:22px 36px;display:flex;justify-content:space-between;align-items:center;">
-    <div style="background:#0d3b5e;">${logoTag}</div>
+  <div style="background:#013551;padding:22px 36px;display:flex;justify-content:space-between;align-items:center;">
+    <div style="background:#013551;">${logoTag}</div>
     <div style="text-align:right;">
-      <div style="color:#3dbfb8;font-size:9px;letter-spacing:2px;font-weight:700;text-transform:uppercase;margin-bottom:5px;">Brief de Proyecto</div>
+      <div style="color:#F39524;font-size:9px;letter-spacing:2px;font-weight:700;text-transform:uppercase;margin-bottom:5px;">Brief de Proyecto</div>
       <div style="color:#fff;font-size:14px;font-weight:700;">${brief.nombre || ''}</div>
       <div style="color:#8ab4d4;font-size:11px;margin-top:4px;">Guayaquil, ${fmtDate(new Date().toISOString().slice(0,10))}</div>
     </div>
   </div>
-  <div style="background:#c8264a;height:3px;"></div>
+  <div style="background:#C3114D;height:3px;"></div>
   <!-- INFO -->
   <div style="padding:18px 36px 14px;background:#f8fafc;border-bottom:1px solid #dde6ef;">
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;">${infoFields}</div>
@@ -96,8 +96,8 @@ function generatePdfBriefHTML(brief) {
   ${canvaBlock}
   ${archivoBlock}
   <!-- FOOTER -->
-  <div style="background:#0d3b5e;padding:16px 36px;text-align:center;margin-top:10px;">
-    <div style="font-size:10px;color:#3dbfb8;letter-spacing:1px;font-style:italic;">"Donde la estrategia se convierte en experiencia."</div>
+  <div style="background:#013551;padding:16px 36px;text-align:center;margin-top:10px;">
+    <div style="font-size:10px;color:#F39524;letter-spacing:1px;font-style:italic;">"Donde la estrategia se convierte en experiencia."</div>
   </div>
 </div>
 </body>
@@ -111,7 +111,7 @@ const sel = { ...inp };
 function StatusChip({ estado }) {
   const color = ESTADOS_BRIEF_COLORS[estado] || '#888';
   const label = ESTADOS_BRIEF_LABELS[estado] || estado;
-  const bgs = { '#8aa0b8':'#eef2f7', '#e8a020':'#fdf5e8', '#c8264a':'#fde8ec', '#2e8b4e':'#e8f5ee' };
+  const bgs = { '#8aa0b8':'#eef2f7', '#e8a020':'#fdf5e8', '#C3114D':'#fde8ec', '#2e8b4e':'#e8f5ee' };
   const bg = bgs[color] || '#f3f4f6';
   return (
     <span style={{ fontSize:11, padding:'2px 9px', borderRadius:999, fontWeight:500, background:bg, color }}>{label}</span>
@@ -145,7 +145,7 @@ function Modal({ open, onClose, title, children, footer }) {
 
 function Btn({ onClick, variant='primary', size='md', disabled, children }) {
   const base = { display:'inline-flex', alignItems:'center', gap:6, borderRadius:9, fontFamily:'inherit', fontWeight:500, cursor:disabled?'not-allowed':'pointer', border:'1px solid transparent', transition:'all .15s', opacity:disabled?.6:1 };
-  const variants = { primary:{ background:'#0d3b5e', color:'#fff' }, secondary:{ background:'#fff', color:'#333', borderColor:'#ddd' }, danger:{ background:'#fee2e2', color:'#991b1b', borderColor:'#fca5a5' } };
+  const variants = { primary:{ background:'#013551', color:'#fff' }, secondary:{ background:'#fff', color:'#333', borderColor:'#ddd' }, danger:{ background:'#fee2e2', color:'#991b1b', borderColor:'#fca5a5' } };
   const sizes = { sm:{ padding:'5px 12px', fontSize:12 }, md:{ padding:'8px 16px', fontSize:13 }, xs:{ padding:'3px 9px', fontSize:11 } };
   return <button onClick={onClick} disabled={disabled} style={{...base,...variants[variant],...sizes[size]}}>{children}</button>;
 }
@@ -413,9 +413,9 @@ export default function Briefs({ userRole, userEmail }) {
       <div>
         {/* Header */}
         <div style={{ display:'flex', alignItems:'center', gap:12, marginBottom:16 }}>
-          <button onClick={()=>{ setView('list'); setDetailBrief(null); }} style={{ background:'none', border:'none', cursor:'pointer', color:'#0d3b5e', fontSize:20, padding:4 }}>←</button>
+          <button onClick={()=>{ setView('list'); setDetailBrief(null); }} style={{ background:'none', border:'none', cursor:'pointer', color:'#013551', fontSize:20, padding:4 }}>←</button>
           <div>
-            <div style={{ fontSize:18, fontWeight:700, color:'#0d3b5e' }}>{detailBrief.nombre}</div>
+            <div style={{ fontSize:18, fontWeight:700, color:'#013551' }}>{detailBrief.nombre}</div>
             <div style={{ fontSize:12, color:'#8aa0b8' }}>{detailBrief.cliente_nombre} · {ESTADOS_BRIEF_LABELS[detailBrief.estado] || detailBrief.estado}</div>
           </div>
           <div style={{ marginLeft:'auto', display:'flex', gap:8 }}>
@@ -459,7 +459,7 @@ export default function Briefs({ userRole, userEmail }) {
               ].map(([label, value]) => value ? (
                 <div key={label}>
                   <div style={{ fontSize:10, fontWeight:700, color:'#8aa0b8', textTransform:'uppercase', letterSpacing:.5, marginBottom:3 }}>{label}</div>
-                  <div style={{ fontSize:14, color:'#0d3b5e', fontWeight:500 }}>{value}</div>
+                  <div style={{ fontSize:14, color:'#013551', fontWeight:500 }}>{value}</div>
                 </div>
               ) : null)}
             </div>
@@ -568,7 +568,7 @@ export default function Briefs({ userRole, userEmail }) {
                 <div style={{ flex:1, minWidth:0 }}>
                   <div style={{ display:'flex', alignItems:'center', gap:8, flexWrap:'wrap' }}>
                     <span onClick={()=>{ setDetailBrief(b); setDetailTab('info'); setView('detail'); }}
-                      style={{ fontWeight:500, fontSize:15, cursor:'pointer', color:'#0d3b5e', textDecoration:'underline', textDecorationColor:'#c8d4e0' }}>
+                      style={{ fontWeight:500, fontSize:15, cursor:'pointer', color:'#013551', textDecoration:'underline', textDecorationColor:'#c8d4e0' }}>
                       {b.nombre}
                     </span>
                     <StatusChip estado={b.estado}/>
@@ -592,7 +592,7 @@ export default function Briefs({ userRole, userEmail }) {
                     {b.link_canva && (
                       <a href={b.link_canva} target="_blank" rel="noreferrer" style={{ fontSize:12, color:'#7c3aed', textDecoration:'none' }}>◈ Ver Canva ↗</a>
                     )}
-                    <span style={{ fontSize:12, color:'#c8264a', cursor:'pointer', fontWeight:500 }} onClick={()=>{
+                    <span style={{ fontSize:12, color:'#C3114D', cursor:'pointer', fontWeight:500 }} onClick={()=>{
                       const html = generatePdfBriefHTML(b);
                       const w = window.open('', '_blank');
                       if (!w) { alert('El navegador bloqueó la ventana emergente. Permitila para ver el PDF.'); return; }
@@ -669,7 +669,7 @@ export default function Briefs({ userRole, userEmail }) {
       {modalCambios && (
         <div onClick={()=>setModalCambios(null)} style={{ position:'fixed', inset:0, background:'rgba(0,0,0,.45)', zIndex:400, display:'flex', alignItems:'center', justifyContent:'center', padding:20 }}>
           <div onClick={e=>e.stopPropagation()} style={{ background:'#fff', borderRadius:14, width:'100%', maxWidth:480, padding:24, boxShadow:'0 4px 24px rgba(0,0,0,.15)' }}>
-            <div style={{ fontSize:15, fontWeight:700, color:'#c8264a', marginBottom:4 }}>📝 Cambios solicitados</div>
+            <div style={{ fontSize:15, fontWeight:700, color:'#C3114D', marginBottom:4 }}>📝 Cambios solicitados</div>
             <div style={{ fontSize:13, color:'#666', marginBottom:16 }}>
               El proyecto <strong>{modalCambios.brief?.nombre}</strong> pasará de "Entregado" a "Con cambios". Anotá qué cambios se solicitaron:
             </div>

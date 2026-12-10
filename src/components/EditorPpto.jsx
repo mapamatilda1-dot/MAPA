@@ -102,7 +102,7 @@ function FlujoCaja({ p, fmt, fmtDate }) {
 
   return (
     <div style={{marginTop:16,background:'#fff',border:'1px solid #dde6ef',borderRadius:12,overflow:'hidden'}}>
-      <div style={{background:'#0d3b5e',padding:'10px 16px',display:'flex',alignItems:'center',gap:10,flexWrap:'wrap'}}>
+      <div style={{background:'#013551',padding:'10px 16px',display:'flex',alignItems:'center',gap:10,flexWrap:'wrap'}}>
         <span style={{color:'#fff',fontWeight:700,fontSize:13}}>💰 Flujo de pago a proveedores</span>
         <span style={{color:'rgba(255,255,255,.6)',fontSize:11}}>
           Base: {fmtDate(fechaBase)}{p.fecha_inicio_produccion?' (fecha inicio producción)':' (hoy — configurá la fecha en Info)'}
@@ -146,9 +146,9 @@ function FlujoCaja({ p, fmt, fmtDate }) {
           )}
         </div>
         <div style={{marginTop:12,paddingTop:10,borderTop:'1px solid #e8e8e8',display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',gap:8}}>
-          <span style={{fontSize:13,color:'#555'}}>En flujo: <strong style={{color:'#0d3b5e'}}>{fmt(totalFlujo)}</strong></span>
+          <span style={{fontSize:13,color:'#555'}}>En flujo: <strong style={{color:'#013551'}}>{fmt(totalFlujo)}</strong></span>
           {totalSinFlujo>0&&<span style={{fontSize:13,color:'#991b1b'}}>Sin asignar: <strong>{fmt(totalSinFlujo)}</strong></span>}
-          <span style={{fontSize:13,color:'#555'}}>Total a proveedores: <strong style={{color:'#0d3b5e'}}>{fmt(totalProveedores)}</strong></span>
+          <span style={{fontSize:13,color:'#555'}}>Total a proveedores: <strong style={{color:'#013551'}}>{fmt(totalProveedores)}</strong></span>
         </div>
       </div>
     </div>
@@ -301,7 +301,7 @@ function OpcionesAdicionales({ p, setP, bloqueado, fmt, fmtPct, calcItem, S, Lab
                             {/* Margen + extras */}
                             <div style={{display:'flex',alignItems:'center',gap:16,padding:'5px 8px',background:c.margen>=0?'#edf7ed':'#fdeef1',borderRadius:6,marginBottom:8}}>
                               <span style={{fontSize:12,color:'#555'}}>Margen:</span>
-                              <span style={{fontSize:13,fontWeight:700,color:c.margen>=0?'#2e8b4e':'#c8264a'}}>{fmt(c.margen)} ({fmtPct(c.margenPct)})</span>
+                              <span style={{fontSize:13,fontWeight:700,color:c.margen>=0?'#2e8b4e':'#C3114D'}}>{fmt(c.margen)} ({fmtPct(c.margenPct)})</span>
                             </div>
                             <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:8}}>
                               <div><label style={{fontSize:10,color:'#888',fontWeight:600,textTransform:'uppercase'}}>Razón social</label>
@@ -897,16 +897,16 @@ export default function EditorPpto({ ppto, onSave, onCancel, cfg, categorias, cl
           ${td(c.dias,'#1a1a2e',false,'center',bg)}
           ${td(fmtN(c.costoUnit),'#8b1a1a',false,'right',bg)}
           ${td(fmtN(c.costoTotalConAdicionales),'#8b1a1a',true,'right',bg)}
-          ${td(fmtN(c.precioU),'#0d3b5e',false,'right',bg)}
-          ${td(fmtN(c.precio),'#0d3b5e',true,'right',bg)}
+          ${td(fmtN(c.precioU),'#013551',false,'right',bg)}
+          ${td(fmtN(c.precio),'#013551',true,'right',bg)}
           ${td(proveedoresDe(it)[0]?.razon_social||'')}
           ${td(proveedoresDe(it)[0]?.factura||'')}
           ${td(proveedoresDe(it).map(pr=>`${pr.razon_social||'—'} (${fmtN(pr.costo||0)})`).join(' | '))}
           ${tieneReal?td(fmtN(c.costoRealUnit),'#1a6e3e',false,'right',bg):td('—','#bbbbbb',false,'right',bg)}
           ${tieneReal?td(fmtN(c.costoRealTotal),'#1a6e3e',false,'right',bg):td('—','#bbbbbb',false,'right',bg)}
-          ${tieneReal?td(fmtN(c.ahorro),c.ahorro>=0?'#1a6e3e':'#c8264a',true,'right',bg):td('—','#bbbbbb',false,'right',bg)}
-          ${td(fmtN(c.margen),c.margen>=0?'#1a6e3e':'#c8264a',true,'right',bg)}
-          ${td(fmtP(c.margenPct),c.margen>=0?'#1a6e3e':'#c8264a',false,'right',bg)}
+          ${tieneReal?td(fmtN(c.ahorro),c.ahorro>=0?'#1a6e3e':'#C3114D',true,'right',bg):td('—','#bbbbbb',false,'right',bg)}
+          ${td(fmtN(c.margen),c.margen>=0?'#1a6e3e':'#C3114D',true,'right',bg)}
+          ${td(fmtP(c.margenPct),c.margen>=0?'#1a6e3e':'#C3114D',false,'right',bg)}
           ${td(fmtN(c.ohVal+c.bcoVal),'#7a5500',false,'right',bg)}
           ${td(fmtN(c.totalCosto),'#5a2a7e',true,'right',bg)}
           ${td(it.costo_aprobado?'✅':'','#2e8b4e',false,'center',it.costo_aprobado?'#edf7ed':bg)}
@@ -916,19 +916,19 @@ export default function EditorPpto({ ppto, onSave, onCancel, cfg, categorias, cl
     }).join('');
 
     const th=(v,color='#ffffff',align='left')=>
-      `<th style="background:#0d3b5e;color:${color};font-weight:bold;padding:6px 8px;border:1px solid #1a5078;text-align:${align};font-size:10px;white-space:nowrap;">${v}</th>`;
+      `<th style="background:#013551;color:${color};font-weight:bold;padding:6px 8px;border:1px solid #1a5078;text-align:${align};font-size:10px;white-space:nowrap;">${v}</th>`;
 
     const resumenRows=[
       ['Subtotal costo proveedores',t.subtotalCosto,'#f0f4f8','#5a7a9a'],
       ['OH acumulado',t.subtotalOH,'#f0f4f8','#7a5500'],
       ['BCO acumulado',t.subtotalBCO,'#f0f4f8','#7a5500'],
       ['Total costo c/OH+BCO',t.subtotalCosto,'#f0eaf4','#5a2a7e'],
-      ['Subtotal precio cliente',t.subtotalPrecio,'#f0f4f8','#0d3b5e'],
-      [`Fee agencia ${p.fee_agencia??0}%`,t.feeAgencia,'#f0f4f8','#0d3b5e'],
-      ['Subtotal sin IVA',t.totalSinIva,'#e8f0fb','#0d3b5e'],
+      ['Subtotal precio cliente',t.subtotalPrecio,'#f0f4f8','#013551'],
+      [`Fee agencia ${p.fee_agencia??0}%`,t.feeAgencia,'#f0f4f8','#013551'],
+      ['Subtotal sin IVA',t.totalSinIva,'#e8f0fb','#013551'],
       ['IVA 15%',t.iva15,'#f0f4f8','#555555'],
-      ['TOTAL CON IVA',t.totalConIva,'#0d3b5e','#3dbfb8'],
-      ['Margen cotizado',t.margenTotal,t.margenTotal>=0?'#edf7ed':'#fdeef1',t.margenTotal>=0?'#1a6e3e':'#c8264a'],
+      ['TOTAL CON IVA',t.totalConIva,'#013551','#F39524'],
+      ['Margen cotizado',t.margenTotal,t.margenTotal>=0?'#edf7ed':'#fdeef1',t.margenTotal>=0?'#1a6e3e':'#C3114D'],
       ...(t.subtotalCostoReal>0?[
         ['Costo real total',t.subtotalCostoReal,'#edf7ed','#1a6e3e'],
         ['Ahorro total',t.subtotalAhorro,'#edf7ed','#1a6e3e'],
@@ -950,10 +950,10 @@ export default function EditorPpto({ ppto, onSave, onCancel, cfg, categorias, cl
   body{font-family:Calibri,Arial,sans-serif;font-size:11px;}
   table{border-collapse:collapse;}
   td,th{border:1px solid #c8d8e8;padding:5px 8px;font-size:10px;}
-  .title{background:#0d3b5e;color:#ffffff;font-size:14px;font-weight:bold;padding:10px 16px;}
-  .info-label{background:#f0f4f8;color:#0d3b5e;font-weight:bold;padding:5px 10px;border:1px solid #c8d8e8;}
+  .title{background:#013551;color:#ffffff;font-size:14px;font-weight:bold;padding:10px 16px;}
+  .info-label{background:#f0f4f8;color:#013551;font-weight:bold;padding:5px 10px;border:1px solid #c8d8e8;}
   .info-val{padding:5px 10px;border:1px solid #c8d8e8;}
-  .section-title{background:#0d3b5e;color:#fff;font-weight:bold;font-size:12px;padding:7px 14px;letter-spacing:1px;}
+  .section-title{background:#013551;color:#fff;font-weight:bold;font-size:12px;padding:7px 14px;letter-spacing:1px;}
 </style>
 </head><body>
 
@@ -986,18 +986,18 @@ export default function EditorPpto({ ppto, onSave, onCancel, cfg, categorias, cl
   <tbody>
     ${itemRowsHtml}
     <!-- Fila totales -->
-    <tr style="background:#0d3b5e;font-weight:bold;">
-      <td colspan="5" style="background:#0d3b5e;color:#fff;padding:6px 10px;border:1px solid #1a5078;">TOTALES</td>
-      <td style="background:#0d3b5e;color:#ffcccc;text-align:right;padding:6px 8px;border:1px solid #1a5078;">${fmtN(t.subtotalCosto)}</td>
-      <td style="background:#0d3b5e;border:1px solid #1a5078;"></td>
-      <td style="background:#0d3b5e;color:#aaddff;text-align:right;padding:6px 8px;border:1px solid #1a5078;">${fmtN(t.subtotalPrecio)}</td>
-      <td style="background:#0d3b5e;color:#3dbfb8;text-align:right;padding:6px 8px;border:1px solid #1a5078;font-size:12px;">${fmtN(t.totalConIva)}</td>
-      <td colspan="4" style="background:#0d3b5e;border:1px solid #1a5078;"></td>
-      <td style="background:#0d3b5e;color:#aaffcc;text-align:right;padding:6px 8px;border:1px solid #1a5078;">${t.subtotalCostoReal>0?fmtN(t.subtotalCostoReal):'—'}</td>
-      <td style="background:#0d3b5e;color:#aaffcc;text-align:right;padding:6px 8px;border:1px solid #1a5078;">${t.subtotalAhorro>0?fmtN(t.subtotalAhorro):'—'}</td>
-      <td style="background:#0d3b5e;color:#3dbfb8;text-align:right;padding:6px 8px;border:1px solid #1a5078;font-weight:bold;">${fmtN(t.margenTotal)}</td>
-      <td style="background:#0d3b5e;color:#3dbfb8;text-align:right;padding:6px 8px;border:1px solid #1a5078;">${fmtP(t.margenPct)}</td>
-      <td colspan="3" style="background:#0d3b5e;border:1px solid #1a5078;"></td>
+    <tr style="background:#013551;font-weight:bold;">
+      <td colspan="5" style="background:#013551;color:#fff;padding:6px 10px;border:1px solid #1a5078;">TOTALES</td>
+      <td style="background:#013551;color:#ffcccc;text-align:right;padding:6px 8px;border:1px solid #1a5078;">${fmtN(t.subtotalCosto)}</td>
+      <td style="background:#013551;border:1px solid #1a5078;"></td>
+      <td style="background:#013551;color:#aaddff;text-align:right;padding:6px 8px;border:1px solid #1a5078;">${fmtN(t.subtotalPrecio)}</td>
+      <td style="background:#013551;color:#F39524;text-align:right;padding:6px 8px;border:1px solid #1a5078;font-size:12px;">${fmtN(t.totalConIva)}</td>
+      <td colspan="4" style="background:#013551;border:1px solid #1a5078;"></td>
+      <td style="background:#013551;color:#aaffcc;text-align:right;padding:6px 8px;border:1px solid #1a5078;">${t.subtotalCostoReal>0?fmtN(t.subtotalCostoReal):'—'}</td>
+      <td style="background:#013551;color:#aaffcc;text-align:right;padding:6px 8px;border:1px solid #1a5078;">${t.subtotalAhorro>0?fmtN(t.subtotalAhorro):'—'}</td>
+      <td style="background:#013551;color:#F39524;text-align:right;padding:6px 8px;border:1px solid #1a5078;font-weight:bold;">${fmtN(t.margenTotal)}</td>
+      <td style="background:#013551;color:#F39524;text-align:right;padding:6px 8px;border:1px solid #1a5078;">${fmtP(t.margenPct)}</td>
+      <td colspan="3" style="background:#013551;border:1px solid #1a5078;"></td>
     </tr>
   </tbody>
 </table>
@@ -1008,7 +1008,7 @@ export default function EditorPpto({ ppto, onSave, onCancel, cfg, categorias, cl
   ${resumenRows}
 </table>
 
-${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb8;padding:10px 14px;font-size:11px;color:#1a1a2e;"><b>Nota:</b> ${p.notas}</td></tr></table>`:''}
+${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #F39524;padding:10px 14px;font-size:11px;color:#1a1a2e;"><b>Nota:</b> ${p.notas}</td></tr></table>`:''}
 
 </body></html>`;
 
@@ -1033,7 +1033,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
         <button style={S.btnSecondary} onClick={onCancel}>← Volver</button>
         <div style={{flex:1,minWidth:0}}>
           {p.nomenclatura&&<div style={{fontSize:10,color:'#8aa0b8',fontFamily:'monospace',marginBottom:1,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{p.nomenclatura}</div>}
-          <div style={{fontSize:17,fontWeight:700,color:'#0d3b5e',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{p.nombre||p.cliente||'Nuevo presupuesto'}</div>
+          <div style={{fontSize:17,fontWeight:700,color:'#013551',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{p.nombre||p.cliente||'Nuevo presupuesto'}</div>
         </div>
         <Badge estado={p.estado}/>
         <select style={{...S.select,width:'auto'}} value={p.estado}
@@ -1074,7 +1074,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
           {ESTADOS_PPTO.map(e=><option key={e} value={e} disabled={!canChangeEstadoPpto(userRole,e)&&p.estado!==e}>{ESTADOS_PPTO_LABELS[e]}</option>)}
         </select>
         <button style={S.btnSecondary} onClick={openPdfCliente}>📄 PDF cliente</button>
-        {canDownloadPdfFinanciero(userRole) && <button style={{...S.btnSecondary,color:'#c8264a',borderColor:'#c8264a44'}} onClick={openPdfFinanciero}>📊 PDF financiero</button>}
+        {canDownloadPdfFinanciero(userRole) && <button style={{...S.btnSecondary,color:'#C3114D',borderColor:'#C3114D44'}} onClick={openPdfFinanciero}>📊 PDF financiero</button>}
         {canDownloadExcel(userRole) && <button style={S.btnSecondary} onClick={downloadExcel}>📥 Excel</button>}
         {p.estado==='aprobado' && <button style={{...S.btnSecondary,color:'#7c3aed',borderColor:'#7c3aed44'}} onClick={()=>setShowInforme(true)}>📋 Informe</button>}
         <button style={S.btnPrimary} onClick={save} disabled={saving}>{saving?'Guardando…':'💾 Guardar'}</button>
@@ -1085,14 +1085,14 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
         {[['info','📋 Info'],['items','📦 Ítems'],['totales','💰 Totales'],...(['aprobado','pendiente_facturar','facturado'].includes(p.estado)?[['alcance','➕ Alcance']]:[] ),['vista','👁 Vista previa']].map(([k,l])=>(
           <button key={k} onClick={()=>setTab(k)} style={{
             padding:'8px 16px',border:'none',cursor:'pointer',fontSize:13,background:'none',
-            borderBottom:tab===k?'2px solid #c8264a':'2px solid transparent',
-            fontWeight:tab===k?700:400,color:tab===k?'#c8264a':'#5a7a9a',marginBottom:-2,
+            borderBottom:tab===k?'2px solid #C3114D':'2px solid transparent',
+            fontWeight:tab===k?700:400,color:tab===k?'#C3114D':'#5a7a9a',marginBottom:-2,
           }}>{l}</button>
         ))}
       </div>
 
       {/* Warning banners */}
-      {totales.hasWarning&&<div style={{background:'#fdeef1',border:'1px solid #c8264a',borderRadius:8,padding:'10px 16px',marginBottom:12,display:'flex',alignItems:'center',gap:10}}><span style={{fontSize:20}}>⚠️</span><div><div style={{fontSize:13,fontWeight:700,color:'#c8264a'}}>Advertencia: hay ítems donde el costo supera el precio al cliente</div><div style={{fontSize:12,color:'#8b1f1f'}}>Revisa los ítems marcados en rojo en la pestaña Ítems.</div></div></div>}
+      {totales.hasWarning&&<div style={{background:'#fdeef1',border:'1px solid #C3114D',borderRadius:8,padding:'10px 16px',marginBottom:12,display:'flex',alignItems:'center',gap:10}}><span style={{fontSize:20}}>⚠️</span><div><div style={{fontSize:13,fontWeight:700,color:'#C3114D'}}>Advertencia: hay ítems donde el costo supera el precio al cliente</div><div style={{fontSize:12,color:'#8b1f1f'}}>Revisa los ítems marcados en rojo en la pestaña Ítems.</div></div></div>}
       {bloqueado&&<div style={{background:'#edf7ed',border:'1px solid #2e8b4e',borderRadius:8,padding:'10px 16px',marginBottom:12,display:'flex',alignItems:'center',gap:10}}><span style={{fontSize:18}}>🔒</span><div style={{fontSize:13,fontWeight:700,color:'#2e8b4e'}}>Presupuesto bloqueado — estado: {ESTADOS_PPTO_LABELS[p.estado]}. Solo Admin puede editar.</div></div>}
 
       {/* ══ INFO ══ */}
@@ -1129,7 +1129,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
             <div><Label>BCO nuevos ítems (%)</Label><input type="number" step="0.1" style={S.input} value={p.bco_pct??0} onChange={e=>setNum('bco_pct',e.target.value)}/></div>
             <div style={{display:'flex',alignItems:'center',gap:10,paddingTop:20}}>
               <input type="checkbox" id="rebate" checked={!!p.apply_rebate} onChange={e=>setField('apply_rebate',e.target.checked)} style={{width:16,height:16,cursor:'pointer'}}/>
-              <label htmlFor="rebate" style={{fontSize:13,cursor:'pointer',color:'#0d3b5e'}}>Aplicar REBATE ({p.rebate_pct??0}%) — Solo Tesalia</label>
+              <label htmlFor="rebate" style={{fontSize:13,cursor:'pointer',color:'#013551'}}>Aplicar REBATE ({p.rebate_pct??0}%) — Solo Tesalia</label>
             </div>
             <div style={{gridColumn:'1/-1'}}><Label>Notas</Label><textarea style={{...S.textarea,height:72}} value={p.notas||''} onChange={e=>setField('notas',e.target.value)}/></div>
             {p.estado==='facturado' && (
@@ -1141,8 +1141,8 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
               </div>
             )}
             {['aprobado','pendiente_facturar','facturado'].includes(p.estado) && (
-              <div style={{gridColumn:'1/-1',background:'#eef4fb',borderRadius:8,padding:'12px',border:'1px solid #c8d8e8'}}>
-                <div style={{fontSize:12,fontWeight:700,color:'#0d3b5e',marginBottom:8}}>📅 Producción</div>
+              <div style={{gridColumn:'1/-1',background:'#e8eff4',borderRadius:8,padding:'12px',border:'1px solid #c8d8e8'}}>
+                <div style={{fontSize:12,fontWeight:700,color:'#013551',marginBottom:8}}>📅 Producción</div>
                 <div style={S.grid2}>
                   <div>
                     <Label>Fecha inicio de producción</Label>
@@ -1153,8 +1153,8 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
                 </div>
               </div>
             )}
-            <div style={{gridColumn:'1/-1',background:'#eef4fb',borderRadius:8,padding:'12px',border:'1px solid #c8d8e8'}}>
-              <div style={{fontSize:12,fontWeight:700,color:'#0d3b5e',marginBottom:10}}>👤 Ejecutivo de contacto</div>
+            <div style={{gridColumn:'1/-1',background:'#e8eff4',borderRadius:8,padding:'12px',border:'1px solid #c8d8e8'}}>
+              <div style={{fontSize:12,fontWeight:700,color:'#013551',marginBottom:10}}>👤 Ejecutivo de contacto</div>
               <div style={S.grid2}>
                 <div>
                   <Label>Ejecutivo</Label>
@@ -1200,7 +1200,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
           <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:16}}>
             <span style={{fontSize:13,color:'#5a7a9a'}}>
               {p.items.length} ítems · Subtotal: <strong style={{color:'#065f46'}}>{fmt(totales.subtotalPrecio)}</strong>
-              {(p.fee_agencia||0)>0&&<span> · Fee {p.fee_agencia}%: <strong style={{color:'#5b21b6'}}>{fmt(totales.feeAgencia)}</strong> · Total c/fee: <strong style={{color:'#0d3b5e'}}>{fmt(totales.totalSinIva)}</strong></span>}
+              {(p.fee_agencia||0)>0&&<span> · Fee {p.fee_agencia}%: <strong style={{color:'#5b21b6'}}>{fmt(totales.feeAgencia)}</strong> · Total c/fee: <strong style={{color:'#013551'}}>{fmt(totales.totalSinIva)}</strong></span>}
             </span>
             <div style={{display:'flex',gap:8}}>
               {p.id && (
@@ -1219,7 +1219,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
                 };
                 setP(prev=>({...prev,items:[...prev.items,subppto]}));
               }}>+ Subpresupuesto</button>
-              <button style={{...S.btnPrimary,background:'#0d3b5e'}} onClick={()=>{
+              <button style={{...S.btnPrimary,background:'#013551'}} onClick={()=>{
                 const nombre=window.prompt('Nombre de la subcategoría:');
                 if(!nombre||!nombre.trim())return;
                 const subcat={
@@ -1230,7 +1230,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
                 };
                 setP(prev=>({...prev,items:[...prev.items,subcat]}));
               }}>+ Subcategoría</button>
-              <button style={{...S.btnPrimary,background:'#c8264a'}} onClick={addItem}>+ Ítem</button>
+              <button style={{...S.btnPrimary,background:'#C3114D'}} onClick={addItem}>+ Ítem</button>
               {selectedItems.size > 0 && !bloqueado && (
                 <button style={{...S.btnPrimary,background:'#f0a500',color:'#fff'}} onClick={moverAOpcionAdicional}>
                   ✦ Mover {selectedItems.size} ítem(s) a Opción adicional
@@ -1242,7 +1242,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
                 </button>
               )}
               {selectedItems.size > 0 && (
-                <button style={{...S.btnPrimary,background:'#0d3b5e',color:'#fff'}} onClick={abrirModalCopiar}>
+                <button style={{...S.btnPrimary,background:'#013551',color:'#fff'}} onClick={abrirModalCopiar}>
                   📋 Copiar {selectedItems.size} ítem(s) a otro presupuesto
                 </button>
               )}
@@ -1252,9 +1252,9 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
           {/* Resumen de costos por proveedor (dentro de este presupuesto) */}
           {resumenProveedores.length > 0 && (
             <div style={{marginBottom:16,background:'#fff',border:'1px solid #dde6ef',borderRadius:8,overflow:'hidden'}}>
-              <div style={{display:'flex',alignItems:'center',gap:8,padding:'8px 14px',background:'#eef4fb',cursor:'pointer'}} onClick={()=>setOpenResumenProv(v=>!v)}>
-                <span style={{fontSize:12,fontWeight:700,color:'#0d3b5e',flex:1}}>💼 Resumen por proveedor ({resumenProveedores.length})</span>
-                {filtroProveedor && <span onClick={e=>{e.stopPropagation();setFiltroProveedor('');}} style={{fontSize:11,background:'#c8264a',color:'#fff',padding:'2px 8px',borderRadius:4,cursor:'pointer'}}>✕ Quitar filtro: {filtroProveedor}</span>}
+              <div style={{display:'flex',alignItems:'center',gap:8,padding:'8px 14px',background:'#e8eff4',cursor:'pointer'}} onClick={()=>setOpenResumenProv(v=>!v)}>
+                <span style={{fontSize:12,fontWeight:700,color:'#013551',flex:1}}>💼 Resumen por proveedor ({resumenProveedores.length})</span>
+                {filtroProveedor && <span onClick={e=>{e.stopPropagation();setFiltroProveedor('');}} style={{fontSize:11,background:'#C3114D',color:'#fff',padding:'2px 8px',borderRadius:4,cursor:'pointer'}}>✕ Quitar filtro: {filtroProveedor}</span>}
                 <span style={{fontSize:12,color:'#5a7a9a'}}>{openResumenProv?'▲':'▼'}</span>
               </div>
               {openResumenProv && (
@@ -1265,7 +1265,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
                         background: filtroProveedor===r.nombre?'#fff3cd':'transparent'}}>
                       <span style={{flex:1,fontSize:13,fontWeight:600,color:'#1a1a2e'}}>{r.nombre}</span>
                       <span style={{fontSize:12,color:'#8aa0b8'}}>{r.rubros} rubro(s)</span>
-                      <span style={{fontSize:13,fontWeight:700,color:'#0d3b5e',minWidth:90,textAlign:'right'}}>{fmt(r.costo)}</span>
+                      <span style={{fontSize:13,fontWeight:700,color:'#013551',minWidth:90,textAlign:'right'}}>{fmt(r.costo)}</span>
                     </div>
                   ))}
                 </div>
@@ -1340,7 +1340,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
                   }
                 }}>
                 {/* Cabecera subcategoría */}
-                <div style={{display:'flex',alignItems:'center',gap:8,background:'#0d3b5e',borderRadius:'8px 8px 0 0',padding:'8px 14px'}}>
+                <div style={{display:'flex',alignItems:'center',gap:8,background:'#013551',borderRadius:'8px 8px 0 0',padding:'8px 14px'}}>
                   {!bloqueado&&<span title="Arrastrar subcategoría" draggable={true}
                     onDragStart={e=>{e.stopPropagation();dragRef.current={type:'subcat',id:grupo.subcatId};}}
                     onDragEnd={()=>{dragRef.current=null;}}
@@ -1378,7 +1378,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
                       return{...prev,items:arr};
                     });
                     setOpenItem(it.id);
-                  }} style={{background:'#c8264a',border:'none',color:'#fff',padding:'3px 10px',borderRadius:4,cursor:'pointer',fontSize:12,fontWeight:600}}>+ ítem</button>
+                  }} style={{background:'#C3114D',border:'none',color:'#fff',padding:'3px 10px',borderRadius:4,cursor:'pointer',fontSize:12,fontWeight:600}}>+ ítem</button>
                   {/* Eliminar subcategoría (solo si está vacía) */}
                   {grupo.subcatId!=='__none__'&&(
                     <button onClick={()=>{
@@ -1390,7 +1390,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
                 </div>
 
                 {/* Ítems de esta subcategoría */}
-                <div style={{border:'1px solid #0d3b5e',borderTop:'none',borderRadius:'0 0 8px 8px',overflow:'hidden'}}>
+                <div style={{border:'1px solid #013551',borderTop:'none',borderRadius:'0 0 8px 8px',overflow:'hidden'}}>
                   {grupo.items.length===0&&(
                     <div style={{padding:'12px 14px',color:'#8aa0b8',fontSize:13,fontStyle:'italic',textAlign:'center'}}>
                       Sin ítems — haz clic en "+ ítem" para agregar
@@ -1405,22 +1405,22 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
                         onDragOver={e=>{e.preventDefault();e.stopPropagation();}}
                         onDrop={e=>{e.preventDefault();e.stopPropagation();if(dragRef.current?.type==='item'&&dragRef.current.id!==it.id)moveItem(dragRef.current.id,it.id,it.subcategoria);}}>
                         {/* Cabecera ítem */}
-                        <div style={{display:'flex',alignItems:'center',gap:8,padding:'9px 14px',cursor:'pointer',background:open?(c.hasWarning?'#fdeef1':'#eef4fb'):(c.hasWarning?'#fff8f8':'#fff')}} onClick={()=>setOpenItem(open?null:it.id)}>
+                        <div style={{display:'flex',alignItems:'center',gap:8,padding:'9px 14px',cursor:'pointer',background:open?(c.hasWarning?'#fdeef1':'#e8eff4'):(c.hasWarning?'#fff8f8':'#fff')}} onClick={()=>setOpenItem(open?null:it.id)}>
                           {!bloqueado&&<input type="checkbox" checked={selectedItems.has(it.id)} onClick={e=>e.stopPropagation()} onChange={()=>toggleSelectItem(it.id)} style={{width:15,height:15,flexShrink:0,accentColor:'#f0a500'}}/>}
                           {!bloqueado&&<span title="Arrastrar ítem" draggable={true}
                             onDragStart={e=>{e.stopPropagation();dragRef.current={type:'item',id:it.id};}}
                             onDragEnd={()=>{dragRef.current=null;}}
                             style={{cursor:'grab',color:'#bbb',fontSize:14,flexShrink:0}} onClick={e=>e.stopPropagation()}>⠿</span>}
                           <span style={{fontSize:12,color:'#8aa0b8'}}>{open?'▲':'▼'}</span>
-                          <span style={{flex:1,fontWeight:600,fontSize:14,color:c.hasWarning?'#c8264a':'#1a1a2e'}}>{it.item||<span style={{color:'#bbb'}}>Sin nombre</span>}</span>
-                          {c.hasWarning&&<span style={{fontSize:11,color:'#c8264a',fontWeight:700}}>⚠️ Costo &gt; Precio</span>}
+                          <span style={{flex:1,fontWeight:600,fontSize:14,color:c.hasWarning?'#C3114D':'#1a1a2e'}}>{it.item||<span style={{color:'#bbb'}}>Sin nombre</span>}</span>
+                          {c.hasWarning&&<span style={{fontSize:11,color:'#C3114D',fontWeight:700}}>⚠️ Costo &gt; Precio</span>}
                           {it.costo_aprobado&&<span style={{fontSize:10,background:'#edf7ed',color:'#2e8b4e',padding:'2px 6px',borderRadius:4,fontWeight:700,border:'1px solid #2e8b4e44'}}>✅ Aprobado</span>}
                           
-                          {it.categoria&&<span style={{fontSize:11,background:'#e8f0f8',color:'#0d3b5e',padding:'2px 7px',borderRadius:4,fontWeight:600}}>{it.categoria}</span>}
+                          {it.categoria&&<span style={{fontSize:11,background:'#e8f0f8',color:'#013551',padding:'2px 7px',borderRadius:4,fontWeight:600}}>{it.categoria}</span>}
                           {tieneReal&&<span style={{fontSize:11,background:'#edf7ed',color:'#2e8b4e',padding:'2px 7px',borderRadius:4,fontWeight:600,border:'1px solid #2e8b4e44'}}>Ahorro: {fmt(c.ahorro)}</span>}
                           <span style={{fontSize:12,color:'#8aa0b8'}}>Costo: <strong>{fmt(c.costoTotalConAdicionales)}</strong></span>
                           <span style={{fontSize:12,color:'#065f46',fontWeight:600}}>Precio: <strong>{fmt(c.precio)}</strong></span>
-                          <span style={{fontSize:11,color:c.margen>=0?'#2e8b4e':'#c8264a',fontWeight:600}}>{fmtPct(c.margenPct)}</span>
+                          <span style={{fontSize:11,color:c.margen>=0?'#2e8b4e':'#C3114D',fontWeight:600}}>{fmtPct(c.margenPct)}</span>
                           {!bloqueado&&<button style={{...S.btnRed,padding:'3px 7px'}} onClick={e=>{e.stopPropagation();delItem(it.id);}}>🗑</button>}
 
                         </div>
@@ -1459,10 +1459,10 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
                               {/* PROVEEDORES Y FACTURAS — resumen + botón que abre el detalle en pop-up */}
                               <div style={{gridColumn:'1/-1',background:'#f8fafc',borderRadius:8,padding:'10px 12px',border:'1px solid #dde6ef',display:'flex',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:10}}>
                                 <div style={{fontSize:12,color:'#5a7a9a'}}>
-                                  🏭 {proveedoresDe(it).length} proveedor(es) · Asignado: <strong style={{color:c.excedeAsignacionProveedores?'#c8264a':'#2e8b4e'}}>{fmt(c.costoAsignadoProveedores)}</strong> de <strong>{fmt(c.costoTotalConAdicionales)}</strong>
-                                  {c.excedeAsignacionProveedores && <span style={{color:'#c8264a',fontWeight:700}}> ⚠️ supera el costo del rubro</span>}
+                                  🏭 {proveedoresDe(it).length} proveedor(es) · Asignado: <strong style={{color:c.excedeAsignacionProveedores?'#C3114D':'#2e8b4e'}}>{fmt(c.costoAsignadoProveedores)}</strong> de <strong>{fmt(c.costoTotalConAdicionales)}</strong>
+                                  {c.excedeAsignacionProveedores && <span style={{color:'#C3114D',fontWeight:700}}> ⚠️ supera el costo del rubro</span>}
                                 </div>
-                                <button onClick={()=>abrirProveedoresModal(it)} style={{fontSize:12,padding:'6px 14px',borderRadius:6,border:'1px solid #0d3b5e',background:'#0d3b5e',color:'#fff',cursor:'pointer',fontFamily:'inherit',fontWeight:600}}>
+                                <button onClick={()=>abrirProveedoresModal(it)} style={{fontSize:12,padding:'6px 14px',borderRadius:6,border:'1px solid #013551',background:'#013551',color:'#fff',cursor:'pointer',fontFamily:'inherit',fontWeight:600}}>
                                   🧾 Ver detalle de proveedores y facturas
                                 </button>
                               </div>
@@ -1514,9 +1514,9 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
                                 )}
                                 {tieneReal&&<div style={{display:'flex',gap:16,marginTop:8,padding:'6px 10px',background:'#fff',borderRadius:6,border:'1px solid #2e8b4e22'}}>
                                   <span style={{fontSize:13,color:'#5a7a9a'}}>Ahorro:</span>
-                                  <span style={{fontSize:14,fontWeight:700,color:c.ahorro>=0?'#2e8b4e':'#c8264a'}}>{fmt(c.ahorro)}</span>
+                                  <span style={{fontSize:14,fontWeight:700,color:c.ahorro>=0?'#2e8b4e':'#C3114D'}}>{fmt(c.ahorro)}</span>
                                   <span style={{fontSize:13,color:'#5a7a9a',marginLeft:12}}>Margen real:</span>
-                                  <span style={{fontSize:14,fontWeight:700,color:c.margenReal>=0?'#2e8b4e':'#c8264a'}}>{fmt(c.margenReal)} ({fmtPct(c.margenRealPct)})</span>
+                                  <span style={{fontSize:14,fontWeight:700,color:c.margenReal>=0?'#2e8b4e':'#C3114D'}}>{fmt(c.margenReal)} ({fmtPct(c.margenRealPct)})</span>
                                 </div>}
                               </div>
                               )}
@@ -1535,7 +1535,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
                               {/* Margen */}
                               <div style={{gridColumn:'1/-1',display:'flex',alignItems:'center',gap:16,padding:'6px 10px',background:c.margen>=0?'#edf7ed':'#fdeef1',borderRadius:6}}>
                                 <span style={{fontSize:13,color:'#5a7a9a'}}>Margen cotizado:</span>
-                                <span style={{fontSize:15,fontWeight:700,color:c.margen>=0?'#2e8b4e':'#c8264a'}}>{fmt(c.margen)} ({fmtPct(c.margenPct)})</span>
+                                <span style={{fontSize:15,fontWeight:700,color:c.margen>=0?'#2e8b4e':'#C3114D'}}>{fmt(c.margen)} ({fmtPct(c.margenPct)})</span>
                               </div>
 
                               <div style={{gridColumn:'1/-1'}}><Label>Info general</Label><input style={S.input} value={it.info||''} onChange={e=>updItem(it.id,'info',e.target.value)} onBlur={save}/></div>
@@ -1635,7 +1635,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
 
                 {/* Total general si hay subpresupuestos */}
                 {haySubpptos&&(
-                  <div style={{background:'#0d3b5e',borderRadius:10,padding:'12px 16px',marginTop:8,display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+                  <div style={{background:'#013551',borderRadius:10,padding:'12px 16px',marginTop:8,display:'flex',justifyContent:'space-between',alignItems:'center'}}>
                     <span style={{color:'rgba(255,255,255,.7)',fontSize:13}}>Total general (subpresupuestos incluidos)</span>
                     <span style={{color:'#fff',fontSize:18,fontWeight:700}}>{fmt(totalGeneral)}</span>
                   </div>
@@ -1645,7 +1645,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
           })()}
 
           {/* Botón global agregar subcategoría al final */}
-          {!bloqueado&&<button style={{...S.btnPrimary,background:'#0d3b5e',width:'100%',marginTop:4}} onClick={()=>{
+          {!bloqueado&&<button style={{...S.btnPrimary,background:'#013551',width:'100%',marginTop:4}} onClick={()=>{
             const nombre=window.prompt('Nombre de la nueva subcategoría:');
             if(!nombre||!nombre.trim())return;
             const subcat={id:crypto.randomUUID(),_type:'subcat',subcategoria:nombre.trim(),item:'',detalle:'',cantidad:0,dias:0,costo_unit:0,precio_unit:0,oh_pct:0,bco_pct:0,categoria:'',es_liquidacion:false};
@@ -1663,7 +1663,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
 
           {/* SECCION 1: Costos y Margenes sin OH/Banco/Fee */}
           <div style={{border:'1px solid #dde6ef',borderRadius:12,overflow:'hidden',marginBottom:14}}>
-            <div style={{background:'#0d3b5e',padding:'8px 16px',fontSize:12,fontWeight:700,color:'#fff',letterSpacing:1}}>
+            <div style={{background:'#013551',padding:'8px 16px',fontSize:12,fontWeight:700,color:'#fff',letterSpacing:1}}>
               SECCION 1 — COSTOS Y MARGENES
             </div>
             <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:0,borderBottom:'1px solid #dde6ef'}}>
@@ -1680,7 +1680,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
               <div style={{padding:'14px 18px',background:totales.subtotalAhorro>0?'#edf7ed':'#f8fafc'}}>
                 <div style={{fontSize:11,color:'#8aa0b8',marginBottom:4,textTransform:'uppercase'}}>Ahorro</div>
                 <div style={{fontSize:11,color:'#888',marginBottom:4}}>Costo prov - Costo real</div>
-                <div style={{fontSize:20,fontWeight:800,color:totales.subtotalAhorro>0?'#2e8b4e':totales.subtotalAhorro<0?'#c8264a':'#8aa0b8'}}>
+                <div style={{fontSize:20,fontWeight:800,color:totales.subtotalAhorro>0?'#2e8b4e':totales.subtotalAhorro<0?'#C3114D':'#8aa0b8'}}>
                   {totales.subtotalCostoReal>0?fmt(totales.subtotalAhorro):'—'}
                 </div>
               </div>
@@ -1697,8 +1697,8 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
                     <div style={{fontSize:11,color:'#8aa0b8',marginBottom:4,textTransform:'uppercase'}}>Margen Inicial</div>
                     <div style={{fontSize:11,color:'#888',marginBottom:6}}>(Precio cliente - Costo prov) / Precio cliente</div>
                     <div style={{display:'flex',alignItems:'baseline',gap:10}}>
-                      <span style={{fontSize:20,fontWeight:800,color:mIni>=0?'#0d6e69':'#c8264a'}}>{fmt(pc-cp)}</span>
-                      <span style={{fontSize:14,fontWeight:600,color:mIni>=0?'#0d6e69':'#c8264a'}}>({mIni.toFixed(1)}%)</span>
+                      <span style={{fontSize:20,fontWeight:800,color:mIni>=0?'#0d6e69':'#C3114D'}}>{fmt(pc-cp)}</span>
+                      <span style={{fontSize:14,fontWeight:600,color:mIni>=0?'#0d6e69':'#C3114D'}}>({mIni.toFixed(1)}%)</span>
                     </div>
                   </div>
                   <div style={{padding:'14px 18px',background:mPost!==null?'#f0fdf4':'#f8fafc'}}>
@@ -1706,8 +1706,8 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
                     <div style={{fontSize:11,color:'#888',marginBottom:6}}>(Precio cliente - Costo real) / Precio cliente</div>
                     {mPost!==null?(
                       <div style={{display:'flex',alignItems:'baseline',gap:10}}>
-                        <span style={{fontSize:20,fontWeight:800,color:mPost>=0?'#2e8b4e':'#c8264a'}}>{fmt(pc-cr)}</span>
-                        <span style={{fontSize:14,fontWeight:600,color:mPost>=0?'#2e8b4e':'#c8264a'}}>({mPost.toFixed(1)}%)</span>
+                        <span style={{fontSize:20,fontWeight:800,color:mPost>=0?'#2e8b4e':'#C3114D'}}>{fmt(pc-cr)}</span>
+                        <span style={{fontSize:14,fontWeight:600,color:mPost>=0?'#2e8b4e':'#C3114D'}}>({mPost.toFixed(1)}%)</span>
                       </div>
                     ):<span style={{fontSize:16,color:'#8aa0b8'}}>Sin costo real ingresado</span>}
                   </div>
@@ -1734,13 +1734,13 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
                     <div key={sp.id} style={{padding:'10px 16px',borderBottom:'1px solid #e8e0f8',background:sp.incluir?'#faf8ff':'#f8f8f8',opacity:sp.incluir?1:0.5}}>
                       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:4}}>
                         <span style={{fontWeight:700,color:'#5b21b6',fontSize:13}}>{sp.nombre}{!sp.incluir&&<span style={{fontSize:11,color:'#888',fontWeight:400}}> (excluido)</span>}</span>
-                        <span style={{fontSize:14,fontWeight:700,color:'#0d3b5e'}}>{fmt(spPrecio)}</span>
+                        <span style={{fontSize:14,fontWeight:700,color:'#013551'}}>{fmt(spPrecio)}</span>
                       </div>
                       <div style={{display:'flex',gap:16,fontSize:11,color:'#777'}}>
-                        <span>Costo: <strong style={{color:'#c8264a'}}>{fmt(spCosto)}</strong></span>
+                        <span>Costo: <strong style={{color:'#C3114D'}}>{fmt(spCosto)}</strong></span>
                         {(p.fee_agencia||0)>0&&<span>Fee: <strong>{fmt(spFee)}</strong></span>}
-                        <span>Total c/fee: <strong style={{color:'#0d3b5e'}}>{fmt(spPrecio+spFee)}</strong></span>
-                        <span>Margen: <strong style={{color:(spPrecio-spCosto)>=0?'#2e8b4e':'#c8264a'}}>{fmt(spPrecio-spCosto)}</strong></span>
+                        <span>Total c/fee: <strong style={{color:'#013551'}}>{fmt(spPrecio+spFee)}</strong></span>
+                        <span>Margen: <strong style={{color:(spPrecio-spCosto)>=0?'#2e8b4e':'#C3114D'}}>{fmt(spPrecio-spCosto)}</strong></span>
                       </div>
                     </div>
                   );
@@ -1773,7 +1773,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
               <div style={{padding:'14px 16px',borderRight:'1px solid #dde6ef'}}>
                 <div style={{fontSize:11,color:'#8aa0b8',marginBottom:4,textTransform:'uppercase'}}>Precio Cliente</div>
                 <div style={{fontSize:11,color:'#888',marginBottom:6}}>Subtotal + Fee {p.fee_agencia??0}%</div>
-                <div style={{fontSize:16,fontWeight:700,color:'#0d3b5e'}}>{fmt(totales.subtotalPrecio)}</div>
+                <div style={{fontSize:16,fontWeight:700,color:'#013551'}}>{fmt(totales.subtotalPrecio)}</div>
                 {(p.fee_agencia||0)>0&&<div style={{fontSize:12,color:'#5b21b6',marginTop:2}}>+Fee {fmt(totales.feeAgencia)} = {fmt(totales.totalSinIva)}</div>}
               </div>
               <div style={{padding:'14px 16px',background:'#f0fdf4'}}>
@@ -1782,22 +1782,22 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
                 {totales.subtotalCostoReal>0?(()=>{
                   const mr=totales.totalSinIva-(totales.subtotalCostoReal+totales.subtotalOH+totales.subtotalBCO);
                   const mrPct=totales.totalSinIva>0?mr/totales.totalSinIva*100:0;
-                  return <div><div style={{fontSize:16,fontWeight:700,color:mr>=0?'#2e8b4e':'#c8264a'}}>{fmt(mr)}</div><div style={{fontSize:12,fontWeight:600,color:mr>=0?'#2e8b4e':'#c8264a'}}>{mrPct.toFixed(1)}%</div></div>;
+                  return <div><div style={{fontSize:16,fontWeight:700,color:mr>=0?'#2e8b4e':'#C3114D'}}>{fmt(mr)}</div><div style={{fontSize:12,fontWeight:600,color:mr>=0?'#2e8b4e':'#C3114D'}}>{mrPct.toFixed(1)}%</div></div>;
                 })():<span style={{fontSize:13,color:'#8aa0b8'}}>Sin costo real</span>}
               </div>
             </div>
             <div style={{borderTop:'1px solid #dde6ef'}}>
               <div style={{display:'flex',justifyContent:'space-between',padding:'10px 16px',borderBottom:'1px solid #dde6ef',background:'#f0f4f8'}}>
                 <span style={{fontSize:13,color:'#5a7a9a'}}>Subtotal sin IVA</span>
-                <span style={{fontSize:14,fontWeight:700,color:'#0d3b5e'}}>{fmt(totales.totalSinIva)}</span>
+                <span style={{fontSize:14,fontWeight:700,color:'#013551'}}>{fmt(totales.totalSinIva)}</span>
               </div>
               <div style={{display:'flex',justifyContent:'space-between',padding:'10px 16px',borderBottom:'1px solid #dde6ef'}}>
                 <span style={{fontSize:13,color:'#5a7a9a'}}>IVA 15%</span>
                 <span style={{fontSize:13,fontWeight:600}}>{fmt(totales.iva15)}</span>
               </div>
-              <div style={{display:'flex',justifyContent:'space-between',padding:'14px 16px',background:'#0d3b5e'}}>
+              <div style={{display:'flex',justifyContent:'space-between',padding:'14px 16px',background:'#013551'}}>
                 <span style={{fontSize:14,color:'#fff',fontWeight:700}}>TOTAL CON IVA</span>
-                <span style={{fontSize:22,color:'#3dbfb8',fontWeight:800}}>{fmt(totales.totalConIva)}</span>
+                <span style={{fontSize:22,color:'#F39524',fontWeight:800}}>{fmt(totales.totalConIva)}</span>
               </div>
             </div>
           </div>
@@ -1824,7 +1824,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
           {/* SECCION 4: Desglose por Categoria */}
           {p.items.filter(it=>!it._type).length>0&&(
             <div style={{border:'1px solid #dde6ef',borderRadius:12,overflow:'hidden',marginBottom:14}}>
-              <div style={{background:'#0d3b5e',padding:'8px 16px',fontSize:12,fontWeight:700,color:'#fff',letterSpacing:1}}>SECCION 4 — DESGLOSE POR CATEGORIA</div>
+              <div style={{background:'#013551',padding:'8px 16px',fontSize:12,fontWeight:700,color:'#fff',letterSpacing:1}}>SECCION 4 — DESGLOSE POR CATEGORIA</div>
               <table style={{width:'100%',borderCollapse:'collapse',fontSize:12}}>
                 <thead><tr style={{background:'#f0f4f8'}}>
                   {['Categoría','Ítems','Costo prov.','OH+BCO','Total costo','Precio cliente','Margen','%'].map(h=><th key={h} style={{padding:'7px 10px',textAlign:h==='Categoría'||h==='Ítems'?'left':'right',fontSize:11,color:'#666',fontWeight:700}}>{h}</th>)}
@@ -1848,14 +1848,14 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
                       const margenPct=v.precio>0?margen/v.precio*100:0;
                       return (
                         <tr key={cat} style={{borderBottom:'1px solid #eef2f7',background:i%2===0?'#fff':'#f8fafc'}}>
-                          <td style={{padding:'7px 10px',fontWeight:600,color:'#0d3b5e'}}>{cat}</td>
+                          <td style={{padding:'7px 10px',fontWeight:600,color:'#013551'}}>{cat}</td>
                           <td style={{padding:'7px 10px',color:'#8aa0b8'}}>{v.items}</td>
                           <td style={{padding:'7px 10px',textAlign:'right',color:'#c2410c'}}>{fmt(v.costoProv)}</td>
                           <td style={{padding:'7px 10px',textAlign:'right',color:'#5a7a9a'}}>{fmt(v.oh+v.bco)}</td>
                           <td style={{padding:'7px 10px',textAlign:'right',fontWeight:600}}>{fmt(v.totalCosto)}</td>
-                          <td style={{padding:'7px 10px',textAlign:'right',fontWeight:600,color:'#0d3b5e'}}>{fmt(v.precio)}</td>
-                          <td style={{padding:'7px 10px',textAlign:'right',color:margen>=0?'#2e8b4e':'#c8264a',fontWeight:600}}>{fmt(margen)}</td>
-                          <td style={{padding:'7px 10px',textAlign:'right',color:margenPct>=0?'#2e8b4e':'#c8264a'}}>{margenPct.toFixed(1)}%</td>
+                          <td style={{padding:'7px 10px',textAlign:'right',fontWeight:600,color:'#013551'}}>{fmt(v.precio)}</td>
+                          <td style={{padding:'7px 10px',textAlign:'right',color:margen>=0?'#2e8b4e':'#C3114D',fontWeight:600}}>{fmt(margen)}</td>
+                          <td style={{padding:'7px 10px',textAlign:'right',color:margenPct>=0?'#2e8b4e':'#C3114D'}}>{margenPct.toFixed(1)}%</td>
                         </tr>
                       );
                     });
@@ -1882,13 +1882,13 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
         <div>
           {/* Botón de flujo de trabajo */}
           {getFlujoBtnLabel(p.estado) && (
-            <div style={{marginBottom:14,padding:'14px 16px',background:'#eef4fb',border:'1px solid #c8d8e8',borderRadius:10,display:'flex',alignItems:'center',gap:12}}>
+            <div style={{marginBottom:14,padding:'14px 16px',background:'#e8eff4',border:'1px solid #c8d8e8',borderRadius:10,display:'flex',alignItems:'center',gap:12}}>
               <div style={{flex:1}}>
                 <div style={{fontSize:12,color:'#5a7a9a',marginBottom:2}}>Siguiente paso en el flujo</div>
-                <div style={{fontSize:13,fontWeight:600,color:'#0d3b5e'}}>{ESTADOS_PPTO_LABELS[getFlujoBtnNextEstado(p.estado)]}</div>
+                <div style={{fontSize:13,fontWeight:600,color:'#013551'}}>{ESTADOS_PPTO_LABELS[getFlujoBtnNextEstado(p.estado)]}</div>
               </div>
               <button
-                style={{...S.btnPrimary,background:'#0d3b5e',padding:'10px 20px',fontSize:13}}
+                style={{...S.btnPrimary,background:'#013551',padding:'10px 20px',fontSize:13}}
                 onClick={async () => {
                   const nextEstado = getFlujoBtnNextEstado(p.estado);
                   if (!nextEstado) return;
@@ -1917,11 +1917,11 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
                   setField('cerrado_produccion', e.target.checked);
                 }}
                 style={{width:18,height:18,cursor:puedecerrarse?'pointer':'not-allowed',accentColor:'#2e8b4e'}}/>
-              <label htmlFor="cerrado_prod" style={{fontSize:13,fontWeight:600,cursor:puedecerrarse?'pointer':'default',color:p.cerrado_produccion?'#2e8b4e':puedecerrarse?'#0d3b5e':'#aaa'}}>
+              <label htmlFor="cerrado_prod" style={{fontSize:13,fontWeight:600,cursor:puedecerrarse?'pointer':'default',color:p.cerrado_produccion?'#2e8b4e':puedecerrarse?'#013551':'#aaa'}}>
                 {p.cerrado_produccion ? '✅ Cerrado por producción' : 'Cerrado por producción'}
               </label>
-              {!p.ejecutado && <span style={{fontSize:11,color:'#c8264a',marginLeft:'auto'}}>Requiere: marcar como Ejecutado</span>}
-              {p.ejecutado && !todosCostosReales && <span style={{fontSize:11,color:'#c8264a',marginLeft:'auto'}}>Requiere: completar todos los costos reales en los ítems</span>}
+              {!p.ejecutado && <span style={{fontSize:11,color:'#C3114D',marginLeft:'auto'}}>Requiere: marcar como Ejecutado</span>}
+              {p.ejecutado && !todosCostosReales && <span style={{fontSize:11,color:'#C3114D',marginLeft:'auto'}}>Requiere: completar todos los costos reales en los ítems</span>}
               {p.cerrado_produccion && <span style={{fontSize:11,color:'#2e8b4e',marginLeft:'auto'}}>✓ Notificado a Financiero</span>}
             </div>
             );
@@ -1929,10 +1929,10 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
 
           <div style={{display:'flex',gap:8,marginBottom:16}}>
             <button style={{...S.btnPrimary,opacity:previewMode==='cliente'?1:0.55}} onClick={()=>setPreviewMode('cliente')}>👤 Vista cliente</button>
-            <button style={{...S.btnSecondary,opacity:previewMode==='financiero'?1:0.55,border:'1px solid #0d3b5e',color:'#0d3b5e'}} onClick={()=>setPreviewMode('financiero')}>💼 Vista financiera</button>
+            <button style={{...S.btnSecondary,opacity:previewMode==='financiero'?1:0.55,border:'1px solid #013551',color:'#013551'}} onClick={()=>setPreviewMode('financiero')}>💼 Vista financiera</button>
             <div style={{flex:1}}/>
-            <button style={{...S.btnPrimary,background:'#c8264a'}} onClick={openPdfCliente}>📄 PDF cliente</button>
-            {canDownloadPdfFinanciero(userRole) && <button style={{...S.btnSecondary,color:'#c8264a',borderColor:'#c8264a44'}} onClick={openPdfFinanciero}>📊 PDF financiero</button>}
+            <button style={{...S.btnPrimary,background:'#C3114D'}} onClick={openPdfCliente}>📄 PDF cliente</button>
+            {canDownloadPdfFinanciero(userRole) && <button style={{...S.btnSecondary,color:'#C3114D',borderColor:'#C3114D44'}} onClick={openPdfFinanciero}>📊 PDF financiero</button>}
             {canDownloadExcel(userRole) && <button style={S.btnSecondary} onClick={downloadExcel}>📥 Excel</button>}
           </div>
           {!previewMode&&<div style={S.empty}>Selecciona una vista arriba para previsualizar</div>}
@@ -1956,7 +1956,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
 
             const renderSubcatRows = (grupos) => grupos.map(({subcat,items})=>(
               <>
-                <tr key={`h-${subcat}`}><td colSpan={colSpan} style={{padding:'5px 10px',background:'#0d3b5e',color:'#fff',fontSize:9,fontWeight:700,letterSpacing:1,textTransform:'uppercase'}}>{subcat}</td></tr>
+                <tr key={`h-${subcat}`}><td colSpan={colSpan} style={{padding:'5px 10px',background:'#013551',color:'#fff',fontSize:9,fontWeight:700,letterSpacing:1,textTransform:'uppercase'}}>{subcat}</td></tr>
                 {items.map((it,i)=>{const c=calcItem(it);return(
                   <tr key={it.id} style={{borderBottom:'1px solid #eef2f7',background:i%2?'#fafcfe':'#fff'}}>
                     <td style={{padding:'6px 10px'}}>
@@ -1967,8 +1967,8 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
                     <td style={{padding:'6px',textAlign:'center'}}>{c.cantidad}</td>
                     <td style={{padding:'6px',textAlign:'center'}}>{c.dias}</td>
                     {previewMode==='financiero'&&<>
-                      <td style={{padding:'6px',textAlign:'right',color:'#c8264a'}}>{fmt(c.costoUnit)}</td>
-                      <td style={{padding:'6px',textAlign:'right',color:'#c8264a',fontWeight:600}}>{fmt(c.costoTotalConAdicionales)}</td>
+                      <td style={{padding:'6px',textAlign:'right',color:'#C3114D'}}>{fmt(c.costoUnit)}</td>
+                      <td style={{padding:'6px',textAlign:'right',color:'#C3114D',fontWeight:600}}>{fmt(c.costoTotalConAdicionales)}</td>
                     </>}
                     <td style={{padding:'6px',textAlign:'right'}}>{fmt(c.precioU)}</td>
                     <td style={{padding:'6px 10px',textAlign:'right',fontWeight:700}}>{fmt(c.precio)}</td>
@@ -1983,32 +1983,32 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
 
             return(
               <div style={{border:'1px solid #dde6ef',borderRadius:8,overflow:'hidden',fontSize:12}}>
-                <div style={{background:'#0d3b5e',padding:'12px 20px',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-                  <div style={{color:'#fff',fontWeight:700,fontSize:14,fontStyle:'italic'}}>matilda <span style={{fontStyle:'normal',fontSize:9,color:'#3dbfb8',letterSpacing:2}}>EVENT DESIGNERS</span></div>
-                  <div style={{textAlign:'right'}}><div style={{color:'#3dbfb8',fontSize:9,letterSpacing:1}}>PROPUESTA COMERCIAL</div><div style={{color:'#fff',fontSize:10,fontFamily:'monospace'}}>{p.nomenclatura||'—'}</div></div>
+                <div style={{background:'#013551',padding:'12px 20px',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+                  <div style={{color:'#fff',fontWeight:700,fontSize:14,fontStyle:'italic'}}>matilda <span style={{fontStyle:'normal',fontSize:9,color:'#F39524',letterSpacing:2}}>EVENT DESIGNERS</span></div>
+                  <div style={{textAlign:'right'}}><div style={{color:'#F39524',fontSize:9,letterSpacing:1}}>PROPUESTA COMERCIAL</div><div style={{color:'#fff',fontSize:10,fontFamily:'monospace'}}>{p.nomenclatura||'—'}</div></div>
                 </div>
-                <div style={{background:'#c8264a',height:3}}/>
+                <div style={{background:'#C3114D',height:3}}/>
                 <div style={{padding:'12px 20px',background:'#f8fafc',display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:10,borderBottom:'1px solid #dde6ef'}}>
                   {[['Cliente',p.cliente],['Evento',p.nombre],['Fecha evento',p.fecha_evento],['Lugar',p.lugar],['PAX',p.personas?`${p.personas} pax`:''],['Días',p.dias_evento?`${p.dias_evento} días`:''],['Ejecutivo',p.ejecutivo_nombre],['Correo',p.ejecutivo_email]].filter(([,v])=>v).map(([l,v])=>(
-                    <div key={l}><div style={{fontSize:8,color:'#3dbfb8',fontWeight:700,letterSpacing:1,textTransform:'uppercase'}}>{l}</div><div style={{fontSize:12,fontWeight:700,color:'#0d3b5e'}}>{v}</div></div>
+                    <div key={l}><div style={{fontSize:8,color:'#F39524',fontWeight:700,letterSpacing:1,textTransform:'uppercase'}}>{l}</div><div style={{fontSize:12,fontWeight:700,color:'#013551'}}>{v}</div></div>
                   ))}
                 </div>
                 <div style={{padding:'12px 20px 0'}}>
                   <table style={{width:'100%',borderCollapse:'collapse',fontSize:11}}>
                     <thead>
                       <tr style={{background:'#e8f0f8'}}>
-                        <th style={{padding:'6px 10px',textAlign:'left',color:'#0d3b5e',fontSize:9,textTransform:'uppercase',width:'28%'}}>Ítem</th>
-                        <th style={{padding:'6px 6px',textAlign:'center',color:'#0d3b5e',fontSize:9}}>Cant</th>
-                        <th style={{padding:'6px 6px',textAlign:'center',color:'#0d3b5e',fontSize:9}}>Días</th>
+                        <th style={{padding:'6px 10px',textAlign:'left',color:'#013551',fontSize:9,textTransform:'uppercase',width:'28%'}}>Ítem</th>
+                        <th style={{padding:'6px 6px',textAlign:'center',color:'#013551',fontSize:9}}>Cant</th>
+                        <th style={{padding:'6px 6px',textAlign:'center',color:'#013551',fontSize:9}}>Días</th>
                         {previewMode==='financiero'&&<>
-                          <th style={{padding:'6px',textAlign:'right',color:'#c8264a',fontSize:9}}>C.Unit</th>
-                          <th style={{padding:'6px',textAlign:'right',color:'#c8264a',fontSize:9}}>C.Total</th>
+                          <th style={{padding:'6px',textAlign:'right',color:'#C3114D',fontSize:9}}>C.Unit</th>
+                          <th style={{padding:'6px',textAlign:'right',color:'#C3114D',fontSize:9}}>C.Total</th>
                         </>}
-                        <th style={{padding:'6px 6px',textAlign:'right',color:'#0d3b5e',fontSize:9}}>P.Unit</th>
-                        <th style={{padding:'6px 10px',textAlign:'right',color:'#0d3b5e',fontSize:9}}>Total</th>
+                        <th style={{padding:'6px 6px',textAlign:'right',color:'#013551',fontSize:9}}>P.Unit</th>
+                        <th style={{padding:'6px 10px',textAlign:'right',color:'#013551',fontSize:9}}>Total</th>
                         {previewMode==='financiero'&&<>
-                          <th style={{padding:'6px',textAlign:'left',color:'#c8264a',fontSize:9}}>Proveedor</th>
-                          <th style={{padding:'6px',textAlign:'left',color:'#c8264a',fontSize:9}}># Fact.</th>
+                          <th style={{padding:'6px',textAlign:'left',color:'#C3114D',fontSize:9}}>Proveedor</th>
+                          <th style={{padding:'6px',textAlign:'left',color:'#C3114D',fontSize:9}}># Fact.</th>
                         </>}
                       </tr>
                     </thead>
@@ -2029,18 +2029,18 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
                 <div style={{padding:'8px 20px 16px',display:'flex',justifyContent:'space-between',alignItems:'flex-end',marginTop:8}}>
                   {previewMode==='financiero'&&(
                     <div style={{fontSize:11,color:'#5a7a9a'}}>
-                      <div>Costo proveedores: <strong style={{color:'#c8264a'}}>{fmt(totales.subtotalCostoBase)}</strong></div>
+                      <div>Costo proveedores: <strong style={{color:'#C3114D'}}>{fmt(totales.subtotalCostoBase)}</strong></div>
                       <div>OH+BCO: <strong style={{color:'#7a5500'}}>{fmt(totales.subtotalOH+totales.subtotalBCO)}</strong></div>
                       <div>Total costo: <strong style={{color:'#5a3a7e'}}>{fmt(totales.subtotalCosto)}</strong></div>
-                      <div style={{marginTop:4}}>Margen: <strong style={{color:totales.margenTotal>=0?'#2e8b4e':'#c8264a'}}>{fmt(totales.margenTotal)} ({fmtPct(totales.margenPct)})</strong></div>
+                      <div style={{marginTop:4}}>Margen: <strong style={{color:totales.margenTotal>=0?'#2e8b4e':'#C3114D'}}>{fmt(totales.margenTotal)} ({fmtPct(totales.margenPct)})</strong></div>
                     </div>
                   )}
                   <div style={{marginLeft:'auto',width:300,border:'1px solid #dde6ef',borderRadius:4,overflow:'hidden'}}>
                     <div style={{display:'flex',justifyContent:'space-between',padding:'5px 12px',borderBottom:'1px solid #dde6ef'}}><span style={{fontSize:11,color:'#8aa0b8'}}>Subtotal servicios</span><span style={{fontSize:11,fontWeight:600}}>{fmt(totales.subtotalPrecio)}</span></div>
                     {(p.fee_agencia??0)>0&&<div style={{display:'flex',justifyContent:'space-between',padding:'5px 12px',borderBottom:'1px solid #dde6ef'}}><span style={{fontSize:11,color:'#8aa0b8'}}>Fee agencia ({p.fee_agencia}%)</span><span style={{fontSize:11,fontWeight:600}}>{fmt(totales.feeAgencia)}</span></div>}
-                    <div style={{display:'flex',justifyContent:'space-between',padding:'5px 12px',borderBottom:'1px solid #dde6ef',background:'#f0f4f8'}}><span style={{fontSize:11,color:'#0d3b5e',fontWeight:700}}>Subtotal sin IVA</span><span style={{fontSize:11,fontWeight:700,color:'#0d3b5e'}}>{fmt(totales.totalSinIva)}</span></div>
+                    <div style={{display:'flex',justifyContent:'space-between',padding:'5px 12px',borderBottom:'1px solid #dde6ef',background:'#f0f4f8'}}><span style={{fontSize:11,color:'#013551',fontWeight:700}}>Subtotal sin IVA</span><span style={{fontSize:11,fontWeight:700,color:'#013551'}}>{fmt(totales.totalSinIva)}</span></div>
                     <div style={{display:'flex',justifyContent:'space-between',padding:'5px 12px',borderBottom:'1px solid #dde6ef'}}><span style={{fontSize:11,color:'#8aa0b8'}}>IVA 15%</span><span style={{fontSize:11,fontWeight:600}}>{fmt(totales.iva15)}</span></div>
-                    <div style={{display:'flex',justifyContent:'space-between',padding:'8px 12px',background:'#0d3b5e'}}><span style={{fontSize:12,color:'#fff',fontWeight:700}}>TOTAL</span><span style={{fontSize:14,color:'#3dbfb8',fontWeight:700}}>{fmt(totales.totalConIva)}</span></div>
+                    <div style={{display:'flex',justifyContent:'space-between',padding:'8px 12px',background:'#013551'}}><span style={{fontSize:12,color:'#fff',fontWeight:700}}>TOTAL</span><span style={{fontSize:14,color:'#F39524',fontWeight:700}}>{fmt(totales.totalConIva)}</span></div>
                   </div>
                 </div>
               </div>
@@ -2053,19 +2053,19 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
       {pdfModal && (
         <div onClick={()=>setPdfModal(null)} style={{position:'fixed',inset:0,background:'rgba(0,0,0,.5)',zIndex:600,display:'flex',alignItems:'center',justifyContent:'center',padding:20}}>
           <div onClick={e=>e.stopPropagation()} style={{background:'#fff',borderRadius:14,padding:24,width:'100%',maxWidth:440}}>
-            <div style={{fontSize:16,fontWeight:700,color:'#0d3b5e',marginBottom:16}}>📄 Opciones del PDF cliente</div>
+            <div style={{fontSize:16,fontWeight:700,color:'#013551',marginBottom:16}}>📄 Opciones del PDF cliente</div>
             {pdfModal.tieneSubpptos && (
               <div style={{marginBottom:16}}>
-                <div style={{fontSize:13,fontWeight:600,color:'#0d3b5e',marginBottom:8}}>Subpresupuestos</div>
+                <div style={{fontSize:13,fontWeight:600,color:'#013551',marginBottom:8}}>Subpresupuestos</div>
                 <div style={{display:'flex',gap:8}}>
-                  <button onClick={()=>setPdfModal(m=>({...m,separados:true}))} style={{flex:1,padding:'8px',borderRadius:8,border:'2px solid '+(pdfModal.separados?'#0d3b5e':'#ddd'),background:pdfModal.separados?'#eef4fb':'#fff',cursor:'pointer',fontFamily:'inherit',fontWeight:pdfModal.separados?700:400}}>Separados (c/totales)</button>
-                  <button onClick={()=>setPdfModal(m=>({...m,separados:false}))} style={{flex:1,padding:'8px',borderRadius:8,border:'2px solid '+(!pdfModal.separados?'#0d3b5e':'#ddd'),background:!pdfModal.separados?'#eef4fb':'#fff',cursor:'pointer',fontFamily:'inherit',fontWeight:!pdfModal.separados?700:400}}>Unidos (un total)</button>
+                  <button onClick={()=>setPdfModal(m=>({...m,separados:true}))} style={{flex:1,padding:'8px',borderRadius:8,border:'2px solid '+(pdfModal.separados?'#013551':'#ddd'),background:pdfModal.separados?'#e8eff4':'#fff',cursor:'pointer',fontFamily:'inherit',fontWeight:pdfModal.separados?700:400}}>Separados (c/totales)</button>
+                  <button onClick={()=>setPdfModal(m=>({...m,separados:false}))} style={{flex:1,padding:'8px',borderRadius:8,border:'2px solid '+(!pdfModal.separados?'#013551':'#ddd'),background:!pdfModal.separados?'#e8eff4':'#fff',cursor:'pointer',fontFamily:'inherit',fontWeight:!pdfModal.separados?700:400}}>Unidos (un total)</button>
                 </div>
               </div>
             )}
             {pdfModal.tieneOpciones && (
               <div style={{marginBottom:16}}>
-                <div style={{fontSize:13,fontWeight:600,color:'#0d3b5e',marginBottom:8}}>Opciones adicionales</div>
+                <div style={{fontSize:13,fontWeight:600,color:'#013551',marginBottom:8}}>Opciones adicionales</div>
                 <div style={{display:'flex',gap:8}}>
                   <button onClick={()=>setPdfModal(m=>({...m,opciones:true}))} style={{flex:1,padding:'8px',borderRadius:8,border:'2px solid '+(pdfModal.opciones?'#7c3aed':'#ddd'),background:pdfModal.opciones?'#f5f3ff':'#fff',cursor:'pointer',fontFamily:'inherit',fontWeight:pdfModal.opciones?700:400}}>✦ Incluir opciones</button>
                   <button onClick={()=>setPdfModal(m=>({...m,opciones:false}))} style={{flex:1,padding:'8px',borderRadius:8,border:'2px solid '+(!pdfModal.opciones?'#7c3aed':'#ddd'),background:!pdfModal.opciones?'#f5f3ff':'#fff',cursor:'pointer',fontFamily:'inherit',fontWeight:!pdfModal.opciones?700:400}}>Sin opciones</button>
@@ -2074,7 +2074,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
             )}
             <div style={{display:'flex',gap:8,justifyContent:'flex-end',marginTop:8}}>
               <button onClick={()=>setPdfModal(null)} style={{padding:'8px 16px',borderRadius:8,border:'1px solid #ddd',background:'#fff',cursor:'pointer',fontFamily:'inherit'}}>Cancelar</button>
-              <button onClick={()=>generarPdfConOpciones(pdfModal.separados,pdfModal.opciones)} style={{padding:'8px 20px',borderRadius:8,border:'none',background:'#0d3b5e',color:'#fff',cursor:'pointer',fontFamily:'inherit',fontWeight:700}}>📄 Generar PDF</button>
+              <button onClick={()=>generarPdfConOpciones(pdfModal.separados,pdfModal.opciones)} style={{padding:'8px 20px',borderRadius:8,border:'none',background:'#013551',color:'#fff',cursor:'pointer',fontFamily:'inherit',fontWeight:700}}>📄 Generar PDF</button>
             </div>
           </div>
         </div>
@@ -2098,8 +2098,8 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
                   {otrosFiltrados.length === 0 && <div style={{ padding:'9px 12px', fontSize:13, color:'#bbb' }}>Sin resultados</div>}
                   {otrosFiltrados.map(op => (
                     <div key={op.id} onMouseDown={()=>{ setCopyTargetId(op.id); setCopySearch(`${op.nomenclatura?op.nomenclatura+' — ':''}${op.nombre} — ${op.cliente||''}`); setCopyDropdownOpen(false); }}
-                      style={{ padding:'9px 12px', fontSize:13, cursor:'pointer', borderBottom:'1px solid #f7f7f7', background: copyTargetId===op.id?'#eef4fb':'transparent' }}>
-                      {op.nomenclatura && <strong style={{ color:'#0d3b5e' }}>{op.nomenclatura}</strong>} {op.nomenclatura && '— '}{op.nombre} <span style={{ color:'#999' }}>— {op.cliente}</span>
+                      style={{ padding:'9px 12px', fontSize:13, cursor:'pointer', borderBottom:'1px solid #f7f7f7', background: copyTargetId===op.id?'#e8eff4':'transparent' }}>
+                      {op.nomenclatura && <strong style={{ color:'#013551' }}>{op.nomenclatura}</strong>} {op.nomenclatura && '— '}{op.nombre} <span style={{ color:'#999' }}>— {op.cliente}</span>
                     </div>
                   ))}
                 </div>
@@ -2107,7 +2107,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
             </div>
             <div style={{ display:'flex', justifyContent:'flex-end', gap:8, marginTop:8 }}>
               <button onClick={()=>setShowCopyModal(false)} style={{ padding:'8px 16px', borderRadius:8, border:'1px solid #ddd', background:'#fff', cursor:'pointer', fontFamily:'inherit' }}>Cancelar</button>
-              <button onClick={copiarItemsAOtroPresupuesto} disabled={!copyTargetId || copiando} style={{ padding:'8px 20px', borderRadius:8, border:'none', background:'#0d3b5e', color:'#fff', cursor:'pointer', fontFamily:'inherit', fontWeight:700, opacity:(!copyTargetId||copiando)?0.5:1 }}>
+              <button onClick={copiarItemsAOtroPresupuesto} disabled={!copyTargetId || copiando} style={{ padding:'8px 20px', borderRadius:8, border:'none', background:'#013551', color:'#fff', cursor:'pointer', fontFamily:'inherit', fontWeight:700, opacity:(!copyTargetId||copiando)?0.5:1 }}>
                 {copiando ? 'Copiando…' : '📋 Copiar ítems'}
               </button>
             </div>
@@ -2123,7 +2123,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
         return (
           <Modal title={`🧾 Proveedores y facturas — ${itProv.item||'Ítem sin nombre'}`} onClose={()=>setProvModalItemId(null)}>
             <div style={{display:'flex',flexDirection:'column',gap:10}}>
-              <div style={{fontSize:12,color:'#5a7a9a',background:'#eef4fb',padding:'8px 10px',borderRadius:6}}>
+              <div style={{fontSize:12,color:'#5a7a9a',background:'#e8eff4',padding:'8px 10px',borderRadius:6}}>
                 Costo total del rubro (cuadro naranja): <strong>{fmt(cProv.costoTotalConAdicionales)}</strong> — repartí ese costo entre los proveedores de abajo; no hace falta que cada uno tenga su propia condición de pago.
               </div>
 
@@ -2191,21 +2191,21 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #3dbfb
                 </div>
               ))}
 
-              <button onClick={()=>addProveedor(itProv.id)} style={{alignSelf:'flex-start',fontSize:12,padding:'6px 14px',borderRadius:6,border:'1px solid #0d3b5e',background:'transparent',color:'#0d3b5e',cursor:'pointer',fontFamily:'inherit',fontWeight:600}}>
+              <button onClick={()=>addProveedor(itProv.id)} style={{alignSelf:'flex-start',fontSize:12,padding:'6px 14px',borderRadius:6,border:'1px solid #013551',background:'transparent',color:'#013551',cursor:'pointer',fontFamily:'inherit',fontWeight:600}}>
                 + Agregar proveedor
               </button>
 
-              <div style={{fontSize:13,padding:'10px 12px',borderRadius:6,background:cProv.excedeAsignacionProveedores?'#fdeef1':'#edf7ed',border:`1px solid ${cProv.excedeAsignacionProveedores?'#c8264a44':'#2e8b4e44'}`}}>
+              <div style={{fontSize:13,padding:'10px 12px',borderRadius:6,background:cProv.excedeAsignacionProveedores?'#fdeef1':'#edf7ed',border:`1px solid ${cProv.excedeAsignacionProveedores?'#C3114D44':'#2e8b4e44'}`}}>
                 Asignado: <strong>{fmt(cProv.costoAsignadoProveedores)}</strong> de <strong>{fmt(cProv.costoTotalConAdicionales)}</strong> (costo del rubro)
                 {cProv.excedeAsignacionProveedores
-                  ? <span style={{color:'#c8264a',fontWeight:700}}> — ⚠️ supera el costo del rubro, revisá los montos (igual se puede guardar)</span>
+                  ? <span style={{color:'#C3114D',fontWeight:700}}> — ⚠️ supera el costo del rubro, revisá los montos (igual se puede guardar)</span>
                   : (cProv.costoAsignadoProveedores < cProv.costoTotalConAdicionales - 0.01
                       ? <span style={{color:'#7a5500'}}> — falta asignar {fmt(cProv.costoTotalConAdicionales - cProv.costoAsignadoProveedores)}</span>
                       : <span style={{color:'#2e8b4e'}}> ✓ cuadra con el costo del rubro</span>)}
               </div>
 
               <div style={{display:'flex',justifyContent:'flex-end',marginTop:4}}>
-                <button onClick={()=>{setProvModalItemId(null);save();}} style={{padding:'8px 20px',borderRadius:8,border:'none',background:'#0d3b5e',color:'#fff',cursor:'pointer',fontFamily:'inherit',fontWeight:700}}>
+                <button onClick={()=>{setProvModalItemId(null);save();}} style={{padding:'8px 20px',borderRadius:8,border:'none',background:'#013551',color:'#fff',cursor:'pointer',fontFamily:'inherit',fontWeight:700}}>
                   Listo
                 </button>
               </div>

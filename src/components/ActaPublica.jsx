@@ -4,14 +4,14 @@ import { generateActaPdfHTML } from './ActaPdfGenerator';
 
 const S = {
   page: { minHeight:'100vh', background:'#f5f4f0', fontFamily:'Arial,sans-serif' },
-  header: { background:'#0d3b5e', padding:'16px 20px', display:'flex', alignItems:'center', gap:10 },
+  header: { background:'#013551', padding:'16px 20px', display:'flex', alignItems:'center', gap:10 },
   card: { background:'#fff', borderRadius:12, padding:'18px 16px', margin:'12px', boxShadow:'0 1px 3px rgba(0,0,0,.08)' },
   label: { fontSize:11, fontWeight:700, color:'#8aa0b8', textTransform:'uppercase', letterSpacing:.5, marginBottom:4, display:'block' },
   input: { width:'100%', padding:'10px 12px', fontSize:15, border:'1px solid #ddd', borderRadius:8, fontFamily:'inherit', boxSizing:'border-box' },
   btn: { padding:'12px 20px', borderRadius:9, border:'none', fontFamily:'inherit', fontSize:14, fontWeight:700, cursor:'pointer' },
 };
 
-function SignaturePad({ onSave, label, color='#0d3b5e' }) {
+function SignaturePad({ onSave, label, color='#013551' }) {
   const canvasRef = useRef(null);
   const [hasSignature, setHasSignature] = useState(false);
   const drawing = useRef(false);
@@ -195,7 +195,7 @@ export default function ActaPublica({ token }) {
     <div style={{ ...S.page, display:'flex', alignItems:'center', justifyContent:'center', padding:20 }}>
       <div style={{ textAlign:'center' }}>
         <div style={{ fontSize:40, marginBottom:12 }}>⚠️</div>
-        <div style={{ color:'#c8264a', fontSize:15, fontWeight:600 }}>{error}</div>
+        <div style={{ color:'#C3114D', fontSize:15, fontWeight:600 }}>{error}</div>
       </div>
     </div>
   );
@@ -203,14 +203,14 @@ export default function ActaPublica({ token }) {
   return (
     <div style={S.page}>
       <div style={S.header}>
-        <div style={{ width:30, height:30, borderRadius:8, background:'#fff', display:'flex', alignItems:'center', justifyContent:'center', fontSize:13, fontWeight:700, color:'#0d3b5e' }}>M</div>
+        <div style={{ width:30, height:30, borderRadius:8, background:'#fff', display:'flex', alignItems:'center', justifyContent:'center', fontSize:13, fontWeight:700, color:'#013551' }}>M</div>
         <span style={{ color:'#fff', fontSize:15, fontWeight:600 }}>Acta de Entrega — Matilda</span>
       </div>
 
       {/* Info del evento — siempre visible */}
       <div style={S.card}>
         <div style={{ fontSize:11, color:'#8aa0b8', textTransform:'uppercase', letterSpacing:.5, marginBottom:8 }}>Evento</div>
-        <div style={{ fontSize:17, fontWeight:700, color:'#0d3b5e', marginBottom:8 }}>{acta.evento_nombre || acta.presupuesto_nombre}</div>
+        <div style={{ fontSize:17, fontWeight:700, color:'#013551', marginBottom:8 }}>{acta.evento_nombre || acta.presupuesto_nombre}</div>
         <div style={{ display:'flex', flexWrap:'wrap', gap:14, fontSize:13, color:'#5a7a9a' }}>
           {acta.cliente_nombre && <span>🏢 {acta.cliente_nombre}</span>}
           {acta.fecha_evento && <span>📅 {acta.fecha_evento}</span>}
@@ -247,7 +247,7 @@ export default function ActaPublica({ token }) {
             const w = window.open('', '_blank');
             if(!w){alert('Permití ventanas emergentes para ver el PDF');return;}
             w.document.write(html); w.document.close();
-          }} style={{ ...S.btn, background:'#0d3b5e', color:'#fff', width:'100%', marginTop:16 }}>
+          }} style={{ ...S.btn, background:'#013551', color:'#fff', width:'100%', marginTop:16 }}>
             📄 Descargar PDF del acta
           </button>
         </div>
@@ -275,30 +275,30 @@ export default function ActaPublica({ token }) {
               {form.fotos.map((url, i) => (
                 <div key={i} style={{ position:'relative' }}>
                   <img src={url} alt="" style={{ width:70, height:70, objectFit:'cover', borderRadius:8, border:'1px solid #ddd' }}/>
-                  <button onClick={()=>removeFoto(i)} style={{ position:'absolute', top:-6, right:-6, width:20, height:20, borderRadius:'50%', background:'#c8264a', color:'#fff', border:'none', fontSize:11, cursor:'pointer' }}>✕</button>
+                  <button onClick={()=>removeFoto(i)} style={{ position:'absolute', top:-6, right:-6, width:20, height:20, borderRadius:'50%', background:'#C3114D', color:'#fff', border:'none', fontSize:11, cursor:'pointer' }}>✕</button>
                 </div>
               ))}
             </div>
             <label style={{ display:'inline-block', cursor:'pointer' }}>
               <input type="file" accept="image/*" capture="environment" style={{ display:'none' }} onChange={e=>{ const f=e.target.files[0]; if(f) uploadFoto(f); }}/>
-              <span style={{ ...S.btn, background:'#eef4fb', color:'#0d3b5e', display:'inline-block' }}>
+              <span style={{ ...S.btn, background:'#e8eff4', color:'#013551', display:'inline-block' }}>
                 {uploadingFoto ? 'Subiendo...' : '📷 Agregar foto'}
               </span>
             </label>
           </div>
-          <button onClick={continuarAFirmas} style={{ ...S.btn, background:'#0d3b5e', color:'#fff', width:'100%' }}>
+          <button onClick={continuarAFirmas} style={{ ...S.btn, background:'#013551', color:'#fff', width:'100%' }}>
             Continuar a firmas →
           </button>
         </div>
       ) : step === 'firma_entrega' ? (
         <div style={S.card}>
-          <div style={{ fontSize:14, fontWeight:600, color:'#0d3b5e', marginBottom:4 }}>Firma de quien entrega</div>
+          <div style={{ fontSize:14, fontWeight:600, color:'#013551', marginBottom:4 }}>Firma de quien entrega</div>
           <div style={{ fontSize:13, color:'#8aa0b8', marginBottom:14 }}>{form.persona_entrega}</div>
-          <SignaturePad key="pad-entrega" label="Firma" onSave={onFirmaEntrega} color="#0d3b5e"/>
+          <SignaturePad key="pad-entrega" label="Firma" onSave={onFirmaEntrega} color="#013551"/>
         </div>
       ) : step === 'firma_recibe' ? (
         <div style={S.card}>
-          <div style={{ fontSize:14, fontWeight:600, color:'#0d3b5e', marginBottom:4 }}>Firma de quien recibe</div>
+          <div style={{ fontSize:14, fontWeight:600, color:'#013551', marginBottom:4 }}>Firma de quien recibe</div>
           <div style={{ fontSize:13, color:'#8aa0b8', marginBottom:14 }}>{form.persona_recibe}</div>
           {saving ? (
             <div style={{ textAlign:'center', padding:'30px 0', color:'#8aa0b8' }}>Guardando acta...</div>

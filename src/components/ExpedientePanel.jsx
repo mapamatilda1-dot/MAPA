@@ -26,7 +26,7 @@ function StatusBadge({ estado, tipo }) {
   const colors = tipo === 'brief' ? ESTADOS_BRIEF_COLORS : tipo === 'propuesta' ? ESTADOS_PROPUESTA_COLORS : ESTADOS_PPTO_COLORS;
   const color = colors[estado] || '#888';
   const label = labels[estado] || estado;
-  const bgs = { '#8aa0b8':'#eef2f7','#e8a020':'#fdf5e8','#c8264a':'#fde8ec','#2e8b4e':'#e8f5ee','#0d3b5e':'#e8f0f8','#8aa0b8':'#f3f4f6' };
+  const bgs = { '#8aa0b8':'#eef2f7','#e8a020':'#fdf5e8','#C3114D':'#fde8ec','#2e8b4e':'#e8f5ee','#013551':'#e8f0f8','#8aa0b8':'#f3f4f6' };
   const bg = bgs[color] || '#f3f4f6';
   return <span style={{ fontSize:11, padding:'2px 9px', borderRadius:999, fontWeight:500, background:bg, color, whiteSpace:'nowrap' }}>{label}</span>;
 }
@@ -36,8 +36,8 @@ function Section({ icon, title, children, count }) {
     <div style={{ marginBottom:20 }}>
       <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:10, paddingBottom:8, borderBottom:'1px solid #eee' }}>
         <span style={{ fontSize:16 }}>{icon}</span>
-        <span style={{ fontSize:13, fontWeight:700, color:'#0d3b5e' }}>{title}</span>
-        {count !== undefined && <span style={{ fontSize:11, background:'#eef4fb', color:'#0d3b5e', padding:'1px 7px', borderRadius:999, fontWeight:600 }}>{count}</span>}
+        <span style={{ fontSize:13, fontWeight:700, color:'#013551' }}>{title}</span>
+        {count !== undefined && <span style={{ fontSize:11, background:'#e8eff4', color:'#013551', padding:'1px 7px', borderRadius:999, fontWeight:600 }}>{count}</span>}
       </div>
       {children}
     </div>
@@ -189,7 +189,7 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
         <style>{`@keyframes slideIn { from { transform: translateX(100%) } to { transform: translateX(0) } }`}</style>
 
         {/* Header */}
-        <div style={{ padding:'18px 20px 14px', borderBottom:'1px solid #eee', background:'#0d3b5e', color:'#fff', flexShrink:0 }}>
+        <div style={{ padding:'18px 20px 14px', borderBottom:'1px solid #eee', background:'#013551', color:'#fff', flexShrink:0 }}>
           <div style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:8 }}>
             <div style={{ flex:1, minWidth:0 }}>
               <div style={{ fontSize:11, color:'rgba(255,255,255,.6)', marginBottom:4, textTransform:'uppercase', letterSpacing:'.06em' }}>{briefId ? 'Expediente del proyecto' : 'Expediente del presupuesto'}</div>
@@ -237,7 +237,7 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
                   ].filter(([,v]) => v).map(([l, v]) => (
                     <div key={l} style={{ background:'#f8fafc', borderRadius:7, padding:'8px 10px' }}>
                       <div style={{ fontSize:10, color:'#8aa0b8', textTransform:'uppercase', letterSpacing:'.04em', marginBottom:2 }}>{l}</div>
-                      <div style={{ fontSize:13, fontWeight:500, color:'#0d3b5e' }}>{v}</div>
+                      <div style={{ fontSize:13, fontWeight:500, color:'#013551' }}>{v}</div>
                     </div>
                   ))}
                 </div>
@@ -267,7 +267,7 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
                   : propuestas.map(p => (
                     <div key={p.id} style={{ background:'#f8fafc', border:'1px solid #eee', borderRadius:9, padding:'10px 12px', marginBottom:8 }}>
                       <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:6 }}>
-                        <span style={{ fontSize:13, fontWeight:600, color:'#0d3b5e', flex:1 }}>{p.titulo}</span>
+                        <span style={{ fontSize:13, fontWeight:600, color:'#013551', flex:1 }}>{p.titulo}</span>
                         <StatusBadge estado={p.estado} tipo="propuesta"/>
                       </div>
                       {p.canva_url && (
@@ -291,17 +291,17 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
                     return (
                       <div key={p.id} style={{ background:'#f8fafc', border:'1px solid #eee', borderLeft:`3px solid ${ESTADOS_PPTO_COLORS[p.estado]||'#ddd'}`, borderRadius:'0 9px 9px 0', padding:'10px 12px', marginBottom:8 }}>
                         <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:4 }}>
-                          <span style={{ fontSize:13, fontWeight:600, color:'#0d3b5e', flex:1, minWidth:0, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{p.nombre || p.cliente}</span>
+                          <span style={{ fontSize:13, fontWeight:600, color:'#013551', flex:1, minWidth:0, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{p.nombre || p.cliente}</span>
                           <StatusBadge estado={p.estado} tipo="ppto"/>
                         </div>
                         {p.nomenclatura && <div style={{ fontSize:10, color:'#8aa0b8', fontFamily:'monospace', marginBottom:4 }}>{p.nomenclatura}</div>}
                         <div style={{ display:'flex', gap:12, fontSize:12, color:'#555', alignItems:'center' }}>
                           <span>💵 {fmt(t.totalSinIva)} s/IVA</span>
-                          <span style={{ color: t.margenPct >= 20 ? '#2e8b4e' : '#c8264a' }}>
+                          <span style={{ color: t.margenPct >= 20 ? '#2e8b4e' : '#C3114D' }}>
                             Margen: {t.margenPct.toFixed(1)}%
                           </span>
                           {p.ejecutado && <span style={{ color:'#2e8b4e' }}>✅ Ejecutado</span>}
-                          <button onClick={()=>abrirPdf(generatePdfClienteHTML(p, null))} style={{ marginLeft:'auto', fontSize:11, padding:'3px 9px', borderRadius:6, border:'1px solid #ddd', background:'#fff', cursor:'pointer', color:'#0d3b5e' }}>
+                          <button onClick={()=>abrirPdf(generatePdfClienteHTML(p, null))} style={{ marginLeft:'auto', fontSize:11, padding:'3px 9px', borderRadius:6, border:'1px solid #ddd', background:'#fff', cursor:'pointer', color:'#013551' }}>
                             📄 PDF cliente
                           </button>
                         </div>
@@ -313,7 +313,7 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
                 {presupuestos.length > 1 && (() => {
                   const totalGeneral = presupuestos.reduce((a, p) => a + calcPpto(p).totalSinIva, 0);
                   return (
-                    <div style={{ background:'#0d3b5e', borderRadius:9, padding:'10px 14px', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
+                    <div style={{ background:'#013551', borderRadius:9, padding:'10px 14px', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
                       <span style={{ fontSize:12, color:'rgba(255,255,255,.7)' }}>Total {presupuestos.length} presupuestos</span>
                       <span style={{ fontSize:15, fontWeight:700, color:'#fff' }}>{fmt(totalGeneral)}</span>
                     </div>
@@ -327,11 +327,11 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
                   ? <EmptyMsg msg="Sin liquidaciones"/>
                   : liquidaciones.map(l => {
                     const gastos = (l.gastos || []).reduce((a, g) => a + Number(g.monto || 0), 0);
-                    const estadoColor = { abierta:'#e8a020', enviada:'#0d3b5e', liquidado:'#2e8b4e' }[l.estado] || '#888';
+                    const estadoColor = { abierta:'#e8a020', enviada:'#013551', liquidado:'#2e8b4e' }[l.estado] || '#888';
                     return (
                       <div key={l.id} style={{ background:'#f8fafc', border:'1px solid #eee', borderRadius:9, padding:'10px 12px', marginBottom:8 }}>
                         <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:4 }}>
-                          <span style={{ fontSize:13, fontWeight:600, color:'#0d3b5e', flex:1 }}>{l.evento || l.presupuesto_nombre}</span>
+                          <span style={{ fontSize:13, fontWeight:600, color:'#013551', flex:1 }}>{l.evento || l.presupuesto_nombre}</span>
                           <span style={{ fontSize:11, padding:'2px 9px', borderRadius:999, fontWeight:500, background:estadoColor+'22', color:estadoColor }}>
                             {l.estado}
                           </span>
@@ -355,7 +355,7 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
                     return (
                       <div key={a.id} style={{ background:'#f8fafc', border:'1px solid #eee', borderRadius:9, padding:'10px 12px', marginBottom:8 }}>
                         <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:4 }}>
-                          <span style={{ fontSize:13, fontWeight:600, color:'#0d3b5e', flex:1 }}>{a.evento_nombre || a.presupuesto_nombre}</span>
+                          <span style={{ fontSize:13, fontWeight:600, color:'#013551', flex:1 }}>{a.evento_nombre || a.presupuesto_nombre}</span>
                           <span style={{ fontSize:11, padding:'2px 9px', borderRadius:999, fontWeight:500, background:estadoColor+'22', color:estadoColor }}>
                             {a.estado === 'firmada' ? '✓ Firmada' : 'Pendiente de firma'}
                           </span>
@@ -374,7 +374,7 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
                             {a.firma_entrega_url && <img src={a.firma_entrega_url} alt="" style={{ height:42, border:'1px solid #ddd', borderRadius:5 }}/>}
                             {a.firma_recibe_url && <img src={a.firma_recibe_url} alt="" style={{ height:42, border:'1px solid #ddd', borderRadius:5 }}/>}
                             {(a.fotos||[]).slice(0,3).map((f,i) => <img key={i} src={f} alt="" style={{ height:42, width:42, objectFit:'cover', border:'1px solid #ddd', borderRadius:5 }}/>)}
-                            <button onClick={()=>abrirPdf(generateActaPdfHTML(a))} style={{ marginLeft:'auto', fontSize:11, padding:'3px 9px', borderRadius:6, border:'1px solid #ddd', background:'#fff', cursor:'pointer', color:'#0d3b5e' }}>
+                            <button onClick={()=>abrirPdf(generateActaPdfHTML(a))} style={{ marginLeft:'auto', fontSize:11, padding:'3px 9px', borderRadius:6, border:'1px solid #ddd', background:'#fff', cursor:'pointer', color:'#013551' }}>
                               📄 PDF
                             </button>
                           </div>
@@ -382,7 +382,7 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
                           <button onClick={()=>{
                             const url = `${window.location.origin}/acta/${a.token}`;
                             navigator.clipboard.writeText(url);
-                          }} style={{ marginTop:6, fontSize:11, padding:'4px 10px', borderRadius:7, border:'1px solid #ddd', background:'#fff', cursor:'pointer', color:'#0d3b5e' }}>
+                          }} style={{ marginTop:6, fontSize:11, padding:'4px 10px', borderRadius:7, border:'1px solid #ddd', background:'#fff', cursor:'pointer', color:'#013551' }}>
                             🔗 Copiar link para firmar
                           </button>
                         )}
@@ -401,7 +401,7 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
                     return (
                       <div key={s.id} style={{ background:'#f8fafc', border:'1px solid #eee', borderRadius:9, padding:'10px 12px', marginBottom:8 }}>
                         <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:4 }}>
-                          <span style={{ fontSize:13, fontWeight:600, color:'#0d3b5e', flex:1 }}>{s.lugar}</span>
+                          <span style={{ fontSize:13, fontWeight:600, color:'#013551', flex:1 }}>{s.lugar}</span>
                           <span style={{ fontSize:11, padding:'2px 9px', borderRadius:999, fontWeight:500, background:estadoColor+'22', color:estadoColor }}>
                             {s.estado === 'completado' ? '✓ Completado' : 'En proceso'}
                           </span>
@@ -411,7 +411,7 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
                           <div style={{ display:'flex', gap:6, marginTop:8, flexWrap:'wrap', alignItems:'center' }}>
                             {s.fotos.slice(0,4).map((f,i) => <img key={i} src={f.url} alt="" style={{ height:42, width:42, objectFit:'cover', border:'1px solid #ddd', borderRadius:5 }}/>)}
                             {s.estado === 'completado' && (
-                              <button onClick={()=>abrirPdf(generateScoutingPdfHTML(s))} style={{ marginLeft:'auto', fontSize:11, padding:'3px 9px', borderRadius:6, border:'1px solid #ddd', background:'#fff', cursor:'pointer', color:'#0d3b5e' }}>
+                              <button onClick={()=>abrirPdf(generateScoutingPdfHTML(s))} style={{ marginLeft:'auto', fontSize:11, padding:'3px 9px', borderRadius:6, border:'1px solid #ddd', background:'#fff', cursor:'pointer', color:'#013551' }}>
                                 📄 PDF
                               </button>
                             )}
@@ -420,7 +420,7 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
                           <button onClick={()=>{
                             const url = window.location.origin + '/scouting/' + s.token;
                             navigator.clipboard.writeText(url);
-                          }} style={{ marginTop:6, fontSize:11, padding:'4px 10px', borderRadius:7, border:'1px solid #ddd', background:'#fff', cursor:'pointer', color:'#0d3b5e' }}>
+                          }} style={{ marginTop:6, fontSize:11, padding:'4px 10px', borderRadius:7, border:'1px solid #ddd', background:'#fff', cursor:'pointer', color:'#013551' }}>
                             🔗 Copiar link
                           </button>
                         )}
@@ -440,7 +440,7 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
                     return (
                       <div key={inf.id} style={{ background:'#f8fafc', border:'1px solid #eee', borderRadius:9, padding:'10px 12px', marginBottom:8 }}>
                         <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:4 }}>
-                          <span style={{ fontSize:13, fontWeight:600, color:'#0d3b5e', flex:1 }}>{inf.evento_nombre}</span>
+                          <span style={{ fontSize:13, fontWeight:600, color:'#013551', flex:1 }}>{inf.evento_nombre}</span>
                           <span style={{ fontSize:11, padding:'2px 9px', borderRadius:999, fontWeight:500, background:estadoColor+'22', color:estadoColor }}>
                             {inf.estado === 'generado' ? '✓ Generado' : 'En borrador'}
                           </span>
@@ -448,7 +448,7 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
                         <div style={{ fontSize:12, color:'#555', display:'flex', alignItems:'center', gap:8 }}>
                           <span>{incluidos} ítem(s) incluido(s)</span>
                           {inf.estado === 'generado' && (
-                            <button onClick={()=>abrirPdf(generateInformePdfHTML(inf))} style={{ marginLeft:'auto', fontSize:11, padding:'3px 9px', borderRadius:6, border:'1px solid #ddd', background:'#fff', cursor:'pointer', color:'#0d3b5e' }}>
+                            <button onClick={()=>abrirPdf(generateInformePdfHTML(inf))} style={{ marginLeft:'auto', fontSize:11, padding:'3px 9px', borderRadius:6, border:'1px solid #ddd', background:'#fff', cursor:'pointer', color:'#013551' }}>
                               📄 PDF
                             </button>
                           )}
@@ -494,19 +494,19 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
                 <Section icon="📋" title="Proformas" count={proformas.length}>
                   {proformas.map(pf => {
                     const totalOpciones = (pf.opciones||[]).length;
-                    const ESTADO_COLORS = {borrador:'#888',enviada:'#0d3b5e',aprobada:'#2e8b4e',cancelada:'#dc2626'};
+                    const ESTADO_COLORS = {borrador:'#888',enviada:'#013551',aprobada:'#2e8b4e',cancelada:'#dc2626'};
                     const color = ESTADO_COLORS[pf.estado]||'#888';
                     return (
                       <div key={pf.id} style={{padding:'8px 10px',borderRadius:8,border:'1px solid #e8e8e8',marginBottom:6,borderLeft:`3px solid ${color}`}}>
                         <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start'}}>
                           <div>
-                            <div style={{fontSize:13,fontWeight:600,color:'#0d3b5e'}}>{pf.nombre}</div>
+                            <div style={{fontSize:13,fontWeight:600,color:'#013551'}}>{pf.nombre}</div>
                             {pf.nomenclatura&&<div style={{fontSize:10,color:'#aaa',fontFamily:'monospace'}}>{pf.nomenclatura}</div>}
                             <div style={{fontSize:11,color:'#888',marginTop:2}}>{totalOpciones} opción(es)</div>
                           </div>
                           <span style={{fontSize:11,padding:'2px 8px',borderRadius:999,background:color+'22',color,fontWeight:600}}>{pf.estado}</span>
                         </div>
-                        <button onClick={()=>abrirPdf(buildProformaPdfHtml(pf))} style={{ marginTop:6, fontSize:11, padding:'3px 9px', borderRadius:6, border:'1px solid #ddd', background:'#fff', cursor:'pointer', color:'#0d3b5e' }}>
+                        <button onClick={()=>abrirPdf(buildProformaPdfHtml(pf))} style={{ marginTop:6, fontSize:11, padding:'3px 9px', borderRadius:6, border:'1px solid #ddd', background:'#fff', cursor:'pointer', color:'#013551' }}>
                           📄 PDF cliente
                         </button>
                       </div>
@@ -529,7 +529,7 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
                     });
                     return Object.entries(grupos).map(([pptoId,g])=>(
                       <div key={pptoId} style={{marginBottom:10}}>
-                        <div style={{fontSize:12,fontWeight:700,color:'#0d3b5e',marginBottom:4,paddingBottom:4,borderBottom:'1px solid #f0f0f0'}}>{g.nombre}</div>
+                        <div style={{fontSize:12,fontWeight:700,color:'#013551',marginBottom:4,paddingBottom:4,borderBottom:'1px solid #f0f0f0'}}>{g.nombre}</div>
                         {g.sols.map(s=>{
                           const e=ESTADOS[s.estado]||ESTADOS.borrador;
                           const total=(s.items||[]).reduce((a,it)=>a+Number(it.valor_solicitado||0),0);
@@ -541,7 +541,7 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
                                 <span style={{fontSize:11,color:'#888'}}>{new Date(s.created_at).toLocaleDateString('es-EC')}</span>
                                 {s.created_by_nombre&&<span style={{fontSize:11,color:'#888'}}> · {s.created_by_nombre}</span>}
                               </div>
-                              <span style={{fontSize:13,fontWeight:700,color:'#0d3b5e'}}>${(total).toLocaleString('en-US',{minimumFractionDigits:2})}</span>
+                              <span style={{fontSize:13,fontWeight:700,color:'#013551'}}>${(total).toLocaleString('en-US',{minimumFractionDigits:2})}</span>
                             </div>
                           );
                         })}
@@ -556,14 +556,14 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
                     <div style={{ position:'absolute', left:6, top:0, bottom:0, width:2, background:'#e8e8e8', borderRadius:2 }}/>
                     {cambiosBrief.map((c, i) => (
                       <div key={c.id} style={{ position:'relative', marginBottom:12, paddingLeft:12 }}>
-                        <div style={{ position:'absolute', left:-10, top:4, width:10, height:10, borderRadius:'50%', background:'#c8264a', border:'2px solid #fff' }}/>
+                        <div style={{ position:'absolute', left:-10, top:4, width:10, height:10, borderRadius:'50%', background:'#C3114D', border:'2px solid #fff' }}/>
                         <div style={{ fontSize:11, color:'#888', marginBottom:3 }}>
                           {fmtDate(c.created_at?.slice(0,10))} · {c.created_by}
                         </div>
                         <div style={{ fontSize:12, color:'#555' }}>
                           <span style={{ background:'#e8f5ee', color:'#2e8b4e', padding:'1px 6px', borderRadius:4, fontSize:11 }}>{c.estado_anterior}</span>
                           {' → '}
-                          <span style={{ background:'#fde8ec', color:'#c8264a', padding:'1px 6px', borderRadius:4, fontSize:11 }}>{c.estado_nuevo}</span>
+                          <span style={{ background:'#fde8ec', color:'#C3114D', padding:'1px 6px', borderRadius:4, fontSize:11 }}>{c.estado_nuevo}</span>
                         </div>
                         {c.notas_cambio && (
                           <div style={{ marginTop:5, background:'#fdf8ee', border:'1px solid #e8d8a0', borderRadius:6, padding:'7px 10px', fontSize:12, color:'#7a5500', lineHeight:1.5 }}>
@@ -585,7 +585,7 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
                       const ppto = presupuestos.find(p => p.id === v.presupuesto_id);
                       return (
                         <div key={v.id} style={{ position:'relative', marginBottom:12, paddingLeft:12 }}>
-                          <div style={{ position:'absolute', left:-10, top:4, width:10, height:10, borderRadius:'50%', background:'#0d3b5e', border:'2px solid #fff' }}/>
+                          <div style={{ position:'absolute', left:-10, top:4, width:10, height:10, borderRadius:'50%', background:'#013551', border:'2px solid #fff' }}/>
                           <div style={{ fontSize:11, color:'#888', marginBottom:3 }}>
                             v{v.version_num} · {fmtDate(v.created_at?.slice(0,10))} · {ESTADOS_PPTO_LABELS[v.estado] || v.estado} · {v.created_by}
                           </div>
@@ -602,7 +602,7 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
                                 } catch(e) {
                                   window.open(v.pdf_url,'_blank');
                                 }
-                              }} style={{fontSize:11,color:'#c8264a',fontWeight:500,background:'none',border:'none',cursor:'pointer',padding:0,fontFamily:'inherit'}}>
+                              }} style={{fontSize:11,color:'#C3114D',fontWeight:500,background:'none',border:'none',cursor:'pointer',padding:0,fontFamily:'inherit'}}>
                                 📄 Ver PDF →
                               </button>
                             )}
@@ -619,7 +619,7 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
                                 } catch(e) {
                                   alert('No se pudo abrir el PDF financiero: ' + e.message);
                                 }
-                              }} style={{fontSize:11,color:'#0d3b5e',fontWeight:500,background:'none',border:'none',cursor:'pointer',padding:0,fontFamily:'inherit'}}>
+                              }} style={{fontSize:11,color:'#013551',fontWeight:500,background:'none',border:'none',cursor:'pointer',padding:0,fontFamily:'inherit'}}>
                                 💰 Ver PDF financiero (admin) →
                               </button>
                             )}
@@ -652,7 +652,7 @@ export default function ExpedientePanel({ briefId, presupuestoId, userRole, onCl
 
         {/* Footer */}
         <div style={{ padding:'12px 20px', borderTop:'1px solid #eee', display:'flex', justifyContent:'flex-end', flexShrink:0 }}>
-          <button onClick={onClose} style={{ padding:'8px 20px', background:'#f0f4f8', border:'1px solid #dde6ef', borderRadius:8, fontSize:13, cursor:'pointer', color:'#0d3b5e', fontFamily:'inherit', fontWeight:500 }}>
+          <button onClick={onClose} style={{ padding:'8px 20px', background:'#f0f4f8', border:'1px solid #dde6ef', borderRadius:8, fontSize:13, cursor:'pointer', color:'#013551', fontFamily:'inherit', fontWeight:500 }}>
             Cerrar
           </button>
         </div>

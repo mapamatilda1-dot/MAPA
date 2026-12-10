@@ -23,14 +23,14 @@ function fotosGrid(fotos) {
 
 function paginaPortada(informe) {
   const fecha = new Date().toLocaleDateString('es-EC', { year:'numeric', month:'long', day:'numeric' });
-  return '<div class="pagina" style="background:#0d3b5e;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;">' +
-    '<div style="position:absolute;top:0;left:0;right:0;height:6px;background:#c8264a;"></div>' +
+  return '<div class="pagina" style="background:#013551;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;">' +
+    '<div style="position:absolute;top:0;left:0;right:0;height:6px;background:#C3114D;"></div>' +
     '<img src="' + LOGO_INFORME_B64 + '" style="height:180px;object-fit:contain;margin-bottom:40px;" alt="Matilda"/>' +
-    '<div style="font-size:13px;letter-spacing:3px;color:#3dbfb8;text-transform:uppercase;margin-bottom:14px;">Informe de Evento</div>' +
+    '<div style="font-size:13px;letter-spacing:3px;color:#F39524;text-transform:uppercase;margin-bottom:14px;">Informe de Evento</div>' +
     '<div style="font-size:38px;font-weight:800;max-width:80%;line-height:1.2;">' + (informe.evento_nombre||'') + '</div>' +
     (informe.cliente_nombre ? '<div style="font-size:16px;color:#8ab4d4;margin-top:18px;">' + informe.cliente_nombre + '</div>' : '') +
     '<div style="font-size:12px;color:#5a7a9a;margin-top:30px;">' + fecha + '</div>' +
-    '<div style="position:absolute;bottom:0;left:0;right:0;height:6px;background:#c8264a;"></div>' +
+    '<div style="position:absolute;bottom:0;left:0;right:0;height:6px;background:#C3114D;"></div>' +
   '</div>';
 }
 
@@ -41,14 +41,14 @@ function paginaItem(it, idx, total) {
     '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">' +
       '<div>' +
         (breadcrumb ? '<div style="font-size:10px;color:#0d6e69;font-weight:700;letter-spacing:2px;text-transform:uppercase;">' + breadcrumb + '</div>' : '') +
-        '<div style="font-size:26px;font-weight:800;color:#0d3b5e;margin-top:2px;">' + it.item_nombre + '</div>' +
+        '<div style="font-size:26px;font-weight:800;color:#013551;margin-top:2px;">' + it.item_nombre + '</div>' +
       '</div>' +
       '<div style="text-align:right;">' +
         '<img src="' + LOGO_INFORME_B64 + '" style="height:100px;object-fit:contain;"/>' +
         '<div style="font-size:10px;color:#aab4c0;margin-top:4px;">' + (idx+1) + ' / ' + total + '</div>' +
       '</div>' +
     '</div>' +
-    '<div style="height:3px;background:#c8264a;margin-bottom:20px;border-radius:2px;"></div>' +
+    '<div style="height:3px;background:#C3114D;margin-bottom:20px;border-radius:2px;"></div>' +
     '<div style="flex:1;display:flex;gap:20px;min-height:0;">' +
       fotosGrid(it.fotos) +
     '</div>' +
@@ -62,14 +62,14 @@ function paginaItem(it, idx, total) {
 }
 
 function paginaCierre(informe) {
-  return '<div class="pagina" style="background:#0d3b5e;color:#fff;display:flex;flex-direction:column;padding:50px 60px;">' +
-    '<div style="font-size:11px;letter-spacing:2px;color:#3dbfb8;text-transform:uppercase;margin-bottom:14px;">Comentarios Generales</div>' +
+  return '<div class="pagina" style="background:#013551;color:#fff;display:flex;flex-direction:column;padding:50px 60px;">' +
+    '<div style="font-size:11px;letter-spacing:2px;color:#F39524;text-transform:uppercase;margin-bottom:14px;">Comentarios Generales</div>' +
     '<div style="font-size:15px;line-height:1.8;color:#e8f0f8;white-space:pre-wrap;flex:1;">' +
       (informe.comentarios_generales || 'Sin comentarios adicionales.') +
     '</div>' +
     '<div style="text-align:center;padding-top:24px;border-top:1px solid #1a5078;display:flex;flex-direction:column;align-items:center;gap:10px;">' +
       '<img src="' + LOGO_INFORME_B64 + '" style="height:70px;object-fit:contain;"/>' +
-      '<span style="color:#3dbfb8;font-size:12px;font-style:italic;">"Donde la estrategia se convierte en experiencia."</span>' +
+      '<span style="color:#F39524;font-size:12px;font-style:italic;">"Donde la estrategia se convierte en experiencia."</span>' +
     '</div>' +
   '</div>';
 }
@@ -93,7 +93,7 @@ export function generateInformePdfHTML(informe) {
     '@media print { body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;} .no-print{display:none;} @page{size:A4 landscape;margin:0;} .pagina{width:297mm;height:210mm;} }' +
     '@media screen { .pagina{margin:0 auto 20px;box-shadow:0 2px 12px rgba(0,0,0,.15);} }' +
     '</style></head><body>' +
-    '<button class="no-print" onclick="window.print()" style="position:fixed;top:16px;right:16px;background:#0d3b5e;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer;z-index:999;">⬇ Descargar PDF</button>' +
+    '<button class="no-print" onclick="window.print()" style="position:fixed;top:16px;right:16px;background:#013551;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer;z-index:999;">⬇ Descargar PDF</button>' +
     paginasHtml +
     '</body></html>';
 }

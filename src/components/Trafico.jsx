@@ -52,8 +52,8 @@ const sel = { ...inp };
 
 function Btn({ children, variant='primary', ...props }) {
   const styles = {
-    primary:   { background:'#0d3b5e', color:'#fff', border:'none' },
-    secondary: { background:'#fff', color:'#0d3b5e', border:'1px solid #ddd' },
+    primary:   { background:'#013551', color:'#fff', border:'none' },
+    secondary: { background:'#fff', color:'#013551', border:'1px solid #ddd' },
     danger:    { background:'#fff', color:'#dc2626', border:'1px solid #f0b0b8' },
   };
   return <button {...props} style={{ padding:'9px 16px', borderRadius:9, fontSize:13, fontWeight:600, cursor:'pointer', fontFamily:'inherit', ...styles[variant], ...(props.style||{}) }}>{children}</button>;
@@ -78,7 +78,7 @@ function Modal({ open, onClose, title, children, footer }) {
 function PrioridadChip({ prioridad }) {
   const color = PRIORIDADES_TAREA_COLORS[prioridad] || '#8aa0b8';
   const label = PRIORIDADES_TAREA_LABELS[prioridad] || prioridad;
-  const bgs = { '#8aa0b8':'#eef2f7', '#e8a020':'#fdf5e8', '#c8264a':'#fde8ec', '#dc2626':'#fee2e2' };
+  const bgs = { '#8aa0b8':'#eef2f7', '#e8a020':'#fdf5e8', '#C3114D':'#fde8ec', '#dc2626':'#fee2e2' };
   return <span style={{ fontSize:10, padding:'2px 8px', borderRadius:999, fontWeight:700, background:bgs[color]||'#f3f4f6', color, flexShrink:0 }}>{label}</span>;
 }
 
@@ -157,7 +157,7 @@ function TaskCard({ t, onOpen, onDelete, canDelete, onToggleSub, expanded, onTog
       borderRadius:9, padding:'10px 12px', opacity: t.estado==='hecho' ? 0.6 : 1,
     }}>
       <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', gap:6 }}>
-        <div onClick={()=>onOpen(t)} style={{ fontSize:13, fontWeight:600, color:'#0d3b5e', cursor:'pointer', lineHeight:1.35, textDecoration: t.estado==='hecho' ? 'line-through' : 'none' }}>{t.titulo}</div>
+        <div onClick={()=>onOpen(t)} style={{ fontSize:13, fontWeight:600, color:'#013551', cursor:'pointer', lineHeight:1.35, textDecoration: t.estado==='hecho' ? 'line-through' : 'none' }}>{t.titulo}</div>
         {canDelete && <button onClick={()=>onDelete(t.id)} style={{ background:'none', border:'none', color:'#ccc', cursor:'pointer', fontSize:13, flexShrink:0 }}>✕</button>}
       </div>
       <div style={{ display:'flex', gap:6, flexWrap:'wrap', marginTop:6 }}>
@@ -171,7 +171,7 @@ function TaskCard({ t, onOpen, onDelete, canDelete, onToggleSub, expanded, onTog
       </div>
       {total > 0 && (
         <div style={{ marginTop:8 }}>
-          <div onClick={()=>onToggleExpand(t.id)} style={{ fontSize:11, color:'#0d3b5e', cursor:'pointer', display:'flex', alignItems:'center', gap:4 }}>
+          <div onClick={()=>onToggleExpand(t.id)} style={{ fontSize:11, color:'#013551', cursor:'pointer', display:'flex', alignItems:'center', gap:4 }}>
             <span>{expanded ? '▾' : '▸'}</span> ☑ {done}/{total} subtareas
           </div>
           {expanded && <SubtareasChecklist subtareas={t.subtareas} compact onToggle={(sid)=>onToggleSub(t, sid)} />}
@@ -490,7 +490,7 @@ export default function Trafico({ userRole, userEmail }) {
     <div>
       <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', flexWrap:'wrap', gap:12, marginBottom:16 }}>
         <div>
-          <h2 style={{ fontSize:20, fontWeight:800, color:'#0d3b5e', margin:0 }}>🗂️ Tráfico</h2>
+          <h2 style={{ fontSize:20, fontWeight:800, color:'#013551', margin:0, borderLeft:'4px solid #F39524', paddingLeft:10}}>Tráfico</h2>
           <div style={{ fontSize:13, color:'#8aa0b8', marginTop:4 }}>Tareas del equipo · {filtered.length} total{vencidas>0 && ` · ${vencidas} vencida${vencidas!==1?'s':''}`}{prontas>0 && ` · ${prontas} vence${prontas===1?'':'n'} pronto`}</div>
         </div>
         {canCreate && <div style={{ display:'flex', gap:8 }}>
@@ -502,13 +502,13 @@ export default function Trafico({ userRole, userEmail }) {
       {/* Filtros */}
       <div style={{ display:'flex', gap:10, flexWrap:'wrap', alignItems:'center', marginBottom:18 }}>
         <button onClick={()=>setSoloMias(v=>!v)} style={{
-          padding:'6px 14px', borderRadius:999, border:'1px solid '+(soloMias?'#0d3b5e':'#ddd'),
-          background:soloMias?'#0d3b5e':'#fff', color:soloMias?'#fff':'#555',
+          padding:'6px 14px', borderRadius:999, border:'1px solid '+(soloMias?'#013551':'#ddd'),
+          background:soloMias?'#013551':'#fff', color:soloMias?'#fff':'#555',
           fontSize:12, fontWeight:600, cursor:'pointer', fontFamily:'inherit',
         }}>👤 Solo mis tareas</button>
         <button onClick={()=>setOcultarHechas(v=>!v)} style={{
-          padding:'6px 14px', borderRadius:999, border:'1px solid '+(ocultarHechas?'#0d3b5e':'#ddd'),
-          background:ocultarHechas?'#0d3b5e':'#fff', color:ocultarHechas?'#fff':'#555',
+          padding:'6px 14px', borderRadius:999, border:'1px solid '+(ocultarHechas?'#013551':'#ddd'),
+          background:ocultarHechas?'#013551':'#fff', color:ocultarHechas?'#fff':'#555',
           fontSize:12, fontWeight:600, cursor:'pointer', fontFamily:'inherit',
         }}>✓ Ocultar hechas</button>
         <select value={filtroAsig} onChange={e=>setFiltroAsig(e.target.value)} style={{ ...sel, width:'auto', minWidth:180 }}>
@@ -524,7 +524,7 @@ export default function Trafico({ userRole, userEmail }) {
             {columnas.map(({ cliente, items }) => (
               <div key={cliente} style={{ background:'#f8fafc', borderRadius:12, padding:12, minHeight:200, width:280, flexShrink:0 }}>
                 <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:10 }}>
-                  <span style={{ fontSize:13, fontWeight:700, color:'#0d3b5e' }}>{cliente}</span>
+                  <span style={{ fontSize:13, fontWeight:700, color:'#013551' }}>{cliente}</span>
                   <span style={{ fontSize:11, color:'#8aa0b8', background:'#fff', padding:'1px 7px', borderRadius:999, border:'1px solid #e5e5e5' }}>{items.length}</span>
                 </div>
                 <div style={{ display:'flex', flexDirection:'column', gap:8 }}>
@@ -549,7 +549,7 @@ export default function Trafico({ userRole, userEmail }) {
         {/* Lista lateral (compu) / abajo (celular) de pendientes por urgencia, agrupada por proyecto */}
         <div style={{ flex:'1 1 280px', minWidth:260 }}>
           <div style={{ background:'#fff', border:'1px solid #e8e8e8', borderRadius:12, padding:14, position:'sticky', top:12 }}>
-            <div style={{ fontSize:13, fontWeight:700, color:'#0d3b5e', marginBottom:10 }}>📌 Pendientes por proyecto</div>
+            <div style={{ fontSize:13, fontWeight:700, color:'#013551', marginBottom:10 }}>📌 Pendientes por proyecto</div>
             <div style={{ display:'flex', flexDirection:'column', gap:16, maxHeight:600, overflowY:'auto' }}>
               {pendientesAgrupados.map(({ proyecto, items }) => (
                 <div key={proyecto}>
@@ -559,7 +559,7 @@ export default function Trafico({ userRole, userEmail }) {
                       const days = getDays(it.fecha_entrega);
                       return (
                         <div key={it.key} onClick={()=>{ const t=tareas.find(x=>x.id===it.tareaId); if(t) openEdit(t); }} style={{ cursor:'pointer', borderBottom:'1px solid #f0f0f0', paddingBottom:8 }}>
-                          <div style={{ fontSize:12, fontWeight:600, color:'#0d3b5e' }}>{it.titulo}</div>
+                          <div style={{ fontSize:12, fontWeight:600, color:'#013551' }}>{it.titulo}</div>
                           {it.tareaTitulo && <div style={{ fontSize:10, color:'#aaa' }}>de: {it.tareaTitulo}</div>}
                           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginTop:3 }}>
                             <span style={{ fontSize:11, color:'#999' }}>{it.asignado_nombre || 'Sin asignar'}</span>
@@ -699,7 +699,7 @@ export default function Trafico({ userRole, userEmail }) {
         )}
       </Modal>
 
-      {toast && <div style={{ position:'fixed', bottom:24, left:'50%', transform:'translateX(-50%)', background:'#0d3b5e', color:'#fff', padding:'9px 22px', borderRadius:8, fontSize:13, zIndex:9999, boxShadow:'0 4px 16px rgba(13,59,94,0.35)' }}>{toast}</div>}
+      {toast && <div style={{ position:'fixed', bottom:24, left:'50%', transform:'translateX(-50%)', background:'#013551', color:'#fff', padding:'9px 22px', borderRadius:8, fontSize:13, zIndex:9999, boxShadow:'0 4px 16px rgba(13,59,94,0.35)' }}>{toast}</div>}
     </div>
   );
 }

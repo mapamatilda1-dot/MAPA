@@ -480,22 +480,22 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
 
       {/* Acciones masivas */}
       {selectedIds.size > 0 && (
-        <div style={{ background:'#0d3b5e', borderRadius:8, padding:'10px 16px', marginBottom:12, display:'flex', alignItems:'center', gap:12, flexWrap:'wrap' }}>
+        <div style={{ background:'#013551', borderRadius:8, padding:'10px 16px', marginBottom:12, display:'flex', alignItems:'center', gap:12, flexWrap:'wrap' }}>
           <span style={{ color:'#fff', fontWeight:700, fontSize:13 }}>{selectedIds.size} seleccionado(s)</span>
-          <button style={{ ...S.btnSm, background:'#fff', color:'#0d3b5e' }} onClick={() => { if (selectedIds.size===1) { const p=pptos.find(x=>selectedIds.has(x.id)); if(p){setEditing(p);clearSelect();} } else showToast('Seleccioná solo 1 para editar'); }}>✏️ Editar</button>
-          <button style={{ ...S.btnSm, background:'#3dbfb8', color:'#fff', border:'none' }} onClick={duplicateSelected}>📋 Duplicar</button>
+          <button style={{ ...S.btnSm, background:'#fff', color:'#013551' }} onClick={() => { if (selectedIds.size===1) { const p=pptos.find(x=>selectedIds.has(x.id)); if(p){setEditing(p);clearSelect();} } else showToast('Seleccioná solo 1 para editar'); }}>✏️ Editar</button>
+          <button style={{ ...S.btnSm, background:'#F39524', color:'#fff', border:'none' }} onClick={duplicateSelected}>📋 Duplicar</button>
           {selectedIds.size >= 2 && <button style={{ ...S.btnSm, background:'#7c3aed', color:'#fff', border:'none' }} onClick={mergeSelected}>🔗 Unir</button>}
-          {userRole === 'admin' && <button style={{ ...S.btnSm, background:'#c8264a', color:'#fff', border:'none' }} onClick={deleteSelected}>🗑 Eliminar</button>}
+          {userRole === 'admin' && <button style={{ ...S.btnSm, background:'#C3114D', color:'#fff', border:'none' }} onClick={deleteSelected}>🗑 Eliminar</button>}
           <button style={{ ...S.btnSm, background:'none', color:'#8ab4d4', border:'1px solid #4a6a8a' }} onClick={clearSelect}>✕ Cancelar</button>
         </div>
       )}
 
       <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:8 }}>
-        <input type="checkbox" checked={filtered.length > 0 && filtered.every(p => selectedIds.has(p.id))} onChange={e => e.target.checked ? selectAll(filtered) : clearSelect()} style={{ width:18, height:18, cursor:'pointer', accentColor:'#3dbfb8' }}/>
+        <input type="checkbox" checked={filtered.length > 0 && filtered.every(p => selectedIds.has(p.id))} onChange={e => e.target.checked ? selectAll(filtered) : clearSelect()} style={{ width:18, height:18, cursor:'pointer', accentColor:'#F39524' }}/>
         <span style={{ fontSize:12, color:'#5a7a9a' }}>Seleccionar todos ({filtered.length})</span>
       </div>
 
-      {loadError && <div style={{ ...S.empty, color:'#c8264a', borderColor:'#c8264a' }}>⚠ {loadError} <button style={{ marginLeft:8 }} onClick={fetchAll}>Reintentar</button></div>}
+      {loadError && <div style={{ ...S.empty, color:'#C3114D', borderColor:'#C3114D' }}>⚠ {loadError} <button style={{ marginLeft:8 }} onClick={fetchAll}>Reintentar</button></div>}
       {filtered.length === 0 && !loadError && <div style={S.empty}>{loading ? 'Cargando presupuestos…' : (pptos.length === 0 ? 'Sin presupuestos aún.' : 'Sin resultados.')}</div>}
 
       {/* Agrupado por cliente */}
@@ -532,10 +532,10 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
             <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:12 }}>
               <div style={{ flex:1 }}>
                 <div style={{ fontSize:10, color:'#8aa0b8', fontFamily:'monospace' }}>{popupPpto.nomenclatura}</div>
-                <div style={{ fontSize:17, fontWeight:700, color:'#0d3b5e' }}>{popupPpto.nombre || popupPpto.cliente}</div>
+                <div style={{ fontSize:17, fontWeight:700, color:'#013551' }}>{popupPpto.nombre || popupPpto.cliente}</div>
                 <div style={{ marginTop:6, display:'flex', gap:8, flexWrap:'wrap', alignItems:'center' }}>
                   <Badge estado={popupPpto.estado}/>
-                  {calcPpto(popupPpto).hasWarning && <span style={{ fontSize:12, color:'#fff', fontWeight:700, background:'#c8264a', padding:'2px 8px', borderRadius:4 }}>⚠️ COSTO &gt; PRECIO</span>}
+                  {calcPpto(popupPpto).hasWarning && <span style={{ fontSize:12, color:'#fff', fontWeight:700, background:'#C3114D', padding:'2px 8px', borderRadius:4 }}>⚠️ COSTO &gt; PRECIO</span>}
                   {popupPpto.ejecutado && <span style={{ fontSize:11, background:'#edf7ed', color:'#2e8b4e', padding:'2px 8px', borderRadius:4, fontWeight:700 }}>✅ Ejecutado</span>}
                   {popupPpto.oculto && <span style={{ fontSize:11, background:'#1f2937', color:'#fff', padding:'2px 8px', borderRadius:4, fontWeight:700 }}>🔒 Oculto</span>}
                 </div>
@@ -545,8 +545,8 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
             <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:8, marginBottom:14, fontSize:13 }}>
               {[['Cliente',popupPpto.cliente],['Fecha evento',popupPpto.fecha_evento],['Lugar',popupPpto.lugar],['PAX',popupPpto.personas?popupPpto.personas+' pax':''],['Subtotal s/IVA',fmt(calcPpto(popupPpto).totalSinIva)],['Margen',fmt(calcPpto(popupPpto).margenTotal)]].filter(([,v])=>v).map(([l,v]) => (
                 <div key={l} style={{ background:'#f4f8fc', borderRadius:6, padding:'8px 12px' }}>
-                  <div style={{ fontSize:10, color:'#3dbfb8', fontWeight:700, letterSpacing:1, textTransform:'uppercase' }}>{l}</div>
-                  <div style={{ fontSize:13, fontWeight:600, color:'#0d3b5e' }}>{v}</div>
+                  <div style={{ fontSize:10, color:'#F39524', fontWeight:700, letterSpacing:1, textTransform:'uppercase' }}>{l}</div>
+                  <div style={{ fontSize:13, fontWeight:600, color:'#013551' }}>{v}</div>
                 </div>
               ))}
             </div>
@@ -584,7 +584,7 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
             </div>
             <div style={{ display:'flex', gap:8, justifyContent:'center', flexWrap:'wrap' }}>
               {canDownloadPdfCliente(userRole) && <button style={S.btnPrimary} onClick={() => { const html=generatePdfClienteHTML(popupPpto,logoUrl); const w=window.open('','_blank'); w.document.write(html); w.document.close(); }}>📄 PDF cliente</button>}
-              {canDownloadPdfFinanciero(userRole) && <button style={{ ...S.btnSecondary, color:'#c8264a', borderColor:'#c8264a44' }} onClick={() => {
+              {canDownloadPdfFinanciero(userRole) && <button style={{ ...S.btnSecondary, color:'#C3114D', borderColor:'#C3114D44' }} onClick={() => {
                 try {
                   const html=generatePdfFinancieroHTML(popupPpto,logoUrl);
                   const w=window.open('','_blank');
@@ -592,7 +592,7 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
                   w.document.write(html);w.document.close();
                 } catch(e){alert('Error PDF: '+e.message);}
               }}>📊 PDF financiero</button>}
-              {['admin','produccion'].includes(userRole) && <button style={{ ...S.btnSecondary, color:'#0d3b5e' }} onClick={() => { const id=popupPpto.id; setPopupPpto(null); if(onNavigate) onNavigate('solicitudes', id); }}>📤 Nueva solicitud</button>}
+              {['admin','produccion'].includes(userRole) && <button style={{ ...S.btnSecondary, color:'#013551' }} onClick={() => { const id=popupPpto.id; setPopupPpto(null); if(onNavigate) onNavigate('solicitudes', id); }}>📤 Nueva solicitud</button>}
               {popupPpto.estado==='aprobado' && <button style={{ ...S.btnSecondary, color:'#7c3aed', borderColor:'#7c3aed44' }} onClick={() => setShowInformePopup(true)}>📋 Informe</button>}
               <button style={S.btnSecondary} onClick={() => { setEditing(popupPpto); setPopupPpto(null); }}>✏️ Editar</button>
               <button style={S.btnSm} onClick={() => { duplicatePpto(popupPpto); setPopupPpto(null); }}>📋 Duplicar</button>
@@ -608,7 +608,7 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
       {vincularPpto && (
         <div onClick={()=>setVincularPpto(null)} style={{ position:'fixed', inset:0, background:'rgba(0,0,0,.45)', zIndex:200, display:'flex', alignItems:'center', justifyContent:'center', padding:20 }}>
           <div onClick={e=>e.stopPropagation()} style={{ background:'#fff', borderRadius:14, width:'100%', maxWidth:460, padding:24, boxShadow:'0 4px 24px rgba(0,0,0,.15)' }}>
-            <div style={{ fontSize:15, fontWeight:700, color:'#0d3b5e', marginBottom:4 }}>Vincular a proyecto</div>
+            <div style={{ fontSize:15, fontWeight:700, color:'#013551', marginBottom:4 }}>Vincular a proyecto</div>
             <div style={{ fontSize:12, color:'#8aa0b8', marginBottom:16 }}>{vincularPpto.nombre || vincularPpto.cliente}</div>
             <select
               style={{ width:'100%', padding:'9px 12px', border:'1px solid #ddd', borderRadius:9, fontSize:13, fontFamily:'inherit', marginBottom:16 }}

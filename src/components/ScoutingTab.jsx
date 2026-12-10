@@ -6,7 +6,7 @@ const S = {
   card: { background:'#fff', border:'1px solid #dde6ef', borderRadius:10, padding:'14px 16px', marginBottom:8 },
   input: { fontFamily:'inherit', fontSize:13, padding:'9px 12px', border:'1px solid #ddd', borderRadius:9, width:'100%', outline:'none' },
   label: { fontSize:12, fontWeight:500, color:'#666', textTransform:'uppercase', letterSpacing:'.04em', marginBottom:5, display:'block' },
-  btnPrimary: { padding:'9px 16px', borderRadius:9, border:'none', background:'#0d3b5e', color:'#fff', fontFamily:'inherit', fontSize:13, fontWeight:600, cursor:'pointer' },
+  btnPrimary: { padding:'9px 16px', borderRadius:9, border:'none', background:'#013551', color:'#fff', fontFamily:'inherit', fontSize:13, fontWeight:600, cursor:'pointer' },
   btnSecondary: { padding:'9px 16px', borderRadius:9, border:'1px solid #ddd', background:'#fff', color:'#333', fontFamily:'inherit', fontSize:13, cursor:'pointer' },
   btnSm: { padding:'5px 11px', borderRadius:7, border:'1px solid #ddd', background:'#fff', fontFamily:'inherit', fontSize:11, cursor:'pointer' },
 };
@@ -17,7 +17,7 @@ function Modal({ open, onClose, title, children }) {
     <div onClick={onClose} style={{ position:'fixed', inset:0, background:'rgba(0,0,0,.45)', zIndex:300, display:'flex', alignItems:'center', justifyContent:'center', padding:20 }}>
       <div onClick={e=>e.stopPropagation()} style={{ background:'#fff', borderRadius:14, width:'100%', maxWidth:560, maxHeight:'88vh', overflowY:'auto' }}>
         <div style={{ padding:'16px 20px', borderBottom:'1px solid #eee', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
-          <div style={{ fontSize:15, fontWeight:700, color:'#0d3b5e' }}>{title}</div>
+          <div style={{ fontSize:15, fontWeight:700, color:'#013551' }}>{title}</div>
           <button onClick={onClose} style={{ background:'none', border:'none', fontSize:20, cursor:'pointer', color:'#aaa' }}>×</button>
         </div>
         <div style={{ padding:20 }}>{children}</div>
@@ -91,7 +91,7 @@ export default function ScoutingTab({ userEmail }) {
   return (
     <div>
       <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:16 }}>
-        <h2 style={{ fontSize:20, fontWeight:700, color:'#0d3b5e', margin:0 }}>📍 Scouting</h2>
+        <h2 style={{ fontSize:20, fontWeight:700, color:'#013551', margin:0, borderLeft:'4px solid #F39524', paddingLeft:10}}>Scouting</h2>
         <button style={S.btnPrimary} onClick={()=>setModal('new')}>+ Nuevo scouting</button>
       </div>
 
@@ -102,7 +102,7 @@ export default function ScoutingTab({ userEmail }) {
           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', gap:10 }}>
             <div style={{ flex:1, minWidth:0 }}>
               <div style={{ display:'flex', alignItems:'center', gap:8 }}>
-                <span style={{ fontWeight:700, fontSize:14, color:'#0d3b5e' }}>{s.lugar}</span>
+                <span style={{ fontWeight:700, fontSize:14, color:'#013551' }}>{s.lugar}</span>
                 <span style={{ fontSize:11, padding:'2px 9px', borderRadius:999, fontWeight:600, background: s.estado==='completado'?'#e8f5ee':'#fff3da', color: s.estado==='completado'?'#2e8b4e':'#a07020' }}>
                   {s.estado==='completado' ? '✓ Completado' : 'En proceso'}
                 </span>
@@ -115,7 +115,7 @@ export default function ScoutingTab({ userEmail }) {
             </div>
             <div style={{ display:'flex', flexDirection:'column', gap:4, flexShrink:0 }}>
               {s.estado === 'completado' && (
-                <button style={{ ...S.btnSm, background:'#0d3b5e', color:'#fff', border:'none' }} onClick={()=>{
+                <button style={{ ...S.btnSm, background:'#013551', color:'#fff', border:'none' }} onClick={()=>{
                   const html = generateScoutingPdfHTML(s);
                   const w = window.open('', '_blank');
                   if(!w){alert('Permití ventanas emergentes para ver el PDF');return;}
@@ -125,7 +125,7 @@ export default function ScoutingTab({ userEmail }) {
               <button style={S.btnSm} onClick={()=>copiarLink(s.token, s.id)}>
                 {linkCopiado === s.id ? '✓ Copiado' : '🔗 Copiar link'}
               </button>
-              <button style={{ ...S.btnSm, color:'#c8264a', borderColor:'#c8264a44' }} onClick={()=>eliminarScouting(s.id)}>🗑 Eliminar</button>
+              <button style={{ ...S.btnSm, color:'#C3114D', borderColor:'#C3114D44' }} onClick={()=>eliminarScouting(s.id)}>🗑 Eliminar</button>
             </div>
           </div>
           {(s.fotos||[]).length > 0 && (
@@ -154,7 +154,7 @@ export default function ScoutingTab({ userEmail }) {
             <label style={S.label}>Cliente</label>
             <input style={S.input} value={form.cliente_nombre} onChange={e=>setForm(f=>({...f,cliente_nombre:e.target.value}))}/>
           </div>
-          <div style={{ background:'#eef4fb', borderRadius:8, padding:'10px 12px', fontSize:12, color:'#0d3b5e' }}>
+          <div style={{ background:'#e8eff4', borderRadius:8, padding:'10px 12px', fontSize:12, color:'#013551' }}>
             💡 Al crear se genera un link único. Lo abrís desde tu celular en el lugar y vas subiendo fotos con comentarios — se guarda automáticamente.
           </div>
           <div style={{ display:'flex', justifyContent:'flex-end', gap:8 }}>

@@ -3,7 +3,7 @@ import { supabase } from '../lib/supabase';
 
 const S = {
   page: { minHeight:'100vh', background:'#f5f4f0', fontFamily:'Arial,sans-serif' },
-  header: { background:'#0d3b5e', padding:'16px 20px', display:'flex', alignItems:'center', gap:10 },
+  header: { background:'#013551', padding:'16px 20px', display:'flex', alignItems:'center', gap:10 },
   card: { background:'#fff', borderRadius:12, padding:'18px 16px', margin:'12px', boxShadow:'0 1px 3px rgba(0,0,0,.08)' },
   label: { fontSize:11, fontWeight:700, color:'#8aa0b8', textTransform:'uppercase', letterSpacing:.5, marginBottom:4, display:'block' },
   input: { width:'100%', padding:'10px 12px', fontSize:15, border:'1px solid #ddd', borderRadius:8, fontFamily:'inherit', boxSizing:'border-box' },
@@ -97,7 +97,7 @@ export default function ScoutingPublico({ token }) {
     <div style={{ ...S.page, display:'flex', alignItems:'center', justifyContent:'center', padding:20 }}>
       <div style={{ textAlign:'center' }}>
         <div style={{ fontSize:40, marginBottom:12 }}>⚠️</div>
-        <div style={{ color:'#c8264a', fontSize:15, fontWeight:600 }}>{error}</div>
+        <div style={{ color:'#C3114D', fontSize:15, fontWeight:600 }}>{error}</div>
       </div>
     </div>
   );
@@ -107,13 +107,13 @@ export default function ScoutingPublico({ token }) {
   return (
     <div style={S.page}>
       <div style={S.header}>
-        <div style={{ width:30, height:30, borderRadius:8, background:'#fff', display:'flex', alignItems:'center', justifyContent:'center', fontSize:13, fontWeight:700, color:'#0d3b5e' }}>M</div>
+        <div style={{ width:30, height:30, borderRadius:8, background:'#fff', display:'flex', alignItems:'center', justifyContent:'center', fontSize:13, fontWeight:700, color:'#013551' }}>M</div>
         <span style={{ color:'#fff', fontSize:15, fontWeight:600 }}>Scouting — Matilda</span>
       </div>
 
       <div style={S.card}>
         <div style={{ fontSize:11, color:'#8aa0b8', textTransform:'uppercase', letterSpacing:.5, marginBottom:8 }}>Lugar / Evento</div>
-        <div style={{ fontSize:17, fontWeight:700, color:'#0d3b5e', marginBottom:8 }}>{scouting.lugar || scouting.presupuesto_nombre}</div>
+        <div style={{ fontSize:17, fontWeight:700, color:'#013551', marginBottom:8 }}>{scouting.lugar || scouting.presupuesto_nombre}</div>
         {scouting.cliente_nombre && <div style={{ fontSize:13, color:'#5a7a9a' }}>🏢 {scouting.cliente_nombre}</div>}
         {!completado ? (
           <div style={{ marginTop:12 }}>
@@ -155,7 +155,7 @@ export default function ScoutingPublico({ token }) {
             <div key={i} style={{ border:'1px solid #eee', borderRadius:10, padding:10, position:'relative' }}>
               <img src={f.url} alt="" style={{ width:'100%', maxHeight:320, objectFit:'contain', background:'#f0f0f0', borderRadius:8, marginBottom:8 }}/>
               {!completado && (
-                <button onClick={()=>removeFoto(i)} style={{ position:'absolute', top:6, right:6, width:24, height:24, borderRadius:'50%', background:'#c8264a', color:'#fff', border:'none', fontSize:12, cursor:'pointer' }}>✕</button>
+                <button onClick={()=>removeFoto(i)} style={{ position:'absolute', top:6, right:6, width:24, height:24, borderRadius:'50%', background:'#C3114D', color:'#fff', border:'none', fontSize:12, cursor:'pointer' }}>✕</button>
               )}
               <textarea
                 style={{ ...S.input, minHeight:50, resize:'vertical', fontSize:13 }}
@@ -175,7 +175,7 @@ export default function ScoutingPublico({ token }) {
               uploadFotos(files);
               e.target.value = '';
             }}/>
-            <span style={{ ...S.btn, background:'#eef4fb', color:'#0d3b5e', display:'inline-block' }}>
+            <span style={{ ...S.btn, background:'#e8eff4', color:'#013551', display:'inline-block' }}>
               {uploadingFoto ? 'Subiendo...' : '📷 Agregar fotos'}
             </span>
           </label>

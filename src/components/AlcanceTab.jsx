@@ -159,7 +159,7 @@ export default function AlcanceTab({ presupuestoId, presupuesto, cfg, logoUrl, u
           <input value={openAlcance.nombre} onChange={e=>setOpenAlcance(p=>({...p,nombre:e.target.value}))}
             style={{ ...S.input, fontSize:15, fontWeight:600, flex:1 }} placeholder="Nombre del alcance"/>
           <button onClick={()=>openPdf(openAlcance,'cliente')} style={{ ...S.btnSecondary, fontSize:12 }}>📄 PDF cliente</button>
-          <button onClick={()=>openPdf(openAlcance,'financiero')} style={{ ...S.btnSecondary, fontSize:12, color:'#c8264a' }}>📊 PDF financiero</button>
+          <button onClick={()=>openPdf(openAlcance,'financiero')} style={{ ...S.btnSecondary, fontSize:12, color:'#C3114D' }}>📊 PDF financiero</button>
           <button onClick={()=>saveAlcance(openAlcance)} disabled={saving} style={{ ...S.btnPrimary }}>{saving?'Guardando…':'💾 Guardar'}</button>
         </div>
 
@@ -172,7 +172,7 @@ export default function AlcanceTab({ presupuestoId, presupuesto, cfg, logoUrl, u
             <label style={{ display:'flex', alignItems:'center', gap:6, fontSize:13, cursor:'pointer' }}>
               <input type="checkbox" checked={!!openAlcance.incluir_en_principal}
                 onChange={e=>setOpenAlcance(p=>({...p,incluir_en_principal:e.target.checked}))}
-                style={{ width:15, height:15, cursor:'pointer', accentColor:'#0d3b5e' }}/>
+                style={{ width:15, height:15, cursor:'pointer', accentColor:'#013551' }}/>
               Incluir en principal
             </label>
           </div>
@@ -187,10 +187,10 @@ export default function AlcanceTab({ presupuestoId, presupuesto, cfg, logoUrl, u
 
         {/* Toolbar ítems */}
         <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:12 }}>
-          <span style={{ fontSize:13, color:'#5a7a9a' }}>{(openAlcance.items||[]).filter(it=>!it._type).length} ítems · Total s/IVA: <strong style={{color:'#0d3b5e'}}>{fmt(t.totalSinIva)}</strong></span>
+          <span style={{ fontSize:13, color:'#5a7a9a' }}>{(openAlcance.items||[]).filter(it=>!it._type).length} ítems · Total s/IVA: <strong style={{color:'#013551'}}>{fmt(t.totalSinIva)}</strong></span>
           <div style={{ display:'flex', gap:8 }}>
-            <button style={{...S.btnPrimary,background:'#0d3b5e'}} onClick={addSubcat}>+ Subcategoría</button>
-            <button style={{...S.btnPrimary,background:'#c8264a'}} onClick={addItemToAlcance}>+ Ítem</button>
+            <button style={{...S.btnPrimary,background:'#013551'}} onClick={addSubcat}>+ Subcategoría</button>
+            <button style={{...S.btnPrimary,background:'#C3114D'}} onClick={addItemToAlcance}>+ Ítem</button>
           </div>
         </div>
 
@@ -198,7 +198,7 @@ export default function AlcanceTab({ presupuestoId, presupuesto, cfg, logoUrl, u
         {groups.map(grupo => (
           <div key={grupo.subcatId||'general'} style={{ marginBottom:12 }}>
             {grupo.subcatId && (
-              <div style={{ background:'#0d3b5e', color:'#fff', padding:'6px 14px', borderRadius:8, fontSize:12, fontWeight:700, letterSpacing:1, textTransform:'uppercase', marginBottom:6 }}>
+              <div style={{ background:'#013551', color:'#fff', padding:'6px 14px', borderRadius:8, fontSize:12, fontWeight:700, letterSpacing:1, textTransform:'uppercase', marginBottom:6 }}>
                 {grupo.subcat}
               </div>
             )}
@@ -208,11 +208,11 @@ export default function AlcanceTab({ presupuestoId, presupuesto, cfg, logoUrl, u
               return (
                 <div key={it.id} style={{ border:'1px solid #dde6ef', borderRadius:8, marginBottom:6, overflow:'hidden' }}>
                   <div onClick={()=>setOpenItem(isOpen?null:it.id)}
-                    style={{ display:'flex', alignItems:'center', gap:10, padding:'8px 12px', cursor:'pointer', background:isOpen?'#eef4fb':'#fff' }}>
+                    style={{ display:'flex', alignItems:'center', gap:10, padding:'8px 12px', cursor:'pointer', background:isOpen?'#e8eff4':'#fff' }}>
                     <span style={{ flex:1, fontSize:13, fontWeight:500 }}>{it.item||'(sin nombre)'}</span>
                     <span style={{ fontSize:12, color:'#8aa0b8' }}>{it.cantidad}×{it.dias} · P:{fmt(c.precio)} · C:{fmt(c.totalCosto)}</span>
-                    <span style={{ fontSize:13, color:c.margen>=0?'#2e8b4e':'#c8264a', fontWeight:600 }}>{fmt(c.margen)}</span>
-                    <button onClick={e=>{e.stopPropagation();setOpenAlcance(p=>({...p,items:p.items.filter(x=>x.id!==it.id)}));}} style={{background:'none',border:'none',color:'#c8264a',cursor:'pointer',fontSize:16}}>✕</button>
+                    <span style={{ fontSize:13, color:c.margen>=0?'#2e8b4e':'#C3114D', fontWeight:600 }}>{fmt(c.margen)}</span>
+                    <button onClick={e=>{e.stopPropagation();setOpenAlcance(p=>({...p,items:p.items.filter(x=>x.id!==it.id)}));}} style={{background:'none',border:'none',color:'#C3114D',cursor:'pointer',fontSize:16}}>✕</button>
                   </div>
                   {isOpen && (
                     <div style={{ padding:'12px 14px', background:'#fafcfe', borderTop:'1px solid #dde6ef', display:'grid', gridTemplateColumns:'1fr 1fr', gap:10 }}>
@@ -226,10 +226,10 @@ export default function AlcanceTab({ presupuestoId, presupuesto, cfg, logoUrl, u
                       <div><Label>BCO %</Label><input type="number" step="0.1" style={S.input} value={it.bco_pct} onChange={e=>updItem(openAlcance,it.id,'bco_pct',e.target.value)}/></div>
                       <div><Label>Proveedor</Label><input style={S.input} value={it.proveedor||''} onChange={e=>updItem(openAlcance,it.id,'proveedor',e.target.value)}/></div>
                       <div><Label># Factura</Label><input style={S.input} value={it.num_factura_prov||''} onChange={e=>updItem(openAlcance,it.id,'num_factura_prov',e.target.value)}/></div>
-                      <div style={{gridColumn:'1/-1',background:'#eef4fb',borderRadius:8,padding:'10px 12px',display:'flex',gap:20}}>
+                      <div style={{gridColumn:'1/-1',background:'#e8eff4',borderRadius:8,padding:'10px 12px',display:'flex',gap:20}}>
                         <span style={{fontSize:13}}>Precio total: <strong>{fmt(c.precio)}</strong></span>
                         <span style={{fontSize:13}}>Costo total: <strong>{fmt(c.totalCosto)}</strong></span>
-                        <span style={{fontSize:13,color:c.margen>=0?'#2e8b4e':'#c8264a'}}>Margen: <strong>{fmt(c.margen)} ({fmtPct(c.margenPct)})</strong></span>
+                        <span style={{fontSize:13,color:c.margen>=0?'#2e8b4e':'#C3114D'}}>Margen: <strong>{fmt(c.margen)} ({fmtPct(c.margenPct)})</strong></span>
                       </div>
                     </div>
                   )}
@@ -241,7 +241,7 @@ export default function AlcanceTab({ presupuestoId, presupuesto, cfg, logoUrl, u
 
         {/* Totales del alcance */}
         {(openAlcance.items||[]).filter(it=>!it._type).length > 0 && (
-          <div style={{ background:'#0d3b5e', borderRadius:10, padding:'14px 18px', marginTop:12 }}>
+          <div style={{ background:'#013551', borderRadius:10, padding:'14px 18px', marginTop:12 }}>
             <div style={{ display:'grid', gridTemplateColumns:'repeat(5,1fr)', gap:10 }}>
               {[['Subtotal precio',fmt(t.subtotalPrecio)],['Fee',fmt(t.fee)],['Total s/IVA',fmt(t.totalSinIva)],['IVA 15%',fmt(t.iva)],['Total c/IVA',fmt(t.totalConIva)]].map(([l,v])=>(
                 <div key={l} style={{textAlign:'center'}}>
@@ -256,7 +256,7 @@ export default function AlcanceTab({ presupuestoId, presupuesto, cfg, logoUrl, u
           </div>
         )}
 
-        {toast && <div style={{position:'fixed',bottom:24,right:24,background:'#0d3b5e',color:'#fff',padding:'10px 18px',borderRadius:10,fontSize:13,zIndex:999}}>{toast}</div>}
+        {toast && <div style={{position:'fixed',bottom:24,right:24,background:'#013551',color:'#fff',padding:'10px 18px',borderRadius:10,fontSize:13,zIndex:999}}>{toast}</div>}
       </div>
     );
   }
@@ -266,7 +266,7 @@ export default function AlcanceTab({ presupuestoId, presupuesto, cfg, logoUrl, u
     <div>
       <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:16 }}>
         <div>
-          <div style={{ fontSize:15, fontWeight:600, color:'#0d3b5e' }}>Alcances del presupuesto</div>
+          <div style={{ fontSize:15, fontWeight:600, color:'#013551' }}>Alcances del presupuesto</div>
           {alcancesIncluidos.length > 0 && (
             <div style={{ fontSize:12, color:'#2e8b4e', marginTop:3 }}>
               Total incluido en principal: <strong>{fmt(totalIncluido)}</strong>
@@ -287,7 +287,7 @@ export default function AlcanceTab({ presupuestoId, presupuesto, cfg, logoUrl, u
       <div style={{ display:'flex', flexDirection:'column', gap:8 }}>
         {alcances.map(a => {
           const t = calcAlcance(a);
-          const estadoColor = { borrador:'#888', enviado:'#0d3b5e', aprobado:'#2e8b4e', facturado:'#7c3aed' };
+          const estadoColor = { borrador:'#888', enviado:'#013551', aprobado:'#2e8b4e', facturado:'#7c3aed' };
           return (
             <div key={a.id} style={{ background:'#fff', border:`1px solid ${a.incluir_en_principal?'#2e8b4e44':'#e8e8e8'}`, borderLeft:`4px solid ${a.incluir_en_principal?'#2e8b4e':'#ddd'}`, borderRadius:'0 10px 10px 0', padding:'14px 16px' }}>
               <div style={{ display:'flex', alignItems:'flex-start', gap:8, justifyContent:'space-between' }}>
@@ -304,7 +304,7 @@ export default function AlcanceTab({ presupuestoId, presupuesto, cfg, logoUrl, u
                   </div>
                   {a.descripcion && <div style={{ fontSize:12, color:'#888', marginBottom:6, fontStyle:'italic' }}>{a.descripcion}</div>}
                   <div style={{ display:'flex', gap:16, flexWrap:'wrap', fontSize:12 }}>
-                    <span>💵 Total s/IVA: <strong style={{color:'#0d3b5e'}}>{fmt(t.totalSinIva)}</strong></span>
+                    <span>💵 Total s/IVA: <strong style={{color:'#013551'}}>{fmt(t.totalSinIva)}</strong></span>
                     <span>Total c/IVA: <strong>{fmt(t.totalConIva)}</strong></span>
                     <span style={{color:t.margen>=0?'#2e8b4e':'#dc2626'}}>Margen: <strong>{fmt(t.margen)} ({t.margenPct.toFixed(1)}%)</strong></span>
                     <span style={{color:'#888'}}>{(a.items||[]).filter(it=>!it._type).length} ítems</span>
@@ -312,7 +312,7 @@ export default function AlcanceTab({ presupuestoId, presupuesto, cfg, logoUrl, u
                 </div>
                 <div style={{ display:'flex', gap:6, flexShrink:0, flexWrap:'wrap' }}>
                   <button onClick={()=>openPdf(a,'cliente')} style={{...S.btnSm,fontSize:11}}>📄 PDF</button>
-                  <button onClick={()=>openPdf(a,'financiero')} style={{...S.btnSm,fontSize:11,color:'#c8264a'}}>📊 Fin.</button>
+                  <button onClick={()=>openPdf(a,'financiero')} style={{...S.btnSm,fontSize:11,color:'#C3114D'}}>📊 Fin.</button>
                   <button onClick={()=>{setOpenAlcance(a);setOpenItem(null);}} style={S.btnSm}>Editar</button>
                   <button onClick={()=>deleteAlcance(a.id)} style={{...S.btnRed,fontSize:11}}>🗑</button>
                 </div>
@@ -322,7 +322,7 @@ export default function AlcanceTab({ presupuestoId, presupuesto, cfg, logoUrl, u
         })}
       </div>
 
-      {toast && <div style={{position:'fixed',bottom:24,right:24,background:'#0d3b5e',color:'#fff',padding:'10px 18px',borderRadius:10,fontSize:13,zIndex:999}}>{toast}</div>}
+      {toast && <div style={{position:'fixed',bottom:24,right:24,background:'#013551',color:'#fff',padding:'10px 18px',borderRadius:10,fontSize:13,zIndex:999}}>{toast}</div>}
     </div>
   );
 }

@@ -6,7 +6,7 @@ const S = {
   card: { background:'#fff', border:'1px solid #dde6ef', borderRadius:10, padding:'14px 16px', marginBottom:8 },
   input: { fontFamily:'inherit', fontSize:13, padding:'9px 12px', border:'1px solid #ddd', borderRadius:9, width:'100%', outline:'none' },
   label: { fontSize:12, fontWeight:500, color:'#666', textTransform:'uppercase', letterSpacing:'.04em', marginBottom:5, display:'block' },
-  btnPrimary: { padding:'9px 16px', borderRadius:9, border:'none', background:'#0d3b5e', color:'#fff', fontFamily:'inherit', fontSize:13, fontWeight:600, cursor:'pointer' },
+  btnPrimary: { padding:'9px 16px', borderRadius:9, border:'none', background:'#013551', color:'#fff', fontFamily:'inherit', fontSize:13, fontWeight:600, cursor:'pointer' },
   btnSecondary: { padding:'9px 16px', borderRadius:9, border:'1px solid #ddd', background:'#fff', color:'#333', fontFamily:'inherit', fontSize:13, cursor:'pointer' },
   btnSm: { padding:'5px 11px', borderRadius:7, border:'1px solid #ddd', background:'#fff', fontFamily:'inherit', fontSize:11, cursor:'pointer' },
 };
@@ -17,7 +17,7 @@ function Modal({ open, onClose, title, children }) {
     <div onClick={onClose} style={{ position:'fixed', inset:0, background:'rgba(0,0,0,.45)', zIndex:300, display:'flex', alignItems:'center', justifyContent:'center', padding:20 }}>
       <div onClick={e=>e.stopPropagation()} style={{ background:'#fff', borderRadius:14, width:'100%', maxWidth:560, maxHeight:'88vh', overflowY:'auto' }}>
         <div style={{ padding:'16px 20px', borderBottom:'1px solid #eee', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
-          <div style={{ fontSize:15, fontWeight:700, color:'#0d3b5e' }}>{title}</div>
+          <div style={{ fontSize:15, fontWeight:700, color:'#013551' }}>{title}</div>
           <button onClick={onClose} style={{ background:'none', border:'none', fontSize:20, cursor:'pointer', color:'#aaa' }}>×</button>
         </div>
         <div style={{ padding:20 }}>{children}</div>
@@ -119,7 +119,7 @@ export default function ActasEntrega({ userEmail }) {
   return (
     <div>
       <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:16 }}>
-        <h2 style={{ fontSize:20, fontWeight:700, color:'#0d3b5e', margin:0 }}>📝 Actas de Entrega</h2>
+        <h2 style={{ fontSize:20, fontWeight:700, color:'#013551', margin:0, borderLeft:'4px solid #F39524', paddingLeft:10}}>Actas de Entrega</h2>
         <button style={S.btnPrimary} onClick={()=>{ setForm({ presupuesto_id:'', evento_nombre:'', cliente_nombre:'', fecha_evento:'', lugar:'', lugar_entrega:'', persona_entrega:'', persona_recibe:'', listado_items:'' }); setPptoSearch(''); setModal('new'); }}>+ Nueva acta</button>
       </div>
 
@@ -130,7 +130,7 @@ export default function ActasEntrega({ userEmail }) {
           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', gap:10 }}>
             <div style={{ flex:1, minWidth:0 }}>
               <div style={{ display:'flex', alignItems:'center', gap:8 }}>
-                <span style={{ fontWeight:700, fontSize:14, color:'#0d3b5e' }}>{a.evento_nombre}</span>
+                <span style={{ fontWeight:700, fontSize:14, color:'#013551' }}>{a.evento_nombre}</span>
                 <span style={{ fontSize:11, padding:'2px 9px', borderRadius:999, fontWeight:600, background: a.estado==='firmada'?'#e8f5ee':'#fff3da', color: a.estado==='firmada'?'#2e8b4e':'#a07020' }}>
                   {a.estado==='firmada' ? '✓ Firmada' : 'Pendiente de firma'}
                 </span>
@@ -149,7 +149,7 @@ export default function ActasEntrega({ userEmail }) {
             </div>
             <div style={{ display:'flex', flexDirection:'column', gap:4, flexShrink:0 }}>
               {a.estado === 'firmada' && (
-                <button style={{ ...S.btnSm, background:'#0d3b5e', color:'#fff', border:'none' }} onClick={()=>{
+                <button style={{ ...S.btnSm, background:'#013551', color:'#fff', border:'none' }} onClick={()=>{
                   const html = generateActaPdfHTML(a);
                   const w = window.open('', '_blank');
                   if(!w){alert('Permití ventanas emergentes para ver el PDF');return;}
@@ -159,7 +159,7 @@ export default function ActasEntrega({ userEmail }) {
               <button style={S.btnSm} onClick={()=>copiarLink(a.token, a.id)}>
                 {linkCopiado === a.id ? '✓ Copiado' : '🔗 Copiar link'}
               </button>
-              <button style={{ ...S.btnSm, color:'#c8264a', borderColor:'#c8264a44' }} onClick={()=>eliminarActa(a.id)}>🗑 Eliminar</button>
+              <button style={{ ...S.btnSm, color:'#C3114D', borderColor:'#C3114D44' }} onClick={()=>eliminarActa(a.id)}>🗑 Eliminar</button>
             </div>
           </div>
           {a.estado === 'firmada' && (a.firma_entrega_url || a.firma_recibe_url) && (
@@ -191,7 +191,7 @@ export default function ActasEntrega({ userEmail }) {
                 {pptosFiltrados.length === 0 && <div style={{ padding:'9px 12px', fontSize:13, color:'#bbb' }}>Sin resultados</div>}
                 {pptosFiltrados.map(p => (
                   <div key={p.id} onMouseDown={()=>selectPpto(p.id)} style={{ padding:'9px 12px', fontSize:13, cursor:'pointer', borderBottom:'1px solid #f7f7f7' }}>
-                    {p.nomenclatura && <strong style={{ color:'#0d3b5e' }}>{p.nomenclatura}</strong>} {p.nomenclatura && '— '}{p.nombre} <span style={{ color:'#999' }}>— {p.cliente}</span>
+                    {p.nomenclatura && <strong style={{ color:'#013551' }}>{p.nomenclatura}</strong>} {p.nomenclatura && '— '}{p.nombre} <span style={{ color:'#999' }}>— {p.cliente}</span>
                   </div>
                 ))}
               </div>
@@ -235,7 +235,7 @@ export default function ActasEntrega({ userEmail }) {
             <label style={S.label}>Listado de ítems (opcional)</label>
             <textarea style={{ ...S.input, minHeight:70, resize:'vertical' }} value={form.listado_items} onChange={e=>setForm(f=>({...f,listado_items:e.target.value}))} placeholder="Se puede completar al firmar, desde el celular"/>
           </div>
-          <div style={{ background:'#eef4fb', borderRadius:8, padding:'10px 12px', fontSize:12, color:'#0d3b5e' }}>
+          <div style={{ background:'#e8eff4', borderRadius:8, padding:'10px 12px', fontSize:12, color:'#013551' }}>
             💡 Al crear el acta se genera un link único. Lo copiás y lo enviás por WhatsApp al proveedor o persona que entrega — no necesita cuenta para firmar.
           </div>
           <div style={{ display:'flex', justifyContent:'flex-end', gap:8 }}>

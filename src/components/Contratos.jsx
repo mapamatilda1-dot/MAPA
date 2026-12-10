@@ -11,7 +11,7 @@ const $ = n => '$' + (Number(n) || 0).toLocaleString('en-US', { minimumFractionD
 const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isNaN(n) ? 0 : n; };
 const norm = s => (s || '').toString().normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().trim();
 
-const C = { navy: '#0d3b5e', border: '#dde6ef', soft: '#f8fafc', amber: '#e8a020', red: '#c8264a', green: '#2e8b4e', blue: '#2563eb' };
+const C = { navy: '#013551', border: '#dde6ef', soft: '#f8fafc', amber: '#e8a020', red: '#C3114D', green: '#2e8b4e', blue: '#2563eb' };
 const inp = { width: '100%', padding: '7px 9px', border: '1px solid ' + C.border, borderRadius: 7, fontSize: 13, fontFamily: 'inherit', boxSizing: 'border-box' };
 const btn = { padding: '7px 14px', borderRadius: 7, border: '1px solid ' + C.border, background: '#fff', fontSize: 13, cursor: 'pointer', color: C.navy, fontFamily: 'inherit' };
 const btnP = { ...btn, background: C.navy, color: '#fff', border: '1px solid ' + C.navy };
@@ -362,7 +362,7 @@ export default function Contratos({ userRole, userEmail }) {
               {R.ps.length === 0 ? <Vacio t="Ningún presupuesto vinculado. También puedes asignar el contrato desde el presupuesto." /> : R.detallePptos.map(({ p, total, aprobado, enProp }) => (
                 <div key={p.id} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 0', borderBottom: '1px solid #f0f0f0', fontSize: 13 }}>
                   <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: C.navy }}>{p.nomenclatura || p.nombre || p.cliente}</span>
-                  <span style={{ fontSize: 11, padding: '1px 8px', borderRadius: 999, background: aprobado ? '#e8f5ee' : enProp ? '#eef4fb' : '#f3f4f6', color: aprobado ? C.green : enProp ? C.blue : '#888' }}>{p.estado}{!aprobado && !enProp ? ' (no cuenta)' : ''}</span>
+                  <span style={{ fontSize: 11, padding: '1px 8px', borderRadius: 999, background: aprobado ? '#e8f5ee' : enProp ? '#e8eff4' : '#f3f4f6', color: aprobado ? C.green : enProp ? C.blue : '#888' }}>{p.estado}{!aprobado && !enProp ? ' (no cuenta)' : ''}</span>
                   <span style={{ width: 90, textAlign: 'right' }}>{$(total)}</span>
                   <a style={{ cursor: 'pointer', color: C.red, fontSize: 12 }} onClick={() => vincularPpto(p, null)}>quitar</a>
                 </div>

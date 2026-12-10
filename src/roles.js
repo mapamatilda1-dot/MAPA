@@ -74,11 +74,11 @@ export function canDeleteTarea(role)   { return ['admin'].includes(role); }
 
 export const PRIORIDADES_TAREA = ['baja', 'media', 'alta', 'urgente'];
 export const PRIORIDADES_TAREA_LABELS = { baja: 'Baja', media: 'Media', alta: 'Alta', urgente: '🔥 Urgente' };
-export const PRIORIDADES_TAREA_COLORS = { baja: '#8aa0b8', media: '#e8a020', alta: '#c8264a', urgente: '#dc2626' };
+export const PRIORIDADES_TAREA_COLORS = { baja: '#8aa0b8', media: '#e8a020', alta: '#C3114D', urgente: '#dc2626' };
 
 export const ESTADOS_TAREA = ['pendiente', 'en_progreso', 'hecho'];
 export const ESTADOS_TAREA_LABELS = { pendiente: 'Pendiente', en_progreso: 'En progreso', hecho: 'Hecho' };
-export const ESTADOS_TAREA_COLORS = { pendiente: '#8aa0b8', en_progreso: '#0d3b5e', hecho: '#2e8b4e' };
+export const ESTADOS_TAREA_COLORS = { pendiente: '#8aa0b8', en_progreso: '#013551', hecho: '#2e8b4e' };
 
 // ─── Presupuestos ─────────────────────────────────────────────
 // Ventas NO tiene acceso a presupuestos
@@ -171,11 +171,11 @@ export const ESTADOS_PPTO_COLORS = {
   borrador:           '#8aa0b8',
   revision_mel:       '#7c3aed',
   aprobacion_majo:    '#d97706',
-  enviado_cliente:    '#0d3b5e',
-  aprobado:           '#3dbfb8',
+  enviado_cliente:    '#013551',
+  aprobado:           '#F39524',
   pendiente_facturar: '#e8a020',
   facturado:          '#2e8b4e',
-  cancelado:          '#c8264a',
+  cancelado:          '#C3114D',
 };
 
 // Botón de flujo en vista previa
@@ -211,7 +211,7 @@ export const ESTADOS_BRIEF_LABELS = {
 export const ESTADOS_BRIEF_COLORS = {
   pendiente:   '#8aa0b8',
   en_progreso: '#e8a020',
-  con_cambios: '#c8264a',
+  con_cambios: '#C3114D',
   entregado:   '#2e8b4e',
 };
 
@@ -224,9 +224,9 @@ export const ESTADOS_PROPUESTA_LABELS = {
 };
 export const ESTADOS_PROPUESTA_COLORS = {
   borrador:  '#8aa0b8',
-  enviada:   '#0d3b5e',
+  enviada:   '#013551',
   aprobada:  '#2e8b4e',
-  rechazada: '#c8264a',
+  rechazada: '#C3114D',
 };
 
 // ─── Fee y BCO por cliente ────────────────────────────────────

@@ -17,7 +17,7 @@ const lbl = { fontSize:12, fontWeight:500, color:'#666', textTransform:'uppercas
 function StatusChip({ estado }) {
   const color = ESTADOS_PROPUESTA_COLORS[estado] || '#888';
   const label = ESTADOS_PROPUESTA_LABELS[estado] || estado;
-  const bgs = { '#8aa0b8':'#eef2f7', '#0d3b5e':'#e8f0f8', '#2e8b4e':'#e8f5ee', '#c8264a':'#fde8ec' };
+  const bgs = { '#8aa0b8':'#eef2f7', '#013551':'#e8f0f8', '#2e8b4e':'#e8f5ee', '#C3114D':'#fde8ec' };
   const bg = bgs[color] || '#f3f4f6';
   return <span style={{ fontSize:11, padding:'2px 9px', borderRadius:999, fontWeight:500, background:bg, color }}>{label}</span>;
 }
@@ -40,7 +40,7 @@ function Modal({ open, onClose, title, children, footer }) {
 
 function Btn({ onClick, variant='primary', size='md', disabled, children }) {
   const base = { display:'inline-flex', alignItems:'center', gap:6, borderRadius:9, fontFamily:'inherit', fontWeight:500, cursor:disabled?'not-allowed':'pointer', border:'1px solid transparent', transition:'all .15s', opacity:disabled?.6:1 };
-  const variants = { primary:{ background:'#0d3b5e', color:'#fff' }, secondary:{ background:'#fff', color:'#333', borderColor:'#ddd' } };
+  const variants = { primary:{ background:'#013551', color:'#fff' }, secondary:{ background:'#fff', color:'#333', borderColor:'#ddd' } };
   const sizes = { sm:{ padding:'5px 12px', fontSize:12 }, md:{ padding:'8px 16px', fontSize:13 }, xs:{ padding:'3px 9px', fontSize:11 } };
   return <button onClick={onClick} disabled={disabled} style={{...base,...variants[variant],...sizes[size]}}>{children}</button>;
 }

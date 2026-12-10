@@ -61,11 +61,11 @@ export function generatePdfClienteHTML(ppto, logoUrlOverride, mostrarSeparados=t
   // Single header row for all items
   const tableHeader = `
     <tr style="background:#e8f0f8;">
-      <th style="padding:7px 14px;text-align:left;color:#0d3b5e;font-size:10px;text-transform:uppercase;letter-spacing:1px;width:45%;">Ítem</th>
-      <th style="padding:7px 8px;text-align:center;color:#0d3b5e;font-size:10px;text-transform:uppercase;letter-spacing:1px;">Cant.</th>
-      <th style="padding:7px 8px;text-align:center;color:#0d3b5e;font-size:10px;text-transform:uppercase;letter-spacing:1px;">Días</th>
-      <th style="padding:7px 8px;text-align:right;color:#0d3b5e;font-size:10px;text-transform:uppercase;letter-spacing:1px;">P. Unit.</th>
-      <th style="padding:7px 14px;text-align:right;color:#0d3b5e;font-size:10px;text-transform:uppercase;letter-spacing:1px;">Total</th>
+      <th style="padding:7px 14px;text-align:left;color:#013551;font-size:10px;text-transform:uppercase;letter-spacing:1px;width:45%;">Ítem</th>
+      <th style="padding:7px 8px;text-align:center;color:#013551;font-size:10px;text-transform:uppercase;letter-spacing:1px;">Cant.</th>
+      <th style="padding:7px 8px;text-align:center;color:#013551;font-size:10px;text-transform:uppercase;letter-spacing:1px;">Días</th>
+      <th style="padding:7px 8px;text-align:right;color:#013551;font-size:10px;text-transform:uppercase;letter-spacing:1px;">P. Unit.</th>
+      <th style="padding:7px 14px;text-align:right;color:#013551;font-size:10px;text-transform:uppercase;letter-spacing:1px;">Total</th>
     </tr>`;
 
   const renderItemRow = (it, i) => {
@@ -96,7 +96,7 @@ export function generatePdfClienteHTML(ppto, logoUrlOverride, mostrarSeparados=t
       const spTotalFinal = spTotalConFee + spIva;
       const spHeader = sp.nombre ? `<tr><td colspan="5" style="background:#5b21b6;color:#fff;padding:9px 14px;font-size:12px;font-weight:700;letter-spacing:0.5px;">📦 ${sp.nombre}${!sp.incluir?' (no incluido en total general)':''}</td></tr>` : '';
       const spRows = sp.grupos.map(({subcat, items:gItems}) => {
-        const sr = `<tr><td colspan="5" style="background:#0d3b5e;color:#fff;padding:6px 14px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;">${subcat}</td></tr>`;
+        const sr = `<tr><td colspan="5" style="background:#013551;color:#fff;padding:6px 14px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;">${subcat}</td></tr>`;
         return sr + gItems.map(renderItemRow).join('');
       }).join('');
       const spFeeStr = (ppto.fee_agencia||0)>0
@@ -117,7 +117,7 @@ export function generatePdfClienteHTML(ppto, logoUrlOverride, mostrarSeparados=t
       ? groupBySubcat(subpptosVisibles.flatMap(sp=>{const r=[];sp.grupos.forEach(g=>{r.push({_type:'subcat',subcategoria:g.subcat});g.items.forEach(it=>r.push(it));});return r;}))
       : groups;
     itemRows = groupsFiltrados.map(({ subcat, items:gItems }) => {
-      const subcatRow = `<tr><td colspan="5" style="background:#0d3b5e;color:#fff;padding:6px 14px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;">${subcat}</td></tr>`;
+      const subcatRow = `<tr><td colspan="5" style="background:#013551;color:#fff;padding:6px 14px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;">${subcat}</td></tr>`;
       return subcatRow + gItems.map(renderItemRow).join('');
     }).join('');
   }
@@ -140,14 +140,14 @@ export function generatePdfClienteHTML(ppto, logoUrlOverride, mostrarSeparados=t
   ];
   const galeriaImagenesBlock = fotosGaleria.length > 0 ? `
   <div style="margin:0 36px 20px;">
-    <div style="background:#0d3b5e;color:#fff;padding:10px 16px;border-radius:8px 8px 0 0;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">
+    <div style="background:#013551;color:#fff;padding:10px 16px;border-radius:8px 8px 0 0;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">
       📸 Imágenes de referencia
     </div>
     <div style="border:1px solid #dde6ef;border-top:none;border-radius:0 0 8px 8px;padding:20px;display:flex;flex-wrap:wrap;gap:20px;">
       ${fotosGaleria.map(f => `
         <div style="width:230px;text-align:center;">
           <img src="${f.url}" style="width:230px;height:230px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid #dde6ef;display:block;" />
-          <div style="margin-top:6px;font-size:11px;font-weight:600;color:#0d3b5e;">${f.nombre}</div>
+          <div style="margin-top:6px;font-size:11px;font-weight:600;color:#013551;">${f.nombre}</div>
         </div>`).join('')}
     </div>
   </div>` : '';
@@ -163,8 +163,8 @@ export function generatePdfClienteHTML(ppto, logoUrlOverride, mostrarSeparados=t
     ['Correo',  ppto.ejecutivo_email],
   ].filter(([,v]) => v).map(([l,v]) => `
     <div>
-      <div style="font-size:9px;color:#3dbfb8;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px;">${l}</div>
-      <div style="font-size:13px;font-weight:700;color:#0d3b5e;">${v}</div>
+      <div style="font-size:9px;color:#F39524;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px;">${l}</div>
+      <div style="font-size:13px;font-weight:700;color:#013551;">${v}</div>
     </div>`).join('');
 
   return `<!DOCTYPE html>
@@ -183,27 +183,27 @@ export function generatePdfClienteHTML(ppto, logoUrlOverride, mostrarSeparados=t
 </head>
 <body style="padding:0;">
 <button class="no-print" onclick="window.print()"
-  style="position:fixed;top:16px;right:16px;background:#c8264a;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer;z-index:999;">
+  style="position:fixed;top:16px;right:16px;background:#C3114D;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer;z-index:999;">
   ⬇ Descargar PDF
 </button>
 <div style="max-width:800px;margin:0 auto;padding:0;">
   <!-- HEADER -->
-  <div style="background:#0d3b5e;padding:22px 36px;display:flex;justify-content:space-between;align-items:center;">
-    <div style="background:#0d3b5e;">${logoTag}</div>
+  <div style="background:#013551;padding:22px 36px;display:flex;justify-content:space-between;align-items:center;">
+    <div style="background:#013551;">${logoTag}</div>
     <div style="text-align:right;">
-      <div style="color:#3dbfb8;font-size:9px;letter-spacing:2px;font-weight:700;text-transform:uppercase;margin-bottom:5px;">Propuesta Comercial</div>
+      <div style="color:#F39524;font-size:9px;letter-spacing:2px;font-weight:700;text-transform:uppercase;margin-bottom:5px;">Propuesta Comercial</div>
       <div style="color:#fff;font-size:11px;font-weight:700;font-family:monospace;">${ppto.nomenclatura || ''}</div>
       <div style="color:#8ab4d4;font-size:11px;margin-top:4px;">Guayaquil, ${fmtDate(new Date().toISOString().slice(0,10))}</div>
     </div>
   </div>
-  <div style="background:#c8264a;height:3px;"></div>
+  <div style="background:#C3114D;height:3px;"></div>
   <!-- INFO EVENTO -->
   <div style="padding:18px 36px 14px;background:#f8fafc;border-bottom:1px solid #dde6ef;">
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;">${infoFields}</div>
   </div>
   <!-- ITEMS — una sola tabla continua -->
   <div style="padding:18px 36px 0;">
-    <div style="font-size:9px;color:#c8264a;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">Detalle de Servicios</div>
+    <div style="font-size:9px;color:#C3114D;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">Detalle de Servicios</div>
     <table style="width:100%;border-collapse:collapse;font-size:12px;">
       <thead>${tableHeader}</thead>
       <tbody>${itemRows}</tbody>
@@ -219,23 +219,23 @@ export function generatePdfClienteHTML(ppto, logoUrlOverride, mostrarSeparados=t
         </div>
         ${feeRow}
         <div style="display:flex;justify-content:space-between;padding:8px 16px;border-bottom:1px solid #dde6ef;background:#f0f4f8;">
-          <span style="font-size:13px;color:#0d3b5e;font-weight:700;">Subtotal sin IVA</span>
-          <span style="font-size:13px;color:#0d3b5e;font-weight:700;">${fmt(totales.totalSinIva)}</span>
+          <span style="font-size:13px;color:#013551;font-weight:700;">Subtotal sin IVA</span>
+          <span style="font-size:13px;color:#013551;font-weight:700;">${fmt(totales.totalSinIva)}</span>
         </div>
         <div style="display:flex;justify-content:space-between;padding:7px 16px;border-bottom:1px solid #dde6ef;">
           <span style="font-size:12px;color:#6b7a99;">IVA 15%</span>
           <span style="font-size:12px;font-weight:600;">${fmt(totales.iva15)}</span>
         </div>
-        <div style="display:flex;justify-content:space-between;padding:11px 16px;background:#0d3b5e;">
+        <div style="display:flex;justify-content:space-between;padding:11px 16px;background:#013551;">
           <span style="font-size:14px;color:#fff;font-weight:700;">TOTAL</span>
-          <span style="font-size:16px;color:#3dbfb8;font-weight:700;">${fmt(totales.totalConIva)}</span>
+          <span style="font-size:16px;color:#F39524;font-weight:700;">${fmt(totales.totalConIva)}</span>
         </div>
       </div>
     </div>
   </div>
   ${ppto.notas ? `
-  <div style="margin:0 36px 20px;background:#f0f7ff;border-left:3px solid #3dbfb8;padding:12px 16px;border-radius:0 4px 4px 0;">
-    <div style="font-size:9px;color:#3dbfb8;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;">Nota</div>
+  <div style="margin:0 36px 20px;background:#f0f7ff;border-left:3px solid #F39524;padding:12px 16px;border-radius:0 4px 4px 0;">
+    <div style="font-size:9px;color:#F39524;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;">Nota</div>
     <div style="font-size:12px;color:#1a1a2e;line-height:1.6;">${ppto.notas}</div>
   </div>` : ''}
 
@@ -298,8 +298,8 @@ export function generatePdfClienteHTML(ppto, logoUrlOverride, mostrarSeparados=t
     </div>
   </div>
   <!-- FOOTER -->
-  <div style="background:#0d3b5e;padding:12px 36px;display:flex;justify-content:center;align-items:center;margin-top:8px;">
-    <div style="font-size:10px;color:#3dbfb8;letter-spacing:1px;font-style:italic;">"Donde la estrategia se convierte en experiencia."</div>
+  <div style="background:#013551;padding:12px 36px;display:flex;justify-content:center;align-items:center;margin-top:8px;">
+    <div style="font-size:10px;color:#F39524;letter-spacing:1px;font-style:italic;">"Donde la estrategia se convierte en experiencia."</div>
   </div>
 </div>
 </body>
@@ -310,7 +310,7 @@ export function generatePdfFinancieroHTML(ppto, logoUrlOverride) {
   const totales = calcPpto(ppto);
   const t = totales; // alias used in template
   const rebateRow = ppto.apply_rebate
-    ? '<tr><td colspan="8" style="padding:6px 10px;font-size:11px;color:#c8264a;font-weight:600;">Rebate ' + (ppto.rebate_pct??0) + '% — comisión al cliente (resta utilidad)</td><td colspan="6" style="padding:6px 10px;text-align:right;color:#c8264a;font-weight:700;">-' + fmt(t.rebate) + '</td></tr>'
+    ? '<tr><td colspan="8" style="padding:6px 10px;font-size:11px;color:#C3114D;font-weight:600;">Rebate ' + (ppto.rebate_pct??0) + '% — comisión al cliente (resta utilidad)</td><td colspan="6" style="padding:6px 10px;text-align:right;color:#C3114D;font-weight:700;">-' + fmt(t.rebate) + '</td></tr>'
     : '';
   const allItems = ppto.items || [];
   const tieneSubpptos = haySubpptos(allItems);
@@ -342,13 +342,13 @@ export function generatePdfFinancieroHTML(ppto, logoUrlOverride) {
     ['Correo',    ppto.ejecutivo_email],
   ].filter(([,v]) => v).map(([l,v]) => `
     <div>
-      <div style="font-size:9px;color:#3dbfb8;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:2px;">${l}</div>
-      <div style="font-size:12px;font-weight:700;color:#0d3b5e;">${v}</div>
+      <div style="font-size:9px;color:#F39524;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:2px;">${l}</div>
+      <div style="font-size:12px;font-weight:700;color:#013551;">${v}</div>
     </div>`).join('');
 
   // Columnas: Ítem | Detalle | Cant | Días | C.Unit | C.Total | P.Unit | P.Total | Margen Cot. | Proveedor | #Fact | C.Real Unit | C.Real Total | Ahorro | Margen Real
   const tableHeader = `
-    <tr style="background:#0d3b5e;color:#fff;">
+    <tr style="background:#013551;color:#fff;">
       <th style="padding:6px 10px;text-align:left;font-size:9px;text-transform:uppercase;letter-spacing:1px;width:18%;">Ítem / Detalle</th>
       <th style="padding:6px 5px;text-align:center;font-size:9px;text-transform:uppercase;">Cant</th>
       <th style="padding:6px 5px;text-align:center;font-size:9px;text-transform:uppercase;">Días</th>
@@ -383,9 +383,9 @@ export function generatePdfFinancieroHTML(ppto, logoUrlOverride) {
         <td style="padding:6px 5px;text-align:center;">${c.cantidad}</td>
         <td style="padding:6px 5px;text-align:center;">${c.dias}</td>
         <td style="padding:6px 5px;text-align:right;color:#8b1a1a;">${fmt(c.costoUnit)}</td>
-        <td style="padding:6px 5px;text-align:right;color:#8b1a1a;font-weight:600;">${fmt(c.costoTotalConAdicionales)}${c.excedeAsignacionProveedores ? '<div style="font-size:8px;font-weight:700;color:#c8264a;">⚠ asignado ' + fmt(c.costoAsignadoProveedores) + '</div>' : ''}</td>
-        <td style="padding:6px 5px;text-align:right;color:#0d3b5e;">${fmt(c.precioU)}</td>
-        <td style="padding:6px 5px;text-align:right;color:#0d3b5e;font-weight:600;">${fmt(c.precio)}</td>
+        <td style="padding:6px 5px;text-align:right;color:#8b1a1a;font-weight:600;">${fmt(c.costoTotalConAdicionales)}${c.excedeAsignacionProveedores ? '<div style="font-size:8px;font-weight:700;color:#C3114D;">⚠ asignado ' + fmt(c.costoAsignadoProveedores) + '</div>' : ''}</td>
+        <td style="padding:6px 5px;text-align:right;color:#013551;">${fmt(c.precioU)}</td>
+        <td style="padding:6px 5px;text-align:right;color:#013551;font-weight:600;">${fmt(c.precio)}</td>
         <td style="padding:6px 5px;text-align:right;font-weight:600;color:${(c.precio-c.costoTotalConAdicionales)>=0?'#1a6e3e':'#8b1a1a'};">${fmt(c.precio-c.costoTotalConAdicionales)}<div style="font-size:8px;">(${c.margenPct.toFixed(1)}%)</div></td>
         <td style="padding:6px 8px;font-size:9px;color:#5a7a9a;">${listaProv[0]?.razon_social||''}${tieneAdicionales ? ' <span style="color:#c2410c;font-weight:700;">+' + (listaProv.length-1) + '</span>' : ''}</td>
         <td style="padding:6px 8px;font-size:9px;color:#5a7a9a;">${listaProv[0]?.factura||''}</td>
@@ -447,23 +447,23 @@ export function generatePdfFinancieroHTML(ppto, logoUrlOverride) {
 </head>
 <body>
 <button class="no-print" onclick="window.print()"
-  style="position:fixed;top:16px;right:16px;background:#0d3b5e;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer;z-index:999;">
+  style="position:fixed;top:16px;right:16px;background:#013551;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer;z-index:999;">
   ⬇ Descargar PDF Financiero
 </button>
 <div style="max-width:1100px;margin:0 auto;padding:0;">
   <!-- HEADER -->
-  <div style="background:#0d3b5e;padding:16px 28px;display:flex;justify-content:space-between;align-items:center;">
-    <div style="background:#0d3b5e;">${logoTag}</div>
+  <div style="background:#013551;padding:16px 28px;display:flex;justify-content:space-between;align-items:center;">
+    <div style="background:#013551;">${logoTag}</div>
     <div style="text-align:center;">
-      <div style="color:#c8264a;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;">Presupuesto Financiero — USO INTERNO</div>
+      <div style="color:#C3114D;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;">Presupuesto Financiero — USO INTERNO</div>
     </div>
     <div style="text-align:right;">
-      <div style="color:#3dbfb8;font-size:9px;letter-spacing:2px;font-weight:700;text-transform:uppercase;margin-bottom:3px;">Código</div>
+      <div style="color:#F39524;font-size:9px;letter-spacing:2px;font-weight:700;text-transform:uppercase;margin-bottom:3px;">Código</div>
       <div style="color:#fff;font-size:10px;font-weight:700;font-family:monospace;">${ppto.nomenclatura || ''}</div>
       <div style="color:#8ab4d4;font-size:10px;margin-top:2px;">${fmtDate(new Date().toISOString().slice(0,10))}</div>
     </div>
   </div>
-  <div style="background:#c8264a;height:3px;"></div>
+  <div style="background:#C3114D;height:3px;"></div>
 
   <!-- INFO -->
   <div style="padding:12px 28px;background:#f8fafc;border-bottom:1px solid #dde6ef;">
@@ -476,7 +476,7 @@ export function generatePdfFinancieroHTML(ppto, logoUrlOverride) {
     <span style="font-size:9px;color:#8b1a1a;">■ Costo proveedor</span>
     <span style="font-size:9px;color:#7a5500;">■ OH+BCO</span>
     <span style="font-size:9px;color:#5a2a7e;">■ Total costo</span>
-    <span style="font-size:9px;color:#0d3b5e;">■ Precio cliente</span>
+    <span style="font-size:9px;color:#013551;">■ Precio cliente</span>
     <span style="font-size:9px;color:#1a6e3e;">■ Costo real / Ahorro</span>
   </div>
 
@@ -487,11 +487,11 @@ export function generatePdfFinancieroHTML(ppto, logoUrlOverride) {
       <tbody>
         ${itemRows}
         <!-- TOTALES -->
-        <tr style="background:#f0f4f8;border-top:2px solid #0d3b5e;">
-          <td colspan="4" style="padding:8px 10px;font-weight:700;font-size:11px;color:#0d3b5e;">TOTALES</td>
+        <tr style="background:#f0f4f8;border-top:2px solid #013551;">
+          <td colspan="4" style="padding:8px 10px;font-weight:700;font-size:11px;color:#013551;">TOTALES</td>
           <td style="padding:8px 5px;text-align:right;font-weight:700;color:#8b1a1a;">${fmt(t.subtotalCosto)}</td>
           <td style="padding:8px 5px;"></td>
-          <td style="padding:8px 5px;text-align:right;font-weight:700;color:#0d3b5e;">${fmt(t.subtotalPrecio)}</td>
+          <td style="padding:8px 5px;text-align:right;font-weight:700;color:#013551;">${fmt(t.subtotalPrecio)}</td>
           <td style="padding:8px 5px;text-align:right;font-weight:700;color:${t.margenTotal>=0?'#1a6e3e':'#8b1a1a'};">${fmt(t.margenTotal)}</td>
           <td colspan="2" style="padding:8px 5px;"></td>
           <td style="padding:8px 5px;text-align:right;font-weight:700;color:#1a6e3e;">${t.subtotalCostoReal > 0 ? fmt(t.subtotalCostoReal) : '—'}</td>
@@ -500,8 +500,8 @@ export function generatePdfFinancieroHTML(ppto, logoUrlOverride) {
         </tr>
         ${rebateRow}
         <!-- 3 TIPOS DE MARGEN -->
-        <tr style="background:#eef4fb;">
-          <td colspan="6" style="padding:8px 10px;font-size:11px;color:#0d3b5e;font-weight:600;">Margen cotizado (sin fee)</td>
+        <tr style="background:#e8eff4;">
+          <td colspan="6" style="padding:8px 10px;font-size:11px;color:#013551;font-weight:600;">Margen cotizado (sin fee)</td>
           <td colspan="8" style="padding:8px 10px;text-align:right;font-weight:700;color:${(t.subtotalPrecio-t.subtotalCosto)>=0?'#1a6e3e':'#8b1a1a'};">
             ${fmt(t.subtotalPrecio - t.subtotalCosto)} (${t.subtotalPrecio>0?(((t.subtotalPrecio-t.subtotalCosto)/t.subtotalPrecio)*100).toFixed(1):'0.0'}%)
           </td>
@@ -512,9 +512,9 @@ export function generatePdfFinancieroHTML(ppto, logoUrlOverride) {
             ${t.subtotalCostoReal > 0 ? fmt(t.subtotalPrecio - t.subtotalCostoReal)+' ('+(((t.subtotalPrecio-t.subtotalCostoReal)/t.subtotalPrecio)*100).toFixed(1)+'%)' : '— (sin costo real ingresado)'}
           </td>
         </tr>
-        <tr style="background:#0d3b5e;">
-          <td colspan="6" style="padding:8px 10px;font-size:11px;color:#3dbfb8;font-weight:700;">Margen incl. fee' + (ppto.apply_rebate ? ' menos Rebate ' + (ppto.rebate_pct??0) + '%' : '') + '</td>
-          <td colspan="8" style="padding:8px 10px;text-align:right;font-weight:700;color:#3dbfb8;font-size:13px;">
+        <tr style="background:#013551;">
+          <td colspan="6" style="padding:8px 10px;font-size:11px;color:#F39524;font-weight:700;">Margen incl. fee' + (ppto.apply_rebate ? ' menos Rebate ' + (ppto.rebate_pct??0) + '%' : '') + '</td>
+          <td colspan="8" style="padding:8px 10px;text-align:right;font-weight:700;color:#F39524;font-size:13px;">
             ${fmt(t.totalSinIva - t.subtotalCosto - (ppto.apply_rebate ? t.rebate : 0))} (${((t.totalSinIva - t.subtotalCosto - (ppto.apply_rebate ? t.rebate : 0)) / (t.totalSinIva||1) * 100).toFixed(1)}%)
           </td>
         </tr>
@@ -548,11 +548,11 @@ export function generatePdfFinancieroHTML(ppto, logoUrlOverride) {
     <div style="border:1px solid #dde6ef;border-radius:6px;overflow:hidden;">
       <div style="background:#1a1a2e;color:#fff;padding:7px 14px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Resumen precio cliente</div>
       ${[
-        ['Subtotal servicios', fmt(t.subtotalPrecio), '#0d3b5e'],
-        [`Fee agencia ${ppto.fee_agencia??0}%`, fmt(t.feeAgencia), '#0d3b5e'],
-        ['Subtotal sin IVA', fmt(t.totalSinIva), '#0d3b5e'],
+        ['Subtotal servicios', fmt(t.subtotalPrecio), '#013551'],
+        [`Fee agencia ${ppto.fee_agencia??0}%`, fmt(t.feeAgencia), '#013551'],
+        ['Subtotal sin IVA', fmt(t.totalSinIva), '#013551'],
         ['IVA 15%', fmt(t.iva15), '#555'],
-        ['TOTAL CON IVA', fmt(t.totalConIva), '#0d3b5e'],
+        ['TOTAL CON IVA', fmt(t.totalConIva), '#013551'],
         ['─── Rentabilidad ───', '', '#888'],
         ['Margen cotizado', `${fmt(t.margenTotal)} (${t.margenPct.toFixed(1)}%)`, t.margenTotal>=0?'#1a6e3e':'#8b1a1a'],
         ...(ppto.apply_rebate ? [
@@ -560,22 +560,22 @@ export function generatePdfFinancieroHTML(ppto, logoUrlOverride) {
           ['Utilidad con rebate', `${fmt(t.utilidadConRebate)} (${t.utilidadConRebatePct.toFixed(1)}%)`, '#7a5500'],
         ] : []),
       ].map(([l,v,col]) => `
-        <div style="display:flex;justify-content:space-between;padding:6px 14px;border-bottom:1px solid #eee;${l==='TOTAL CON IVA'?'background:#0d3b5e;':''}">
+        <div style="display:flex;justify-content:space-between;padding:6px 14px;border-bottom:1px solid #eee;${l==='TOTAL CON IVA'?'background:#013551;':''}">
           <span style="font-size:11px;color:${l==='TOTAL CON IVA'?'#fff':'#666'};">${l}</span>
-          <span style="font-size:${l==='TOTAL CON IVA'?'13':'11'}px;font-weight:700;color:${l==='TOTAL CON IVA'?'#3dbfb8':col||'#1a1a2e'};">${v}</span>
+          <span style="font-size:${l==='TOTAL CON IVA'?'13':'11'}px;font-weight:700;color:${l==='TOTAL CON IVA'?'#F39524':col||'#1a1a2e'};">${v}</span>
         </div>`).join('')}
     </div>
   </div>
 
   ${ppto.notas ? `
-  <div style="margin:0 28px 16px;background:#f0f7ff;border-left:3px solid #3dbfb8;padding:10px 14px;border-radius:0 4px 4px 0;">
-    <div style="font-size:9px;color:#3dbfb8;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px;">Nota</div>
+  <div style="margin:0 28px 16px;background:#f0f7ff;border-left:3px solid #F39524;padding:10px 14px;border-radius:0 4px 4px 0;">
+    <div style="font-size:9px;color:#F39524;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px;">Nota</div>
     <div style="font-size:11px;color:#1a1a2e;line-height:1.5;">${ppto.notas}</div>
   </div>` : ''}
 
-  <div style="background:#0d3b5e;padding:10px 28px;display:flex;justify-content:space-between;align-items:center;">
+  <div style="background:#013551;padding:10px 28px;display:flex;justify-content:space-between;align-items:center;">
     <div style="font-size:9px;color:#8ab4d4;">DOCUMENTO DE USO INTERNO — MATILDA EVENT DESIGNERS</div>
-    <div style="font-size:9px;color:#3dbfb8;font-style:italic;">"Donde la estrategia se convierte en experiencia."</div>
+    <div style="font-size:9px;color:#F39524;font-style:italic;">"Donde la estrategia se convierte en experiencia."</div>
   </div>
 </div>
 </body>

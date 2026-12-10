@@ -19,24 +19,24 @@ export function generateActaPdfHTML(acta) {
     'body { font-family:Arial,sans-serif; background:#fff; color:#1a1a2e; font-size:13px; }' +
     '@media print { body{-webkit-print-color-adjust:exact;print-color-adjust:exact;} .no-print{display:none;} @page{size:A4;margin:14mm;} }' +
     '</style></head><body>' +
-    '<button class="no-print" onclick="window.print()" style="position:fixed;top:16px;right:16px;background:#0d3b5e;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer;z-index:999;">⬇ Descargar PDF</button>' +
+    '<button class="no-print" onclick="window.print()" style="position:fixed;top:16px;right:16px;background:#013551;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer;z-index:999;">⬇ Descargar PDF</button>' +
     '<div style="max-width:760px;margin:0 auto;">' +
-      '<div style="background:#0d3b5e;padding:18px 28px;display:flex;justify-content:space-between;align-items:center;">' +
+      '<div style="background:#013551;padding:18px 28px;display:flex;justify-content:space-between;align-items:center;">' +
         '<img src="' + LOGO_ACTA_B64 + '" style="height:150px;object-fit:contain;" alt="Matilda Event Designers"/>' +
         '<div style="text-align:right;color:#fff;">' +
           '<div style="font-size:18px;font-weight:800;letter-spacing:1px;">ACTA DE ENTREGA</div>' +
           (acta.estado === 'firmada'
-            ? '<div style="font-size:11px;color:#3dbfb8;margin-top:4px;">✓ Firmada el ' + fechaFirma + '</div>'
+            ? '<div style="font-size:11px;color:#F39524;margin-top:4px;">✓ Firmada el ' + fechaFirma + '</div>'
             : '<div style="font-size:11px;color:#ffb74d;margin-top:4px;">Pendiente de firma</div>') +
         '</div>' +
       '</div>' +
-      '<div style="height:3px;background:#c8264a;"></div>' +
+      '<div style="height:3px;background:#C3114D;"></div>' +
 
       '<div style="padding:24px 28px;background:#f8fafc;display:grid;grid-template-columns:1fr 1fr;gap:16px;">' +
         '<div><div style="font-size:10px;color:#0d6e69;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Evento</div>' +
-          '<div style="font-size:15px;font-weight:700;color:#0d3b5e;margin-top:2px;">' + (acta.evento_nombre||acta.presupuesto_nombre||'—') + '</div></div>' +
+          '<div style="font-size:15px;font-weight:700;color:#013551;margin-top:2px;">' + (acta.evento_nombre||acta.presupuesto_nombre||'—') + '</div></div>' +
         '<div><div style="font-size:10px;color:#0d6e69;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Cliente</div>' +
-          '<div style="font-size:15px;font-weight:700;color:#0d3b5e;margin-top:2px;">' + (acta.cliente_nombre||'—') + '</div></div>' +
+          '<div style="font-size:15px;font-weight:700;color:#013551;margin-top:2px;">' + (acta.cliente_nombre||'—') + '</div></div>' +
         '<div><div style="font-size:10px;color:#0d6e69;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Fecha del evento</div>' +
           '<div style="font-size:13px;color:#333;margin-top:2px;">' + (acta.fecha_evento||'—') + '</div></div>' +
         '<div><div style="font-size:10px;color:#0d6e69;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Lugar</div>' +
@@ -48,13 +48,13 @@ export function generateActaPdfHTML(acta) {
       '</div>' +
 
       '<div style="padding:20px 28px;">' +
-        '<div style="font-size:12px;font-weight:700;color:#0d3b5e;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Listado de lo entregado</div>' +
+        '<div style="font-size:12px;font-weight:700;color:#013551;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Listado de lo entregado</div>' +
         '<div style="border:1px solid #e8e8e8;border-radius:8px;padding:10px 14px;background:#fafbfc;">' + listadoHtml + '</div>' +
       '</div>' +
 
       (fotosHtml ? (
         '<div style="padding:0 28px 20px;">' +
-          '<div style="font-size:12px;font-weight:700;color:#0d3b5e;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Fotos de la entrega</div>' +
+          '<div style="font-size:12px;font-weight:700;color:#013551;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Fotos de la entrega</div>' +
           '<div style="display:flex;flex-wrap:wrap;gap:10px;">' + fotosHtml + '</div>' +
         '</div>'
       ) : '') +
@@ -65,19 +65,19 @@ export function generateActaPdfHTML(acta) {
           (acta.firma_entrega_url
             ? '<img src="' + acta.firma_entrega_url + '" style="width:100%;max-height:90px;object-fit:contain;border-bottom:1px solid #999;padding-bottom:6px;"/>'
             : '<div style="height:90px;border-bottom:1px solid #999;"></div>') +
-          '<div style="font-size:13px;font-weight:700;color:#0d3b5e;margin-top:8px;">' + (acta.persona_entrega||'—') + '</div>' +
+          '<div style="font-size:13px;font-weight:700;color:#013551;margin-top:8px;">' + (acta.persona_entrega||'—') + '</div>' +
         '</div>' +
         '<div style="text-align:center;">' +
           '<div style="font-size:11px;color:#000;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Recibe</div>' +
           (acta.firma_recibe_url
             ? '<img src="' + acta.firma_recibe_url + '" style="width:100%;max-height:90px;object-fit:contain;border-bottom:1px solid #999;padding-bottom:6px;"/>'
             : '<div style="height:90px;border-bottom:1px solid #999;"></div>') +
-          '<div style="font-size:13px;font-weight:700;color:#0d3b5e;margin-top:8px;">' + (acta.persona_recibe||'—') + '</div>' +
+          '<div style="font-size:13px;font-weight:700;color:#013551;margin-top:8px;">' + (acta.persona_recibe||'—') + '</div>' +
         '</div>' +
       '</div>' +
 
-      '<div style="background:#0d3b5e;padding:10px 28px;text-align:center;">' +
-        '<span style="color:#3dbfb8;font-size:10px;font-style:italic;">"Donde la estrategia se convierte en experiencia."</span>' +
+      '<div style="background:#013551;padding:10px 28px;text-align:center;">' +
+        '<span style="color:#F39524;font-size:10px;font-style:italic;">"Donde la estrategia se convierte en experiencia."</span>' +
       '</div>' +
     '</div>' +
     '</body></html>';

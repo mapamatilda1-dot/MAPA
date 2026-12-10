@@ -28,12 +28,12 @@ function getNotifTypes(email, role) {
 
 // ── Estilos por tipo ───────────────────────────────────────────
 const TYPE_STYLE = {
-  brief:        { icon: '📋', color: '#0d3b5e', bg: '#eef4fb', label: 'Brief nuevo' },
-  solicitud:    { icon: '💰', color: '#c8264a', bg: '#fff0f3', label: 'Solicitud de dinero' },
+  brief:        { icon: '📋', color: '#013551', bg: '#e8eff4', label: 'Brief nuevo' },
+  solicitud:    { icon: '💰', color: '#C3114D', bg: '#fff0f3', label: 'Solicitud de dinero' },
   sol_aprobada: { icon: '✅', color: '#2e8b4e', bg: '#edf7ed', label: 'Solicitud aprobada' },
   presupuesto:  { icon: '📊', color: '#7c3aed', bg: '#f5f3ff', label: 'Presupuesto' },
-  liquidacion:  { icon: '🧾', color: '#c8264a', bg: '#fff0f3', label: 'Liquidación' },
-  tarea:        { icon: '🗂️', color: '#0d3b5e', bg: '#eef4fb', label: 'Tarea asignada' },
+  liquidacion:  { icon: '🧾', color: '#C3114D', bg: '#fff0f3', label: 'Liquidación' },
+  tarea:        { icon: '🗂️', color: '#013551', bg: '#e8eff4', label: 'Tarea asignada' },
 };
 
 function timeAgo(dateStr) {
@@ -349,7 +349,7 @@ export default function Notificaciones({ userEmail, userRole, onNavigate }) {
     <div style={{maxWidth:780,margin:'0 auto',padding:'24px 16px'}}>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:24}}>
         <div>
-          <h2 style={{fontSize:22,fontWeight:800,color:'#0d3b5e',margin:0}}>🔔 Notificaciones</h2>
+          <h2 style={{fontSize:22,fontWeight:800,color:'#013551',margin:0,borderLeft:'4px solid #F39524', paddingLeft:10}}>Notificaciones</h2>
           <div style={{fontSize:13,color:'#8aa0b8',marginTop:4}}>
             Últimos 7 días · {pendientes.length} pendiente{pendientes.length!==1?'s':''}
           </div>
@@ -362,7 +362,7 @@ export default function Notificaciones({ userEmail, userRole, onNavigate }) {
       {pendientes.length === 0 && (
         <div style={{textAlign:'center',padding:'48px 24px',background:'#f8fafc',borderRadius:12,border:'1px solid #dde6ef',color:'#8aa0b8'}}>
           <div style={{fontSize:40,marginBottom:12}}>✅</div>
-          <div style={{fontSize:15,fontWeight:600,color:'#0d3b5e',marginBottom:6}}>Todo al día</div>
+          <div style={{fontSize:15,fontWeight:600,color:'#013551',marginBottom:6}}>Todo al día</div>
           <div style={{fontSize:13}}>No hay notificaciones pendientes</div>
         </div>
       )}
@@ -389,7 +389,7 @@ export default function Notificaciones({ userEmail, userRole, onNavigate }) {
 }
 
 function NotifCard({ n, done, onGestionar, onNavigate }) {
-  const t = n.typeStyle || { icon: '🔔', color: '#0d3b5e', bg: '#eef4fb' };
+  const t = n.typeStyle || { icon: '🔔', color: '#013551', bg: '#e8eff4' };
   return (
     <div style={{
       display:'flex',alignItems:'center',gap:12,
@@ -406,7 +406,7 @@ function NotifCard({ n, done, onGestionar, onNavigate }) {
         fontSize:done?14:18,
       }}>{t.icon}</div>
       <div style={{flex:1,minWidth:0}}>
-        <div style={{fontSize:done?12:14,fontWeight:done?500:700,color:done?'#888':'#0d3b5e',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>
+        <div style={{fontSize:done?12:14,fontWeight:done?500:700,color:done?'#888':'#013551',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>
           {n.titulo}
         </div>
         {n.subtitulo&&!done&&(
@@ -422,7 +422,7 @@ function NotifCard({ n, done, onGestionar, onNavigate }) {
           </button>
         )}
         <button onClick={()=>onGestionar(n.key)}
-          style={{padding:'5px 10px',borderRadius:7,border:'1px solid '+(done?'#ddd':'#e0e8f0'),background:done?'#f0f0f0':'#fff',color:done?'#888':'#0d3b5e',cursor:'pointer',fontFamily:'inherit',fontSize:11,whiteSpace:'nowrap'}}>
+          style={{padding:'5px 10px',borderRadius:7,border:'1px solid '+(done?'#ddd':'#e0e8f0'),background:done?'#f0f0f0':'#fff',color:done?'#888':'#013551',cursor:'pointer',fontFamily:'inherit',fontSize:11,whiteSpace:'nowrap'}}>
           {done?'↩ Restaurar':'✓ Gestionado'}
         </button>
       </div>
