@@ -5,6 +5,7 @@ import Login from './components/Login';
 import CRM from './components/CRM';
 import Briefs from './components/Briefs';
 import Propuestas from './components/Propuestas';
+import BuscadorGlobal from './components/BuscadorGlobal';
 import Trafico from './components/Trafico';
 import Calendario from './components/Calendario';
 import Presupuestos from './components/Presupuestos';
@@ -94,6 +95,7 @@ export default function App() {
   const [loading, setLoading]   = useState(true);
   const [activeTab, setActiveTab] = useState(null);
   const [pptoInicial, setPptoInicial] = useState(null);
+  const [abrir, setAbrir] = useState(null); // {tab,id,texto} desde el buscador global
   const [liqInicial, setLiqInicial]   = useState(null); // desde el botón "Liquidar" de una solicitud
 
   useEffect(() => {
@@ -154,6 +156,8 @@ export default function App() {
   // Contratos: solo admin y financiero (la base de datos también lo hace cumplir)
   const tabs     = [...getNavTabs(role), ...(['admin', 'financiero'].includes(role) ? ['contratos'] : [])];
 
+  function irDesdeBuscador(r) { setAbrir({ ...r, n: Date.now() }); setActiveTab(r.tab); }
+
   async function logout() {
     await supabase.auth.signOut();
   }
@@ -162,13 +166,13 @@ export default function App() {
     switch (activeTab) {
       case 'notificaciones':   return <Notificaciones userEmail={email} userRole={role} onNavigate={({tab, id}) => { if(id && tab==='presupuestos') setPptoInicial(id); setActiveTab(tab); }}/>;
       case 'crm':              return <CRM userRole={role} />;
-      case 'briefs':           return <Briefs userRole={role} userEmail={email} />;
+      case 'briefs':           return <Briefs userRole={role} userEmail={email} abrirId={abrir?.tab==='briefs'?abrir.id:null} onAbierto={()=>setAbrir(null)} />;
       case 'propuestas':       return <Propuestas userRole={role} userEmail={email} />;
       case 'trafico':          return <Trafico userRole={role} userEmail={email} />;
       case 'proformas':        return <Proformas userRole={role} userEmail={email} />;
-      case 'presupuestos':     return <Presupuestos userRole={role} userEmail={email} logoUrl={null} onNavigate={(tab,pptoId)=>{if(pptoId)setPptoInicial(pptoId);setActiveTab(tab);}} />;
-      case 'solicitudes':      return <Solicitudes userRole={role} userEmail={email} userName={email.split('@')[0]} presupuesto_id_inicial={pptoInicial} onClearPptoInicial={()=>setPptoInicial(null)} onLiquidar={x=>{setLiqInicial(x);setActiveTab('liquidaciones');}}/>;
-      case 'contratos':        return <Contratos userRole={role} userEmail={email} />;
+      case 'presupuestos':     return <Presupuestos userRole={role} userEmail={email} logoUrl={null} abrirId={abrir?.tab==='presupuestos'?abrir.id:null} onAbierto={()=>setAbrir(null)} onNavigate={(tab,pptoId)=>{if(pptoId)setPptoInicial(pptoId);setActiveTab(tab);}} />;
+      case 'solicitudes':      return <Solicitudes userRole={role} userEmail={email} userName={email.split('@')[0]} busquedaInicial={abrir?.tab==='solicitudes'?abrir.texto:null} onBusquedaUsada={()=>setAbrir(null)} presupuesto_id_inicial={pptoInicial} onClearPptoInicial={()=>setPptoInicial(null)} onLiquidar={x=>{setLiqInicial(x);setActiveTab('liquidaciones');}}/>;
+      case 'contratos':        return <Contratos userRole={role} userEmail={email} abrirId={abrir?.tab==='contratos'?abrir.id:null} onAbierto={()=>setAbrir(null)} />;
       case 'liquidaciones':    return <LiquidacionesTab userRole={role} userEmail={email} inicial={liqInicial} onClearInicial={()=>setLiqInicial(null)} />;
       case 'actas':            return <ActasEntrega userEmail={email} />;
       case 'scouting':         return <ScoutingTab userEmail={email} />;
@@ -197,6 +201,8 @@ export default function App() {
             <div style={{ fontSize: 10, letterSpacing: '.14em', color: '#F39524' }}>EVENT DESIGNERS</div>
           </div>
         </div>
+
+        <BuscadorGlobal role={role} email={email} tabs={tabs} onIr={irDesdeBuscador} />
 
         {/* Rol badge */}
         <div style={{

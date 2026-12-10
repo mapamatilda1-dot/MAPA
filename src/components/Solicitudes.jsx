@@ -618,12 +618,14 @@ function GrupoPpto({ grupo, codigos, liqOk, liqMap, canLiquidar, onLiquidar, can
 }
 
 // ── Componente principal ──────────────────────────────────────
-export default function Solicitudes({ userRole, userEmail, userName, presupuesto_id_inicial, onClearPptoInicial, onLiquidar }) {
+export default function Solicitudes({ userRole, userEmail, userName, presupuesto_id_inicial, onClearPptoInicial, onLiquidar, busquedaInicial, onBusquedaUsada }) {
   const [solicitudes, setSolicitudes]   = useState([]);
   const [presupuestos, setPresupuestos] = useState([]);
   const [loading, setLoading]           = useState(true);
   const [editing, setEditing]           = useState(null);
   const [filtro, setFiltro]             = useState('todos');
+  const [busca, setBusca]               = useState(busquedaInicial || '');
+  useEffect(() => { if (busquedaInicial) { setBusca(busquedaInicial); setFiltro('todos'); if (onBusquedaUsada) onBusquedaUsada(); } }, [busquedaInicial]);
   const [toast, setToast]               = useState('');
   const [rechazarModal, setRechazarModal] = useState(null);
   const [motivoRechazo, setMotivoRechazo] = useState('');
@@ -768,7 +770,8 @@ export default function Solicitudes({ userRole, userEmail, userName, presupuesto
     showToast('Solicitud rechazada · se avisó a quien la pidió');
   }
 
-  const filtered = solicitudes.filter(s=>filtro==='todos'||(filtro==='sin_liquidar'?(s.estado==='pagado'&&liqEstadoDe(s.id,liqMap)==='sin'):s.estado===filtro));
+  const bq = busca.trim().toLowerCase();
+  const filtered = solicitudes.filter(s=>!bq || [s.presupuesto_nombre, s.cliente_nombre, codigos.get(String(s.id)), s.codigo].some(v=>String(v||'').toLowerCase().includes(bq))).filter(s=>filtro==='todos'||(filtro==='sin_liquidar'?(s.estado==='pagado'&&liqEstadoDe(s.id,liqMap)==='sin'):s.estado===filtro));
 
   if(loading) return <div style={{padding:'2rem',textAlign:'center',color:'#888'}}>Cargando...</div>;
 
@@ -792,6 +795,7 @@ export default function Solicitudes({ userRole, userEmail, userName, presupuesto
     <div>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:16,flexWrap:'wrap',gap:8}}>
         <h2 style={{fontSize:18,fontWeight:700,color:'#013551',borderLeft:'4px solid #F39524',paddingLeft:10}}>Solicitudes de valores</h2>
+        <input value={busca} onChange={e=>setBusca(e.target.value)} placeholder="Buscar por N.º, presupuesto o cliente…" style={{marginLeft:'auto',width:240,padding:'6px 12px',border:'1px solid #c8d8e8',borderRadius:20,fontSize:13,fontFamily:'inherit',outline:'none'}}/>
         {canCreate && <Btn onClick={()=>setEditing('new')}>+ Nueva solicitud</Btn>}
       </div>
 

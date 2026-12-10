@@ -70,7 +70,7 @@ function Barra({ pct, alerta }) {
   );
 }
 
-export default function Contratos({ userRole, userEmail }) {
+export default function Contratos({ userRole, userEmail, abrirId, onAbierto }) {
   const permitido = ['admin', 'financiero'].includes(userRole);
   const [contratos, setContratos] = useState([]);
   const [rubros, setRubros] = useState([]);
@@ -88,6 +88,7 @@ export default function Contratos({ userRole, userEmail }) {
   function avisar(m) { setToast(m); setTimeout(() => setToast(''), 3500); }
 
   useEffect(() => { if (permitido) cargar(); }, []);
+  useEffect(() => { if (abrirId && !loading) { setSelId(abrirId); if (onAbierto) onAbierto(); } }, [abrirId, loading]);
 
   async function cargar() {
     setLoading(true); setErrCarga('');

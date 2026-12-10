@@ -43,7 +43,7 @@ function GrupoCliente({ cliente, pptos, PptoCard }) {
   );
 }
 
-export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate }) {
+export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate, abrirId, onAbierto }) {
   const [pptos, setPptos]         = useState([]);
   const [categorias, setCats]     = useState([]);
   const [clientes, setClis]       = useState([]);
@@ -73,6 +73,14 @@ export default function Presupuestos({ userRole, userEmail, logoUrl, onNavigate 
   // (categorías, clientes, config…) se cargan UNA vez: antes se volvían a pedir tras cada cambio.
   useEffect(() => { fetchPptos(); }, [soloMios, filtroAnio]);
   useEffect(() => { cargarReferencias(); }, []);
+  // Desde el buscador global: abre ese presupuesto directamente (sin importar el año de la lista)
+  useEffect(() => {
+    if (!abrirId) return;
+    supabase.from('presupuestos').select('*').eq('id', abrirId).single().then(r => {
+      if (r.data) setPopupPpto(r.data); else showToast('No se encontró ese presupuesto');
+      if (onAbierto) onAbierto();
+    });
+  }, [abrirId]);
 
   // Contratos activos (solo admin/financiero) para asignar el presupuesto a un contrato
   const [contratosLista, setContratosLista] = useState([]);

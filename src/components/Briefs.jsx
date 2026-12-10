@@ -298,7 +298,7 @@ function BriefForm({ clientes, ejecutivos, onSave, onCancel, initial = {}, isEdi
 // ══════════════════════════════════════════════════════════════
 // COMPONENTE PRINCIPAL BRIEFS
 // ══════════════════════════════════════════════════════════════
-export default function Briefs({ userRole, userEmail }) {
+export default function Briefs({ userRole, userEmail, abrirId, onAbierto }) {
   const [briefs, setBriefs]         = useState([]);
   const [clientes, setClientes]     = useState([]);
   const [ejecutivos, setEjecutivos] = useState([]);
@@ -324,6 +324,14 @@ export default function Briefs({ userRole, userEmail }) {
   const canDelete = canDeleteBrief(userRole);
 
   useEffect(() => { loadAll(); }, []);
+
+  // Desde el buscador global: abre ese brief
+  useEffect(() => {
+    if (!abrirId || loading) return;
+    const b = briefs.find(x => x.id === abrirId);
+    if (b) { setDetailBrief(b); setDetailTab('info'); setView('detail'); }
+    if (onAbierto) onAbierto();
+  }, [abrirId, loading]);
 
   async function loadAll() {
     setLoading(true);
