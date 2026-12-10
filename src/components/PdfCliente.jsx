@@ -513,7 +513,7 @@ export function generatePdfFinancieroHTML(ppto, logoUrlOverride) {
           </td>
         </tr>
         <tr style="background:#013551;">
-          <td colspan="6" style="padding:8px 10px;font-size:11px;color:#F39524;font-weight:700;">Margen incl. fee' + (ppto.apply_rebate ? ' menos Rebate ' + (ppto.rebate_pct??0) + '%' : '') + '</td>
+          <td colspan="6" style="padding:8px 10px;font-size:11px;color:#F39524;font-weight:700;">Margen incl. fee${ppto.apply_rebate ? ' menos Rebate ' + (ppto.rebate_pct??0) + '%' : ''}</td>
           <td colspan="8" style="padding:8px 10px;text-align:right;font-weight:700;color:#F39524;font-size:13px;">
             ${fmt(t.totalSinIva - t.subtotalCosto - (ppto.apply_rebate ? t.rebate : 0))} (${((t.totalSinIva - t.subtotalCosto - (ppto.apply_rebate ? t.rebate : 0)) / (t.totalSinIva||1) * 100).toFixed(1)}%)
           </td>
