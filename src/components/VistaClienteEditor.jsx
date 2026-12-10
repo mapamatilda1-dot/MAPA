@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { calcItem, fmt } from '../calc';
 
 // Vista del cliente: lo que se imprime en el PDF del cliente puede diferir de los ítems reales.
@@ -7,7 +7,8 @@ const nuevoId = () => (typeof crypto !== 'undefined' && crypto.randomUUID) ? cry
 const r2 = n => Math.round(Number(n || 0) * 100) / 100;
 const totalLinea = l => calcItem({ cantidad: l.cantidad, dias: l.dias, precio_unit: l.precio_unit }).precio;
 
-const COLS = '26px minmax(220px,1fr) 118px 62px 62px 96px 100px 56px';
+const COLS = '26px minmax(220px,1fr) 62px 62px 96px 100px 56px';
+const norm = t => String(t || '').trim().toLowerCase().replace(/\s+/g, ' ');
 
 export default function VistaClienteEditor({ p, setP }) {
   const lineas = p.items_cliente || [];
@@ -17,6 +18,24 @@ export default function VistaClienteEditor({ p, setP }) {
   const porId = Object.fromEntries(reales.map(it => [it.id, it]));
   const totalReal = it => calcItem(it).precio;
   const originalDe = l => r2((l.origen || []).reduce((a, id) => a + (porId[id] ? totalReal(porId[id]) : 0), 0));
+  // Vistas guardadas antes de existir 'origen': enlazarlas con los ítems reales por nombre (o por posición)
+  useEffect(() => {
+    if (!lineas.some(l => !Array.isArray(l.origen))) return;
+    const libres = new Set(reales.map(it => it.id));
+    const ya = new Set(lineas.flatMap(l => l.origen || []));
+    ya.forEach(id => libres.delete(id));
+    let out = lineas.map(l => {
+      if (Array.isArray(l.origen)) return l;
+      const m = reales.find(it => libres.has(it.id) && norm(it.item) === norm(l.item));
+      if (m) { libres.delete(m.id); return { ...l, origen: [m.id] }; }
+      return l;
+    });
+    if (lineas.length === reales.length) {
+      out = out.map((l, i) => { if (Array.isArray(l.origen)) return l; const it = reales[i]; if (it && libres.has(it.id)) { libres.delete(it.id); return { ...l, origen: [it.id] }; } return l; });
+    }
+    out = out.map(l => Array.isArray(l.origen) ? l : { ...l, origen: [] });
+    setP(prev => ({ ...prev, items_cliente: out }));
+  }, [lineas.length, reales.length]);
   const usados = new Set(lineas.flatMap(l => l.origen || []));
   const sinLinea = reales.filter(it => !usados.has(it.id));
 
@@ -82,7 +101,7 @@ export default function VistaClienteEditor({ p, setP }) {
     <div style={{ overflowX: 'auto' }}>
       <div style={{ minWidth: 820 }}>
         <div style={{ background: '#e8eff4', border: '1px solid #c8d8e8', borderRadius: 10, padding: '10px 14px', marginBottom: 10, fontSize: 12, color: '#013551', lineHeight: 1.5 }}>
-          <b>Vista del cliente.</b> A la izquierda del valor nuevo ves siempre el <b>valor original</b> (solo lo ves tú, no sale en el PDF). Edita nombre, descripción, cantidad, días o precio del lado derecho. Los ítems reales no cambian.
+          <b>Vista del cliente.</b> Debajo de cada ítem ves en gris su <b>valor original</b> (cantidad, precio unitario y total; solo lo ves tú, no sale en el PDF). Lo que editas arriba es lo que verá el cliente. Los ítems reales no cambian.
         </div>
 
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginBottom: 10 }}>
@@ -113,7 +132,6 @@ export default function VistaClienteEditor({ p, setP }) {
           <div style={{ display: 'grid', gridTemplateColumns: COLS, gap: 8, padding: '0 8px 4px', fontSize: 10, fontWeight: 700, letterSpacing: .4, textTransform: 'uppercase' }}>
             <span />
             <span style={{ color: '#013551' }}>Lo que verá el cliente</span>
-            <span style={{ ...gris, textAlign: 'right' }}>Original (interno)</span>
             <span style={{ color: '#013551' }}>Cant.</span>
             <span style={{ color: '#013551' }}>Días</span>
             <span style={{ color: '#013551' }}>P. unit. nuevo</span>
@@ -137,16 +155,13 @@ export default function VistaClienteEditor({ p, setP }) {
               {sec.filas.map(i => {
                 const l = lineas[i]; const o = originalDe(l); const t = totalLinea(l); const d = r2(t - o);
                 return (
-                  <div key={l.id} style={{ display: 'grid', gridTemplateColumns: COLS, gap: 8, padding: '8px', borderTop: '1px solid #eef2f6', alignItems: 'start', background: sel.has(l.id) ? '#fdeef3' : '#fff' }}>
+                  <div key={l.id} style={{ borderTop: '1px solid #eef2f6', background: sel.has(l.id) ? '#fdeef3' : '#fff' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: COLS, gap: 8, padding: '8px 8px 4px', alignItems: 'start' }}>
                     <input type="checkbox" style={{ marginTop: 8 }} checked={sel.has(l.id)} onChange={e => setSel(prev => { const n = new Set(prev); e.target.checked ? n.add(l.id) : n.delete(l.id); return n; })} />
                     <div>
                       <input value={l.item || ''} onChange={e => upd(l.id, 'item', e.target.value)} placeholder="Nombre que verá el cliente" style={{ ...inp, fontWeight: 700, marginBottom: 4 }} />
                       <textarea value={l.detalle || ''} onChange={e => upd(l.id, 'detalle', e.target.value)} placeholder="Descripción (opcional)" rows={2} style={{ ...inp, resize: 'vertical' }} />
                       {(l.origen || []).length > 1 && <div style={{ fontSize: 10, color: '#8a97a5', marginTop: 3 }}>Une {(l.origen || []).length} ítems originales</div>}
-                    </div>
-                    <div style={{ textAlign: 'right', paddingTop: 5, background: '#f4f6f8', borderRadius: 6, padding: '5px 8px', minHeight: 30 }}>
-                      <div style={{ fontSize: 14, fontWeight: 700, ...gris }}>{(l.origen || []).length ? fmt(o) : '—'}</div>
-                      {(l.origen || []).length === 1 && porId[l.origen[0]] && (() => { const c = calcItem(porId[l.origen[0]]); return <div style={{ fontSize: 10, ...gris }}>{c.cantidad}×{c.dias}d × {fmt(c.precioU)}</div>; })()}
                     </div>
                     <input type="number" value={l.cantidad ?? ''} onChange={e => upd(l.id, 'cantidad', num(e.target.value))} style={inp} />
                     <input type="number" value={l.dias ?? ''} onChange={e => upd(l.id, 'dias', num(e.target.value))} style={inp} />
@@ -162,6 +177,18 @@ export default function VistaClienteEditor({ p, setP }) {
                       </div>
                       <button type="button" onClick={() => quitar(l.id)} style={{ border: 'none', background: 'none', cursor: 'pointer', color: '#C3114D', fontWeight: 700 }}>✕</button>
                     </div>
+                  </div>
+                  {(l.origen || []).map(oid => { const it = porId[oid]; if (!it) return null; const c = calcItem(it); return (
+                    <div key={oid} style={{ display: 'grid', gridTemplateColumns: COLS, gap: 8, padding: '3px 8px', margin: '0 8px 4px', background: '#eef1f4', borderRadius: 6, alignItems: 'center', fontSize: 12, ...gris }}>
+                      <span />
+                      <span style={{ fontWeight: 600 }}>Original · {it.item || 'sin nombre'}</span>
+                      <span style={{ padding: '0 7px' }}>{c.cantidad}</span>
+                      <span style={{ padding: '0 7px' }}>{c.dias}</span>
+                      <span style={{ padding: '0 7px' }}>{fmt(c.precioU)}</span>
+                      <span style={{ textAlign: 'right', fontWeight: 700 }}>{fmt(c.precio)}</span>
+                      <span />
+                    </div>); })}
+                  <div style={{ height: 4 }} />
                   </div>
                 );
               })}
