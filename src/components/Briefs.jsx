@@ -494,6 +494,16 @@ export default function Briefs({ userRole, userEmail }) {
       <div style={{ display:'flex', alignItems:'center', gap:10, marginBottom:'1rem', flexWrap:'wrap' }}>
         <div style={{ fontSize:16, fontWeight:500, flex:1 }}>{editBrief ? 'Editar proyecto' : 'Nuevo proyecto'}</div>
         {editBrief && (
+          <button type="button" onClick={() => {
+              const w = window.open('', '_blank');
+              if (!w) { alert('El navegador bloqueó la ventana emergente. Permítela para ver el PDF.'); return; }
+              w.document.write(generatePdfBriefHTML({ ...editBrief })); w.document.close();
+            }}
+            style={{ padding:'7px 14px', borderRadius:8, border:'1.5px solid #013551', background:'#fff', color:'#013551', fontWeight:600, fontSize:13, cursor:'pointer' }}>
+            📄 Descargar PDF
+          </button>
+        )}
+        {editBrief && (
           <button type="button" title="Guarda primero los cambios y luego pulsa este botón para avisar al equipo por correo"
             onClick={async () => {
               const cambio = window.prompt('¿Qué cambió? (opcional, saldrá en el correo)', '');
@@ -592,12 +602,12 @@ export default function Briefs({ userRole, userEmail }) {
                     {b.link_canva && (
                       <a href={b.link_canva} target="_blank" rel="noreferrer" style={{ fontSize:12, color:'#7c3aed', textDecoration:'none' }}>◈ Ver Canva ↗</a>
                     )}
-                    <span style={{ fontSize:12, color:'#C3114D', cursor:'pointer', fontWeight:500 }} onClick={()=>{
+                    <span style={{ fontSize:12, color:'#C3114D', cursor:'pointer', fontWeight:700, border:'1px solid #C3114D', borderRadius:6, padding:'1px 8px' }} onClick={()=>{
                       const html = generatePdfBriefHTML(b);
                       const w = window.open('', '_blank');
                       if (!w) { alert('El navegador bloqueó la ventana emergente. Permitila para ver el PDF.'); return; }
                       w.document.write(html); w.document.close();
-                    }}>📄 PDF</span>
+                    }}>📄 Descargar PDF</span>
                     <span style={{ fontSize:12, color:'#7c3aed', cursor:'pointer', fontWeight:500 }} onClick={()=>setExpedienteId(b.id)}>📁 Ver expediente</span>
                   </div>
                 </div>
