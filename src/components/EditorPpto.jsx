@@ -3,7 +3,8 @@ import { supabase } from '../lib/supabase';
 
 import { S, Label, Badge, Toast, Modal } from '../styles.jsx';
 import { calcItem, calcPpto, genNomenclatura, extraerNumeroNomenclatura, proveedoresDe, fmt, fmtPct, fmtDate } from '../calc';
-import { generatePdfClienteHTML, generatePdfFinancieroHTML, generateExcelFinancieroData } from './PdfCliente';
+import { generatePdfClienteHTML, generatePdfFinancieroHTML, generateExcelFinancieroData, itemsDesdeVistaCliente, usaVistaCliente } from './PdfCliente';
+import VistaClienteEditor from './VistaClienteEditor';
 import AlcanceTab from './AlcanceTab';
 import InformeEditor from './InformeEditor';
 import {
@@ -1088,7 +1089,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #F3952
 
       {/* Tabs */}
       <div style={{display:'flex',gap:4,marginBottom:16,borderBottom:'2px solid #dde6ef',paddingBottom:0}}>
-        {[['info','📋 Info'],['items','📦 Ítems'],['totales','💰 Totales'],...(['aprobado','pendiente_facturar','facturado'].includes(p.estado)?[['alcance','➕ Alcance']]:[] ),['vista','👁 Vista previa']].map(([k,l])=>(
+        {[['info','📋 Info'],['items','📦 Ítems'],['totales','💰 Totales'],['vistacli','🧾 Vista cliente'],...(['aprobado','pendiente_facturar','facturado'].includes(p.estado)?[['alcance','➕ Alcance']]:[] ),['vista','👁 Vista previa']].map(([k,l])=>(
           <button key={k} onClick={()=>setTab(k)} style={{
             padding:'8px 16px',border:'none',cursor:'pointer',fontSize:13,background:'none',
             borderBottom:tab===k?'2px solid #C3114D':'2px solid transparent',
@@ -1873,6 +1874,8 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #F3952
         </div>
       )}
 
+      {tab==='vistacli'&&<VistaClienteEditor p={p} setP={setP} />}
+
       {tab==='alcance'&&(
         <AlcanceTab
           presupuestoId={p.id}
@@ -1944,7 +1947,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #F3952
           {!previewMode&&<div style={S.empty}>Selecciona una vista arriba para previsualizar</div>}
           {previewMode&&(()=>{
             // Agrupar con soporte de subpresupuestos
-            const allItems = p.items||[];
+            const allItems = (previewMode!=='financiero' && usaVistaCliente(p)) ? itemsDesdeVistaCliente(p.items_cliente) : (p.items||[]);
             const tieneSubpptos = allItems.some(it=>it._type==='subppto');
 
             // Build subpptos structure

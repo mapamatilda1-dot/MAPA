@@ -9,6 +9,21 @@ function renderDetalle(text) {
     .replace(/\n/g, '<br/>');
 }
 
+// Vista del cliente: líneas propias (nombre, descripción, cantidad, días, precio) que reemplazan a los ítems en el PDF del cliente.
+// Los ítems reales (con proveedores y costos) no se tocan. Devuelve una lista con el mismo formato que `items`.
+export function itemsDesdeVistaCliente(lineas) {
+  const out = []; let ultima = null;
+  (lineas || []).forEach((l, i) => {
+    const sc = (l.subcategoria || 'Servicios').trim() || 'Servicios';
+    if (sc !== ultima) { out.push({ _type: 'subcat', id: 'vc-sc-' + i, subcategoria: sc }); ultima = sc; }
+    out.push({ id: l.id || ('vc-' + i), item: l.item || '', detalle: l.detalle || '', cantidad: l.cantidad ?? 1, dias: l.dias ?? 1, precio_unit: l.precio_unit ?? 0, costo_unit: 0, oh_pct: 0, bco_pct: 0 });
+  });
+  return out;
+}
+export function usaVistaCliente(ppto) {
+  return !!(ppto && ppto.usar_vista_cliente && Array.isArray(ppto.items_cliente) && ppto.items_cliente.length > 0);
+}
+
 function groupBySubcat(items) {
   const groups = [];
   let current = null;
@@ -50,8 +65,9 @@ const haySubpptos = (items) => items.some(it=>it._type==='subppto');
 
 export function generatePdfClienteHTML(ppto, logoUrlOverride, mostrarSeparados=true) {
   const totales = calcPpto(ppto);
-  const items = ppto.items || [];
-  const tieneSubpptos = haySubpptos(items);
+  const vistaCli = usaVistaCliente(ppto);
+  const items = vistaCli ? itemsDesdeVistaCliente(ppto.items_cliente) : (ppto.items || []);
+  const tieneSubpptos = vistaCli ? false : haySubpptos(items);
   const groups  = groupBySubcat(items);
   const subpptos = groupBySubppto(items);
   // Use uploaded logo from admin, or fall back to embedded logo
@@ -132,7 +148,7 @@ export function generatePdfClienteHTML(ppto, logoUrlOverride, mostrarSeparados=t
   // en vez de una miniatura chica dentro de cada fila (se ve mejor y no
   // desarma el ancho de la tabla).
   const fotosGaleria = [
-    ...items.filter(it => it._type !== 'subcat' && it._type !== 'subppto' && it.foto_referencia)
+    ...(ppto.items || []).filter(it => it._type !== 'subcat' && it._type !== 'subppto' && it.foto_referencia)
       .map(it => ({ nombre: it.item || '', url: it.foto_referencia })),
     ...(ppto.opciones_adicionales||[]).flatMap(op => (op.items||[])
       .filter(it => it.imagen_url)
