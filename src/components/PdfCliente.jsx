@@ -172,13 +172,13 @@ export function generatePdfClienteHTML(ppto, logoUrlOverride, mostrarSeparados=t
     ['Fecha evento',   fmtDate(ppto.fecha_evento)],
     ['Lugar',   ppto.lugar],
     ['PAX',     ppto.personas ? ppto.personas + ' personas' : ''],
-    ['Días',    ppto.dias_evento ? ppto.dias_evento + ' días' : ''],
+    ['Días',    ppto.dias_evento ? ppto.dias_evento + (Number(ppto.dias_evento)===1 ? ' día' : ' días') : ''],
     ['Ejecutivo', ppto.ejecutivo_nombre],
     ['Correo',  ppto.ejecutivo_email],
   ].filter(([,v]) => v).map(([l,v]) => `
     <div>
-      <div style="font-size:9px;color:#F39524;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px;">${l}</div>
-      <div style="font-size:13px;font-weight:700;color:#013551;">${v}</div>
+      <div style="font-size:9px;color:#F39524;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:4px;">${l}</div>
+      <div style="font-size:12.5px;font-weight:600;color:#013551;line-height:1.35;">${v}</div>
     </div>`).join('');
 
   return `<!DOCTYPE html>
@@ -213,7 +213,7 @@ export function generatePdfClienteHTML(ppto, logoUrlOverride, mostrarSeparados=t
       </div>
     </div>
     <div style="border-top:1px solid rgba(255,255,255,.25);margin-top:18px;padding-top:10px;text-align:right;">
-      <div style="color:#9fb8cb;font-size:10px;font-weight:500;letter-spacing:1px;text-transform:uppercase;">${ppto.nomenclatura || ''}</div>
+      <div style="color:#9fb8cb;font-size:10px;font-weight:500;letter-spacing:1px;text-transform:uppercase;">${(String(ppto.nomenclatura || '').match(/^[A-Za-z]+-\d+/) || [ppto.nomenclatura || ''])[0]}</div>
       <div style="color:#9fb8cb;font-size:10px;font-weight:400;margin-top:3px;">Guayaquil, ${fmtDate(new Date().toISOString().slice(0,10))}</div>
     </div>
   </div>
