@@ -45,7 +45,7 @@ function Btn({ onClick, variant='primary', size='md', disabled, children }) {
   return <button onClick={onClick} disabled={disabled} style={{...base,...variants[variant],...sizes[size]}}>{children}</button>;
 }
 
-export default function Propuestas({ userRole, userEmail, briefFiltroId }) {
+export default function Propuestas({ userRole, userEmail, briefFiltroId, embedded = false }) {
   const [propuestas, setPropuestas] = useState([]);
   const [briefs, setBriefs]         = useState([]);
   const [clientes, setClientes]     = useState([]);
@@ -66,7 +66,7 @@ export default function Propuestas({ userRole, userEmail, briefFiltroId }) {
   async function loadAll() {
     setLoading(true);
     const [{ data: pr }, { data: br }, { data: cl }] = await Promise.all([
-      supabase.from('propuestas').select('*').order('created_at', { ascending: false }),
+      (briefFiltroId ? supabase.from('propuestas').select('*').eq('brief_id', briefFiltroId) : supabase.from('propuestas').select('*')).order('created_at', { ascending: false }),
       supabase.from('briefs').select('id, nombre, cliente_id, cliente_nombre, fecha_entrega').order('nombre'),
       supabase.from('clientes').select('id, nombre').eq('activo', true).order('nombre'),
     ]);
@@ -118,24 +118,24 @@ export default function Propuestas({ userRole, userEmail, briefFiltroId }) {
     .filter(p => !briefFiltroId || p.brief_id === briefFiltroId)
     .filter(p => filter === 'todos' || p.estado === filter);
 
-  if (loading) return <div style={{ padding:'2rem', textAlign:'center', color:'#888' }}>Cargando propuestas…</div>;
+  if (loading) return <div style={{ padding: embedded ? '1rem' : '2rem', textAlign:'center', color:'#888' }}>Cargando propuestas…</div>;
 
   return (
     <div>
       {/* Header */}
       <div style={{ display:'flex', gap:8, flexWrap:'wrap', alignItems:'center', marginBottom:'1.25rem' }}>
         <div style={{ display:'flex', gap:6, flex:1, flexWrap:'wrap' }}>
-          {['todos',...ESTADOS_PROPUESTA].map(f => (
+          {!embedded && ['todos',...ESTADOS_PROPUESTA].map(f => (
             <button key={f} onClick={()=>setFilter(f)} style={{ padding:'4px 12px', borderRadius:999, border:'1px solid', fontSize:12, cursor:'pointer', fontFamily:'inherit', background:filter===f?'#1a1a1a':'transparent', color:filter===f?'#fff':'#666', borderColor:filter===f?'#1a1a1a':'#ddd' }}>
               {f==='todos'?'Todas':ESTADOS_PROPUESTA_LABELS[f]||f}
             </button>
           ))}
         </div>
-        {canCreate && <Btn size="sm" onClick={()=>{ setForm({ brief_id: briefFiltroId||'', cliente_id:'', titulo:'', canva_url:'', notas:'', estado:'borrador' }); setModal('new'); }}>+ Nueva propuesta</Btn>}
+        {canCreate && <Btn size="sm" onClick={()=>{ const bf = briefs.find(b => b.id === briefFiltroId); setForm({ brief_id: briefFiltroId||'', cliente_id: bf?.cliente_id||'', titulo:'', canva_url:'', notas:'', estado:'borrador' }); setModal('new'); }}>+ Nueva propuesta</Btn>}
       </div>
 
       {/* Stats */}
-      <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:10, marginBottom:'1.25rem' }}>
+      {!embedded && <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:10, marginBottom:'1.25rem' }}>
         {ESTADOS_PROPUESTA.map(e => {
           const count = propuestas.filter(p=>p.estado===e).length;
           const color = ESTADOS_PROPUESTA_COLORS[e];
@@ -146,11 +146,11 @@ export default function Propuestas({ userRole, userEmail, briefFiltroId }) {
             </div>
           );
         })}
-      </div>
+      </div>}
 
       {/* Lista */}
       {filtered.length === 0
-        ? <div style={{ textAlign:'center', padding:'3rem', color:'#aaa', fontSize:14 }}>No hay propuestas para mostrar</div>
+        ? <div style={{ textAlign:'center', padding:'3rem', color:'#aaa', fontSize:14 }}>{embedded ? 'Este brief todavía no tiene propuestas.' : 'No hay propuestas para mostrar'}</div>
         : <div style={{ display:'flex', flexDirection:'column', gap:8 }}>
             {filtered.map(p => {
               const br = briefs.find(b => b.id === p.brief_id);

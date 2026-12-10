@@ -69,7 +69,7 @@ const NAV_GROUPS = [
   { id: 'calendario',       label: 'Calendario',     icon: '📅', tabs: ['calendario'] },
   { id: 'trafico',          label: 'Tráfico',        icon: '🗂️', tabs: ['trafico'] },
   { id: 'crm',              label: 'CRM',             icon: '◎', tabs: ['crm'] },
-  { id: 'creatividad',      label: 'Creatividad',    icon: '◈', tabs: ['briefs', 'propuestas'] },
+  { id: 'creatividad',      label: 'Creatividad',    icon: '◈', tabs: ['briefs'] },
   { id: 'produccion',       label: 'Producción',     icon: '💰', tabs: ['presupuestos', 'contratos', 'proformas', 'scouting', 'solicitudes', 'liquidaciones', 'actas'] },
   { id: 'implementaciones', label: 'Implementac.',   icon: '⚙️', tabs: ['implementaciones'] },
   { id: 'dashboard',        label: 'Dashboard',      icon: '📊', tabs: ['dashboard'] },

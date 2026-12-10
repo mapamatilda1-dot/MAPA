@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
 import { notifyBriefNuevo, notifyBriefCambio } from '../notifyHelper';
-import { canCreateBrief, canEditBrief, canDeleteBrief, ESTADOS_BRIEF, ESTADOS_BRIEF_LABELS, ESTADOS_BRIEF_COLORS } from '../roles';
+import { canViewPropuestas, canCreateBrief, canEditBrief, canDeleteBrief, ESTADOS_BRIEF, ESTADOS_BRIEF_LABELS, ESTADOS_BRIEF_COLORS } from '../roles';
 import ExpedientePanel from './ExpedientePanel';
 import ListadoProduccion from './ListadoProduccion';
+import Propuestas from './Propuestas';
 import LOGO_BASE64 from '../logoBase64';
 
 const TIPOS_EVENTO = ['Corporativo', 'Lanzamiento', 'Fiesta', 'Congreso', 'Capacitación', 'Otro'];
@@ -298,7 +299,8 @@ export default function Briefs({ userRole, userEmail }) {
   const [view, setView]             = useState('list'); // list | form | detail
   const [editBrief, setEditBrief]   = useState(null);
   const [detailBrief, setDetailBrief] = useState(null);
-  const [detailTab, setDetailTab]   = useState('info'); // info | propuestas | listado
+  const [detailTab, setDetailTab]   = useState('info'); // info | listado
+  const [propCount, setPropCount]   = useState({});
   const [detalle, setDetalle]       = useState(null);
   const [expedienteId, setExpedienteId] = useState(null);
   const [modalCambios, setModalCambios] = useState(null); // { brief, nuevoEstado }
@@ -315,11 +317,14 @@ export default function Briefs({ userRole, userEmail }) {
 
   async function loadAll() {
     setLoading(true);
-    const [{ data: br }, { data: cl }, { data: ej }] = await Promise.all([
+    const [{ data: br }, { data: cl }, { data: ej }, { data: pr }] = await Promise.all([
       supabase.from('briefs').select('*').order('created_at', { ascending: false }),
       supabase.from('clientes').select('*').eq('activo', true).order('nombre'),
       supabase.from('ejecutivos').select('*').order('nombre'),
+      supabase.from('propuestas').select('brief_id'),
     ]);
+    const cuentas = {}; (pr || []).forEach(x => { if (x.brief_id) cuentas[x.brief_id] = (cuentas[x.brief_id] || 0) + 1; });
+    setPropCount(cuentas);
     setBriefs(br || []);
     setClientes(cl || []);
     setEjecutivos(ej || []);
@@ -391,15 +396,16 @@ export default function Briefs({ userRole, userEmail }) {
     if (filter === 'vencido') return b.estado !== 'entregado' && getDays(b.fecha_entrega) < 0;
     if (filter === 'vence_pronto') { const d = getDays(b.fecha_entrega); return b.estado !== 'entregado' && d >= 0 && d <= 3; }
     return b.estado === filter;
-  }).sort((a, b) => {
-    const da = getDays(a.fecha_entrega), db = getDays(b.fecha_entrega);
-    const aV = a.estado !== 'entregado' && da < 0;
-    const bV = b.estado !== 'entregado' && db < 0;
-    if (aV && !bV) return -1; if (!aV && bV) return 1;
-    if (a.estado !== 'entregado' && b.estado === 'entregado') return -1;
-    if (a.estado === 'entregado' && b.estado !== 'entregado') return 1;
-    return da - db;
-  });
+  }).sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
+
+  // Agrupar por cliente: el cliente con el brief más reciente va primero; dentro, del más reciente al más antiguo
+  const grupos = [];
+  { const mapa = new Map();
+    filtered.forEach(b => {
+      const k = b.cliente_nombre || 'Sin cliente';
+      if (!mapa.has(k)) { const g = { cliente: k, briefs: [] }; mapa.set(k, g); grupos.push(g); }
+      mapa.get(k).briefs.push(b);
+    }); }
 
   if (loading) return <div style={{ padding:'2rem', textAlign:'center', color:'#888' }}>Cargando proyectos…</div>;
 
@@ -475,6 +481,13 @@ export default function Briefs({ userRole, userEmail }) {
                 <a href={detailBrief.link_canva} target="_blank" rel="noopener noreferrer" style={{ fontSize:13, color:'#7c3aed', wordBreak:'break-all' }}>◈ {detailBrief.link_canva}</a>
               </div>
             )}
+          </div>
+        )}
+
+        {detailTab === 'info' && canViewPropuestas(userRole) && (
+          <div style={{ background:'#fff', border:'1px solid #e8e8e8', borderRadius:12, padding:20, marginTop:14 }}>
+            <div style={{ fontSize:15, fontWeight:700, color:'#013551', borderLeft:'4px solid #F39524', paddingLeft:10, marginBottom:14 }}>Propuestas creativas</div>
+            <Propuestas embedded briefFiltroId={detailBrief.id} userRole={userRole} userEmail={userEmail} />
           </div>
         )}
 
@@ -569,7 +582,14 @@ export default function Briefs({ userRole, userEmail }) {
       {/* Lista */}
       <div style={{ display:'flex', flexDirection:'column', gap:8 }}>
         {filtered.length === 0 && <div style={{ textAlign:'center', padding:'3rem', color:'#aaa', fontSize:14 }}>No hay proyectos para mostrar</div>}
-        {filtered.map(b => {
+        {grupos.map(g => (
+          <div key={g.cliente} style={{ marginBottom:6 }}>
+            <div style={{ background:'#013551', color:'#fff', padding:'9px 14px', borderRadius:'10px 10px 0 0', display:'flex', alignItems:'center', gap:10, borderBottom:'3px solid #C3114D' }}>
+              <span style={{ fontWeight:700, fontSize:14, letterSpacing:'.04em', textTransform:'uppercase' }}>{g.cliente}</span>
+              <span style={{ background:'#F39524', color:'#fff', borderRadius:99, fontSize:11, fontWeight:700, padding:'1px 9px' }}>{g.briefs.length}</span>
+            </div>
+            <div style={{ display:'flex', flexDirection:'column', gap:8, padding:'8px 0 0' }}>
+        {g.briefs.map(b => {
           const days = getDays(b.fecha_entrega);
           const borderColor = b.estado==='entregado'?'#86efac':days<0?'#fca5a5':days<=3?'#fcd34d':'#86efac';
           return (
@@ -586,7 +606,11 @@ export default function Briefs({ userRole, userEmail }) {
                   </div>
                   <div style={{ display:'flex', gap:12, flexWrap:'wrap', marginTop:5 }}>
                     {b.responsable    && <span style={{ fontSize:12, color:'#777' }}>👤 {b.responsable}</span>}
-                    {b.cliente_nombre && <span style={{ fontSize:12, color:'#777' }}>🏢 {b.cliente_nombre}</span>}
+                    {canViewPropuestas(userRole) && (
+                      <span onClick={()=>{ setDetailBrief(b); setDetailTab('info'); setView('detail'); }} style={{ fontSize:12, color:'#7c3aed', cursor:'pointer', fontWeight:600 }}>
+                        ◈ {propCount[b.id] || 0} propuesta{(propCount[b.id] || 0) === 1 ? '' : 's'}
+                      </span>
+                    )}
                     {b.fecha_entrega  && <span style={{ fontSize:12, color:'#777' }}>📅 {fmtDate(b.fecha_entrega)}</span>}
                     {b.tipo_evento    && <span style={{ fontSize:12, color:'#777' }}>🎯 {b.tipo_evento}</span>}
                     {b.pax > 0        && <span style={{ fontSize:12, color:'#777' }}>👥 {b.pax} PAX</span>}
@@ -628,6 +652,9 @@ export default function Briefs({ userRole, userEmail }) {
             </div>
           );
         })}
+            </div>
+          </div>
+        ))}
       </div>
 
       {/* Modal detalle brief */}
