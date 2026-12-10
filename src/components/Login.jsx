@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { supabase } from '../lib/supabase';
+import LOGO_BASE64 from '../logoBase64';
 
 export default function Login() {
   const [email, setEmail]       = useState('');
@@ -10,7 +11,7 @@ export default function Login() {
   async function handleLogin(e) {
     e.preventDefault();
     if (!email.trim() || !password.trim()) {
-      setError('Ingresá tu email y contraseña.');
+      setError('Ingresa tu email y contraseña.');
       return;
     }
     setLoading(true);
@@ -23,21 +24,20 @@ export default function Login() {
   return (
     <div style={{
       minHeight: '100vh', display: 'flex', alignItems: 'center',
-      justifyContent: 'center', background: '#f5f4f0',
+      justifyContent: 'center', background: '#f3f5f8',
     }}>
       <div style={{
-        background: '#fff', borderRadius: 16, padding: '2.5rem 2rem',
-        width: '100%', maxWidth: 380, boxShadow: '0 2px 16px rgba(0,0,0,0.07)',
+        background: '#fff', borderRadius: 16, overflow: 'hidden',
+        width: '100%', maxWidth: 380, boxShadow: '0 2px 16px rgba(1,53,81,0.12)',
       }}>
-        {/* Logo / Título */}
-        <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-          <div style={{
-            width: 48, height: 48, borderRadius: 12, background: '#013551',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            margin: '0 auto 12px', fontSize: 22, color: '#fff', fontWeight: 700,
-          }}>M</div>
-          <div style={{ fontSize: 20, fontWeight: 600, color: '#1a1a1a' }}>Matilda Hub</div>
-          <div style={{ fontSize: 13, color: '#888', marginTop: 4 }}>Ingresá a tu cuenta</div>
+        {/* Banda de marca */}
+        <div style={{ background: '#013551', padding: '2rem 1.5rem 1.5rem', textAlign: 'center', borderBottom: '4px solid #F39524' }}>
+          <img src={LOGO_BASE64} alt="Matilda" style={{ width: 220, maxWidth: '80%', height: 'auto', display: 'block', margin: '0 auto' }} />
+          <div style={{ fontSize: 13, letterSpacing: '.18em', color: '#F39524', marginTop: 14, fontWeight: 600 }}>MAPA</div>
+        </div>
+        <div style={{ padding: '1.75rem 2rem 2.25rem' }}>
+        <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
+          <div style={{ fontSize: 14, color: '#5a7a9a' }}>Ingresa a tu cuenta</div>
         </div>
 
         <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -87,6 +87,7 @@ export default function Login() {
             {loading ? 'Ingresando...' : 'Ingresar'}
           </button>
         </form>
+        </div>
       </div>
     </div>
   );

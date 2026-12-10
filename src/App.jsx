@@ -10,7 +10,7 @@ import Trafico from './components/Trafico';
 import Calendario from './components/Calendario';
 import Presupuestos from './components/Presupuestos';
 import Contratos from './components/Contratos';
-import LogoMatilda from './components/LogoMatilda';
+import LOGO_BASE64 from './logoBase64';
 import LiquidacionesTab from './components/LiquidacionesTab';
 import Implementaciones from './components/Implementaciones';
 import AdminPanel from './components/AdminPanel';
@@ -112,7 +112,7 @@ export default function App() {
   // Cuando cambia el usuario, setear tab inicial según su rol
   useEffect(() => {
     if (!session) { setActiveTab(null); return; }
-    const role = session.user?.user_metadata?.role || 'produccion';
+    const role = session.user?.app_metadata?.role || 'produccion';
     const userEmail = session.user?.email || '';
     const tabs = getNavTabs(role);
     if (userEmail === 'mariajose@matilda.agency') {
@@ -150,7 +150,7 @@ export default function App() {
     );
   }
 
-  const role     = session.user?.user_metadata?.role || 'produccion';
+  const role     = session.user?.app_metadata?.role || 'produccion';
   const email    = session.user?.email || '';
   const initials = email.slice(0, 2).toUpperCase();
   // Contratos: solo admin y financiero (la base de datos también lo hace cumplir)
@@ -195,11 +195,9 @@ export default function App() {
         padding: '0 1.5rem', height: 56, gap: 12,
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, flex: 1 }}>
-          <LogoMatilda height={32} />
-          <div style={{ lineHeight: 1.15 }}>
-            <div style={{ fontSize: 17, fontWeight: 500, letterSpacing: '.05em' }}>MAPA</div>
-            <div style={{ fontSize: 10, letterSpacing: '.14em', color: '#F39524' }}>EVENT DESIGNERS</div>
-          </div>
+          <img src={LOGO_BASE64} alt="Matilda Event Designers" style={{ height: 44, width: 'auto', display: 'block' }} />
+          <div style={{ width: 1, height: 28, background: 'rgba(255,255,255,.25)' }} />
+          <div style={{ fontSize: 15, fontWeight: 600, letterSpacing: '.2em', color: '#F39524' }}>MAPA</div>
         </div>
 
         <BuscadorGlobal role={role} email={email} tabs={tabs} onIr={irDesdeBuscador} />
