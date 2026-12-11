@@ -255,7 +255,7 @@ export default function AdminPanel() {
     { id:'creativo',   label:'Creativo',    desc:'Ver briefs, crear propuestas, calendario' },
     { id:'produccion', label:'Producción',  desc:'Briefs, presupuestos completos, implementaciones' },
     { id:'financiero', label:'Financiero',  desc:'Presupuestos, liquidaciones, aprobar estados' },
-    { id:'mensajero',  label:'Mensajero',   desc:'Solo la app de Gastos (fotos de comprobantes). Sin acceso a MAPA' },
+    { id:'mensajero',  label:'Mensajero',   desc:'Solo ve la captura de gastos (fotos de facturas) dentro de MAPA. Nada más' },
   ];
 
   return (

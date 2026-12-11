@@ -5,6 +5,7 @@ import { S, Label, Toast, Modal } from '../styles.jsx';
 import { fmt } from '../calc';
 import { CATS_LIQUIDACION, canEditLiq, canChangeLiqToLiquidado } from '../roles';
 import { construirCodigos, numPpto } from '../solCodigo';
+import CapturaModal from '../gastos/CapturaModal';
 
 const r2 = n => Math.round((Number(n)||0) * 100) / 100;
 const IVA_OPCIONES = [0, 5, 8, 15];
@@ -134,6 +135,7 @@ function ResumenTotales({ t, fmt }) {
 export default function Liquidaciones({ presupuestos, userRole, userEmail, inicial, onClearInicial }) {
   const [liqs, setLiqs]       = useState([]);
   const [editing, setEditing] = useState(null);
+  const [capSol, setCapSol] = useState(null); // solicitud para la que se está tomando foto de factura
   const [toast, setToast]     = useState('');
   const [saving, setSaving]   = useState(false);
   const [openLiq, setOpenLiq] = useState(null);
@@ -729,6 +731,10 @@ export default function Liquidaciones({ presupuestos, userRole, userEmail, inici
                             onClick={()=>setEditing(prev=>({...prev,gastos:[...(prev.gastos||[]),{...emptyGasto(),_solicitud_id:sol.id,_solicitud_fecha:sol.created_at?.slice(0,10)}]}))}>
                             + Agregar gasto
                           </button>
+                          <button style={{background:'#F39524',border:'none',borderRadius:6,color:'#fff',padding:'4px 10px',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:'inherit'}}
+                            onClick={()=>setCapSol({...sol,codigo:codigos.get(String(sol.id))||'',presupuesto_nombre:editing.presupuesto_nombre||'',presupuesto_id:sol.presupuesto_id||editing.presupuesto_id})}>
+                            📷 Tomar foto de factura
+                          </button>
                         </div>
                       </div>
                       {/* Ítems de esta solicitud */}
@@ -1046,6 +1052,7 @@ export default function Liquidaciones({ presupuestos, userRole, userEmail, inici
           );
         })}
       </div>
+      {capSol && <CapturaModal sol={capSol} onCerrar={()=>{setCapSol(null);traerCapturas();}} />}
       <Toast msg={toast}/>
     </div>
   );

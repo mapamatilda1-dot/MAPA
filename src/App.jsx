@@ -12,6 +12,7 @@ import Presupuestos from './components/Presupuestos';
 import Contratos from './components/Contratos';
 import LOGO_BASE64 from './logoBase64';
 import LiquidacionesTab from './components/LiquidacionesTab';
+import GastosApp from './gastos/GastosApp';
 import Implementaciones from './components/Implementaciones';
 import AdminPanel from './components/AdminPanel';
 import Proformas from './components/Proformas';
@@ -55,6 +56,7 @@ const TAB_CONFIG = {
   contratos:        { label: 'Contratos',       icon: '📑' },
   solicitudes:      { label: 'Solicitudes',     icon: '📤' },
   liquidaciones:    { label: 'Liquidaciones',   icon: '🧾' },
+  gastos:           { label: 'Gastos (fotos)',  icon: '📷' },
   calendario:       { label: 'Calendario',      icon: '📅' },
   implementaciones: { label: 'Implementac.',    icon: '⚙️' },
   actas:            { label: 'Actas entrega',   icon: '📝' },
@@ -71,7 +73,7 @@ const NAV_GROUPS = [
   { id: 'trafico',          label: 'Tráfico',        icon: '🗂️', tabs: ['trafico'] },
   { id: 'crm',              label: 'CRM',             icon: '◎', tabs: ['crm'] },
   { id: 'creatividad',      label: 'Creatividad',    icon: '◈', tabs: ['briefs'] },
-  { id: 'produccion',       label: 'Producción',     icon: '💰', tabs: ['presupuestos', 'contratos', 'proformas', 'scouting', 'solicitudes', 'liquidaciones', 'actas'] },
+  { id: 'produccion',       label: 'Producción',     icon: '💰', tabs: ['presupuestos', 'contratos', 'proformas', 'scouting', 'solicitudes', 'gastos', 'liquidaciones', 'actas'] },
   { id: 'implementaciones', label: 'Implementac.',   icon: '⚙️', tabs: ['implementaciones'] },
   { id: 'dashboard',        label: 'Dashboard',      icon: '📊', tabs: ['dashboard'] },
   { id: 'admin_panel',      label: 'Admin',          icon: '⚙', tabs: ['admin_panel'] },
@@ -137,17 +139,9 @@ export default function App() {
 
   if (!session) return <Login />;
 
-  // Mensajero: su cuenta es solo para la app Matilda · Gastos, no para MAPA
+  // Mensajero: solo ve la captura de gastos (fotos de facturas), nada más de MAPA
   if (session.user?.app_metadata?.role === 'mensajero') {
-    return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#013551', padding: 20 }}>
-        <div style={{ background: '#fff', borderRadius: 12, padding: 24, maxWidth: 380, textAlign: 'center' }}>
-          <h2 style={{ margin: '0 0 8px', color: '#013551' }}>Cuenta solo para Gastos</h2>
-          <p style={{ color: '#5a7a9a', fontSize: 14 }}>Tu usuario es para la app <b>Matilda · Gastos</b> (captura de comprobantes). No tiene acceso a MAPA.</p>
-          <button onClick={() => supabase.auth.signOut()} style={{ marginTop: 12, padding: '10px 18px', borderRadius: 8, border: 'none', background: '#C3114D', color: '#fff', fontWeight: 700, cursor: 'pointer' }}>Salir</button>
-        </div>
-      </div>
-    );
+    return <GastosApp user={session.user} onSalir={() => supabase.auth.signOut()} />;
   }
 
   const role     = session.user?.app_metadata?.role || 'produccion';
@@ -173,6 +167,7 @@ export default function App() {
       case 'presupuestos':     return <Presupuestos userRole={role} userEmail={email} logoUrl={null} abrirId={abrir?.tab==='presupuestos'?abrir.id:null} onAbierto={()=>setAbrir(null)} onNavigate={(tab,pptoId)=>{if(pptoId)setPptoInicial(pptoId);setActiveTab(tab);}} />;
       case 'solicitudes':      return <Solicitudes userRole={role} userEmail={email} userName={email.split('@')[0]} busquedaInicial={abrir?.tab==='solicitudes'?abrir.texto:null} onBusquedaUsada={()=>setAbrir(null)} presupuesto_id_inicial={pptoInicial} onClearPptoInicial={()=>setPptoInicial(null)} onLiquidar={x=>{setLiqInicial(x);setActiveTab('liquidaciones');}}/>;
       case 'contratos':        return <Contratos userRole={role} userEmail={email} abrirId={abrir?.tab==='contratos'?abrir.id:null} onAbierto={()=>setAbrir(null)} />;
+      case 'gastos':           return <GastosApp user={session.user} embebido />;
       case 'liquidaciones':    return <LiquidacionesTab userRole={role} userEmail={email} inicial={liqInicial} onClearInicial={()=>setLiqInicial(null)} />;
       case 'actas':            return <ActasEntrega userEmail={email} />;
       case 'scouting':         return <ScoutingTab userEmail={email} />;

@@ -8,7 +8,7 @@ export const ROLES = {
   creativo:   'creativo',
   produccion: 'produccion',
   financiero: 'financiero',
-  mensajero:  'mensajero', // solo la app Matilda · Gastos; sin acceso a MAPA
+  mensajero:  'mensajero', // solo la captura de gastos (fotos de facturas) dentro de MAPA
 };
 
 export const ROLES_LABELS = {
@@ -31,6 +31,7 @@ export function getNavTabs(role) {
     proformas:       ['admin', 'produccion'],
     presupuestos:    ['admin', 'produccion', 'financiero'],
     solicitudes:     ['admin', 'produccion', 'financiero'],
+    gastos:          ['admin', 'produccion', 'financiero'],
     liquidaciones:   ['admin', 'produccion', 'financiero'],
     calendario:      ['admin', 'ventas', 'creativo', 'produccion', 'financiero'],
     implementaciones:['admin', 'produccion', 'financiero'],
