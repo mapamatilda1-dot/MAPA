@@ -1,5 +1,6 @@
 import { calcItem, calcPpto, proveedoresDe, fmt, fmtDate } from '../calc';
 import LOGO_BASE64 from '../logoBase64';
+import { fotosDe } from '../fotos';
 
 // Convierte *palabra* en negrita y \n en salto de línea
 function renderDetalle(text) {
@@ -148,8 +149,8 @@ export function generatePdfClienteHTML(ppto, logoUrlOverride, mostrarSeparados=t
   // en vez de una miniatura chica dentro de cada fila (se ve mejor y no
   // desarma el ancho de la tabla).
   const fotosGaleria = [
-    ...(ppto.items || []).filter(it => it._type !== 'subcat' && it._type !== 'subppto' && it.foto_referencia)
-      .map(it => ({ nombre: it.item || '', url: it.foto_referencia })),
+    ...(ppto.items || []).filter(it => it._type !== 'subcat' && it._type !== 'subppto')
+      .flatMap(it => fotosDe(it).map(u => ({ nombre: it.item || '', url: u }))),
     ...(ppto.opciones_adicionales||[]).flatMap(op => (op.items||[])
       .filter(it => it.imagen_url)
       .map(it => ({ nombre: it.item || '', url: it.imagen_url }))),

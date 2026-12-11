@@ -5,6 +5,8 @@ import { S, Label, Badge, Toast, Modal } from '../styles.jsx';
 import { calcItem, calcPpto, genNomenclatura, extraerNumeroNomenclatura, proveedoresDe, fmt, fmtPct, fmtDate } from '../calc';
 import { generatePdfClienteHTML, generatePdfFinancieroHTML, generateExcelFinancieroData, itemsDesdeVistaCliente, usaVistaCliente } from './PdfCliente';
 import VistaClienteEditor from './VistaClienteEditor';
+import FotosItem from './FotosItem';
+import { fotosDe } from '../fotos';
 import AlcanceTab from './AlcanceTab';
 import InformeEditor from './InformeEditor';
 import {
@@ -692,6 +694,7 @@ export default function EditorPpto({ ppto, onSave, onCancel, cfg, categorias, cl
       if(it.id!==id)return it;
       if(k==='es_liquidacion'||k==='costo_aprobado')return{...it,[k]:v};
       if(k==='foto_referencia')return{...it,[k]:v};
+      if(k==='fotos')return{...it,fotos:v,foto_referencia:v[0]||null};
       if(nums.includes(k)){
         if(k==='costo_real_unit'||k==='bco_real_pct') return{...it,[k]:v===''||v===null?null:parseFloat(v)??null};
         return{...it,[k]:v===''?0:parseFloat(v)??0};
@@ -1548,24 +1551,9 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #F3952
 
                               <div style={{gridColumn:'1/-1'}}><Label>Info general</Label><input style={S.input} value={it.info||''} onChange={e=>updItem(it.id,'info',e.target.value)} onBlur={save}/></div>
 
-                              {/* Foto de referencia */}
-                              <div style={{gridColumn:'1/-1',background:'#f8fafc',borderRadius:8,padding:'10px 12px',border:'1px dashed #c8d8e8'}}>
-                                <Label>📸 Foto de referencia (aparece en PDF y vista cliente)</Label>
-                                <input type="file" accept="image/*" style={{marginTop:6,fontSize:13,display:'block'}}
-                                  onChange={async e=>{
-                                    const file=e.target.files[0];if(!file)return;
-                                    const nombreArchivo = `${crypto.randomUUID()}_${file.name}`.replace(/[^a-zA-Z0-9._-]/g,'_');
-                                    const { error } = await supabase.storage.from('fotos-referencia').upload(nombreArchivo, file);
-                                    if (error) { alert('No se pudo subir la foto: ' + error.message); return; }
-                                    const { data: urlData } = supabase.storage.from('fotos-referencia').getPublicUrl(nombreArchivo);
-                                    updItem(it.id,'foto_referencia', urlData.publicUrl);
-                                  }}/>
-                                {it.foto_referencia&&(
-                                  <div style={{marginTop:8,display:'flex',alignItems:'flex-start',gap:10}}>
-                                    <img src={it.foto_referencia} alt="ref" style={{maxHeight:80,maxWidth:120,borderRadius:4,border:'1px solid #dde6ef',objectFit:'cover'}}/>
-                                    <button style={S.btnRed} onClick={()=>updItem(it.id,'foto_referencia',null)}>✕ Quitar foto</button>
-                                  </div>
-                                )}
+                              {/* Fotos de referencia (varias) */}
+                              <div style={{gridColumn:'1/-1'}}>
+                                <FotosItem fotos={fotosDe(it)} bucket="fotos-referencia" onChange={arr=>updItem(it.id,'fotos',arr)}/>
                               </div>
 
 
@@ -1972,7 +1960,7 @@ ${p.notas?`<table><tr><td style="background:#f0f7ff;border-left:3px solid #F3952
                     <td style={{padding:'6px 10px'}}>
                       <div style={{fontWeight:600,color:'#1a1a2e'}}>{it.item}</div>
                       {it.detalle&&<div style={{fontSize:10,color:'#8aa0b8'}}>{it.detalle}</div>}
-                      {it.foto_referencia&&<img src={it.foto_referencia} alt="ref" style={{maxHeight:50,maxWidth:80,marginTop:3,borderRadius:3,objectFit:'cover'}}/>}
+                      {fotosDe(it).length>0&&<div style={{display:'flex',gap:4,flexWrap:'wrap',marginTop:3}}>{fotosDe(it).map((u,i)=><img key={i} src={u} alt="ref" style={{maxHeight:50,maxWidth:80,borderRadius:3,objectFit:'cover'}}/>)}</div>}
                     </td>
                     <td style={{padding:'6px',textAlign:'center'}}>{c.cantidad}</td>
                     <td style={{padding:'6px',textAlign:'center'}}>{c.dias}</td>

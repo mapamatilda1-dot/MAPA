@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
 import ExpedientePanel from './ExpedientePanel';
+import FotosItem from './FotosItem';
+import { fotosDe } from '../fotos';
 
 function fmt(n) { return '$' + (Number(n)||0).toLocaleString('en-US', { minimumFractionDigits:2, maximumFractionDigits:2 }); }
 function fmtDate(s) { if (!s) return '—'; const [y,m,d] = s.split('-'); return `${d}/${m}/${y}`; }
@@ -38,7 +40,6 @@ function calcOpcion(op, oh_pct, fee_agencia) {
 // ── ItemCard ──────────────────────────────────────────────────
 function ItemCard({ item, onChange, onDelete, oh_pct }) {
   const [open, setOpen] = useState(false);
-  const [uploading, setUploading] = useState(false);
   const qty=Number(item.cantidad||0), dias=Number(item.dias||1);
   const pu=Number(item.precio_unit||0), cu=Number(item.costo_unit||0);
   const bco=Number(item.bco_pct||0)/100, oh=Number(oh_pct||15)/100;
@@ -46,21 +47,11 @@ function ItemCard({ item, onChange, onDelete, oh_pct }) {
   const costoTotal=qty*dias*cu*(1+bco)*(1+oh);
   const margen=precioTotal-costoTotal;
 
-  async function handleImg(e) {
-    const file=e.target.files[0]; if(!file)return;
-    setUploading(true);
-    const name=`${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.]/g,'_')}`;
-    await supabase.storage.from('proforma-images').upload(name,file);
-    const {data}=supabase.storage.from('proforma-images').getPublicUrl(name);
-    onChange('imagen_url',data.publicUrl);
-    setUploading(false);
-  }
-
   return (
     <div style={{border:`1px solid #dde6ef`,borderRadius:8,marginBottom:5,overflow:'hidden'}}>
       <div onClick={()=>setOpen(o=>!o)} style={{display:'flex',alignItems:'center',gap:10,padding:'7px 12px',cursor:'pointer',background:open?'#e8eff4':'#fff',userSelect:'none'}}>
-        {item.imagen_url
-          ? <img src={item.imagen_url} alt="" style={{width:48,height:48,objectFit:'cover',borderRadius:4,flexShrink:0}}/>
+        {fotosDe(item).length
+          ? <div style={{position:'relative',flexShrink:0}}><img src={fotosDe(item)[0]} alt="" style={{width:48,height:48,objectFit:'cover',borderRadius:4,display:'block'}}/>{fotosDe(item).length>1&&<span style={{position:'absolute',right:-4,bottom:-4,background:'#013551',color:'#fff',fontSize:10,borderRadius:8,padding:'0 5px'}}>{fotosDe(item).length}</span>}</div>
           : <div style={{width:48,height:48,borderRadius:4,background:'#f0f4f8',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,fontSize:12,color:'#ccc'}}>📷</div>
         }
         <div style={{flex:1,minWidth:0}}>
@@ -83,12 +74,7 @@ function ItemCard({ item, onChange, onDelete, oh_pct }) {
           <div><label style={lbl}>Razón social proveedor</label><input style={inp} value={item.proveedor||''} onChange={e=>onChange('proveedor',e.target.value)}/></div>
           <div><label style={lbl}>Info general</label><input style={inp} value={item.info||''} onChange={e=>onChange('info',e.target.value)}/></div>
           <div style={{gridColumn:'1/-1'}}>
-            <label style={lbl}>Imagen de referencia</label>
-            <label style={{display:'inline-flex',alignItems:'center',gap:8,cursor:'pointer',padding:'6px 12px',border:'1px solid #ddd',borderRadius:8,background:'#fafafa',fontSize:12}}>
-              <input type="file" accept="image/*" onChange={handleImg} style={{display:'none'}} disabled={uploading}/>
-              {uploading?'⏳ Subiendo...':'📷 Seleccionar imagen'}
-            </label>
-            {item.imagen_url && <img src={item.imagen_url} alt="" style={{marginLeft:12,width:52,height:52,objectFit:'cover',borderRadius:6,border:'1px solid #ddd',verticalAlign:'middle'}}/>}
+            <FotosItem fotos={fotosDe(item)} bucket="proforma-images" titulo="Imágenes de referencia" onChange={arr=>onChange('fotos',arr)}/>
           </div>
           <div style={{gridColumn:'1/-1',background:'#e8eff4',borderRadius:8,padding:'8px 12px',display:'flex',gap:20}}>
             <span style={{fontSize:13}}>Precio: <strong style={{color:'#013551'}}>{fmt(precioTotal)}</strong></span>
@@ -106,7 +92,7 @@ function OpcionEditor({ opcion, onChange, onDelete, oh_pct, fee_agencia, index, 
   const t = calcOpcion(opcion, oh_pct, fee_agencia);
 
   function updItem(itemId, field, val) {
-    const items=(opcion.items||[]).map(it=>it.id===itemId?{...it,[field]:val}:it);
+    const items=(opcion.items||[]).map(it=>it.id!==itemId?it:(field==='fotos'?{...it,fotos:val,imagen_url:val[0]||''}:{...it,[field]:val}));
     onChange({...opcion,items});
   }
   function delItem(itemId) { onChange({...opcion,items:(opcion.items||[]).filter(it=>it.id!==itemId)}); }
@@ -363,7 +349,7 @@ export function buildPDFHtml(pf) {
         return`<tr style="background:${i%2?'#f8fafc':'#fff'};border-bottom:1px solid #f0f0f0;">
           <td style="padding:7px 8px;font-size:12px;font-weight:600;">${it.nombre||''}</td>
           <td style="padding:7px 8px;font-size:11px;color:#555;">${it.detalle||''}</td>
-          <td style="padding:7px 4px;text-align:center;">${it.imagen_url?`<img src="${it.imagen_url}" style="width:48px;height:48px;object-fit:cover;border-radius:4px;"/>`:'—'}</td>
+          <td style="padding:7px 4px;text-align:center;">${fotosDe(it).length?fotosDe(it).map(u=>`<img src="${u}" style="width:48px;height:48px;object-fit:cover;border-radius:4px;margin:1px;"/>`).join(''):'—'}</td>
           <td style="padding:7px 8px;text-align:center;font-size:12px;">${qty}</td>
           <td style="padding:7px 8px;text-align:center;font-size:12px;">${dias}</td>
           <td style="padding:7px 8px;text-align:right;font-size:12px;">${fmtN(pu)}</td>
@@ -592,7 +578,7 @@ export default function Proformas({ userRole, userEmail }) {
           precio_unit: Number(it.precio_unit||0), costo_unit: Number(it.costo_unit||0),
           oh_pct: Number(oh_pct||15), bco_pct: Number(it.bco_pct||bco_pct||5.5),
           proveedor: it.proveedor||'', info: it.info||'',
-          foto_referencia: it.imagen_url||null, costo_real_unit:null,
+          foto_referencia: fotosDe(it)[0]||null, fotos: fotosDe(it), costo_real_unit:null,
         });
       }
     });
